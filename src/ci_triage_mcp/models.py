@@ -56,6 +56,7 @@ class LogExcerpt(BaseModel):
     total_lines: int
     truncated: bool
     redactions: int = 0
+    total_bytes: int | None = None
 
 
 class FailedJob(BaseModel):
@@ -65,6 +66,15 @@ class FailedJob(BaseModel):
     failed_steps: list[FailedStep]
     url: str | None
     log: LogExcerpt | None = None
+
+
+class FailureGroup(BaseModel):
+    step: str
+    error_signature: str | None
+    job_count: int
+    logs_read: int
+    jobs: list[str]
+    example_job_id: int
 
 
 class IssueHit(BaseModel):
@@ -101,6 +111,8 @@ class RecentRuns(BaseModel):
 class RunFailure(BaseModel):
     repo: str
     run: RunSummary | None
+    failed_job_count: int = 0
+    failure_groups: list[FailureGroup] = Field(default_factory=list)
     failed_jobs: list[FailedJob]
     unavailable: list[Unavailable]
 
@@ -132,6 +144,8 @@ class RunbookSearch(BaseModel):
 class TriageReport(BaseModel):
     repo: str
     run: RunSummary | None
+    failed_job_count: int = 0
+    failure_groups: list[FailureGroup] = Field(default_factory=list)
     failed_jobs: list[FailedJob]
     error_signature: str | None
     related_issues: list[IssueHit]

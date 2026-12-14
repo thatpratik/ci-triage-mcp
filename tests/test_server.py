@@ -183,3 +183,20 @@ async def test_empty_allow_list_refuses_reads(settings: Settings) -> None:
     assert reasons(out) == {("github_actions", "repo_not_allowed")}
     assert "CI_TRIAGE_REPOS is empty" in out["unavailable"][0]["detail"]
     assert not any_call.called
+
+
+async def test_large_matrix_run_is_summarised_by_step_and_signature(settings: Settings) -> None:
+    from .conftest import RECORDED, mount_case
+
+    big = RECORDED / "pandas-dev__pandas__49305778162"
+    with respx.mock(assert_all_called=False) as router:
+        mount_case(router, big)
+        out = await call(settings, "get_run_failure", {"repo": REPO, "run_id": 49305778162})
+    assert out["failed_job_count"] == 34
+    assert len(out["failed_jobs"]) == 20
+    assert sum(1 for j in out["failed_jobs"] if j["log"]) == 6
+    groups = [(g["step"], g["job_count"], g["error_signature"]) for g in out["failure_groups"]]
+    assert sum(g[1] for g in groups) == 34
+    assert groups[0] == ("Test (not single_cpu)", 16, "AssertionError: DataFrame are different")
+    assert ("Create virtual environment with Pixi", 2) in [(g[0], g[1]) for g in groups]
+    assert ("github_actions", "partial") in reasons(out)

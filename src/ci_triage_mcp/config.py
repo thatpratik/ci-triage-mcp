@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import urlsplit
 
 
 def _load_dotenv(path: Path) -> dict[str, str]:
@@ -16,6 +17,22 @@ def _load_dotenv(path: Path) -> dict[str, str]:
         key, _, value = line.partition("=")
         values[key.strip()] = value.strip().strip('"').strip("'")
     return values
+
+
+def api_base_url(url: str | None) -> str:
+    if not url:
+        return "https://api.github.com"
+    parsed = urlsplit(url.strip().rstrip("/"))
+    scheme = parsed.scheme or "https"
+    host = (parsed.netloc or parsed.path).lower()
+    path = parsed.path if parsed.netloc else ""
+    if host in ("github.com", "www.github.com", "api.github.com"):
+        return "https://api.github.com"
+    if host.endswith(".ghe.com"):
+        return f"{scheme}://{host if host.startswith('api.') else 'api.' + host}"
+    if path.rstrip("/").endswith("/api/v3"):
+        return f"{scheme}://{host}{path.rstrip('/')}"
+    return f"{scheme}://{host}/api/v3"
 
 
 def repo_matches(repo: str, patterns: frozenset[str]) -> bool:
@@ -66,7 +83,7 @@ class Settings:
         )
         return cls(
             github_token=merged.get("GITHUB_TOKEN") or None,
-            github_api_url=merged.get("GITHUB_API_URL", "https://api.github.com").rstrip("/"),
+            github_api_url=api_base_url(merged.get("GITHUB_API_URL") or merged.get("GITHUB_SERVER_URL")),
             allowed_repos=repos,
             runbook_dirs=dirs,
             github_timeout_s=float(merged.get("CI_TRIAGE_GITHUB_TIMEOUT_S", 15.0)),

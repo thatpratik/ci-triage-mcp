@@ -78,7 +78,7 @@ class GitHubClient:
         if settings.github_token:
             headers["Authorization"] = f"Bearer {settings.github_token}"
         self._http = httpx.AsyncClient(
-            base_url=settings.github_api_url,
+            base_url=settings.github_api_url + "/",
             headers=headers,
             timeout=httpx.Timeout(settings.github_timeout_s),
             transport=transport,
@@ -130,7 +130,7 @@ class GitHubClient:
     async def list_jobs(self, repo: str, run_id: int) -> list[dict[str, Any]]:
         jobs: list[dict[str, Any]] = []
         page = 1
-        while page <= 5:
+        while page <= 10:
             data = await self.get_json(
                 f"/repos/{repo}/actions/runs/{run_id}/jobs",
                 {"filter": "latest", "per_page": 100, "page": page},
@@ -142,31 +142,56 @@ class GitHubClient:
             page += 1
         return jobs
 
-    async def job_log_tail(self, repo: str, job_id: int) -> tuple[list[str], int, bool]:
+    async def job_log_tail(self, repo: str, job_id: int) -> tuple[list[str], int, bool, int | None]:
         max_bytes = self._settings.max_log_bytes
-        tail: deque[str] = deque()
-        kept = 0
-        total = 0
-        truncated = False
         try:
             with anyio.fail_after(self._settings.log_timeout_s):
                 async with self._http.stream("GET", f"/repos/{repo}/actions/jobs/{job_id}/logs") as response:
                     if not response.is_success:
                         await response.aread()
                         raise classify(response)
-                    async for line in response.aiter_lines():
-                        total += 1
-                        tail.append(line)
-                        kept += len(line) + 1
-                        while kept > max_bytes and tail:
-                            kept -= len(tail.popleft()) + 1
-                            truncated = True
+                    length = response.headers.get("content-length")
+                    total_bytes = int(length) if length and length.isdigit() else None
+                    if total_bytes is None or total_bytes <= max_bytes:
+                        lines, total, truncated = await self._keep_tail(response, max_bytes)
+                        return lines, total, truncated, total_bytes
+                    final_url = response.url
+                request = self._http.build_request(
+                    "GET", final_url, headers={"Range": f"bytes={total_bytes - max_bytes}-"}
+                )
+                if final_url.host != self._http.base_url.host:
+                    request.headers.pop("Authorization", None)
+                response = await self._http.send(request, stream=True)
+                try:
+                    if response.status_code not in (200, 206):
+                        await response.aread()
+                        raise classify(response)
+                    lines, total, _ = await self._keep_tail(response, max_bytes)
+                finally:
+                    await response.aclose()
+                if response.status_code == 200:
+                    return lines, total, True, total_bytes
+                return lines[1:], len(lines) - 1, True, total_bytes
         except TimeoutError as exc:
             raise GitHubError("timeout", f"Log download exceeded {self._settings.log_timeout_s:.0f}s") from exc
         except httpx.TimeoutException as exc:
             raise GitHubError("timeout", f"Log download timed out ({type(exc).__name__})") from exc
         except httpx.TransportError as exc:
             raise GitHubError("upstream_error", f"Log download failed ({type(exc).__name__})") from exc
+
+    @staticmethod
+    async def _keep_tail(response: httpx.Response, max_bytes: int) -> tuple[list[str], int, bool]:
+        tail: deque[str] = deque()
+        kept = 0
+        total = 0
+        truncated = False
+        async for line in response.aiter_lines():
+            total += 1
+            tail.append(line)
+            kept += len(line) + 1
+            while kept > max_bytes and tail:
+                kept -= len(tail.popleft()) + 1
+                truncated = True
         return list(tail), total, truncated
 
     async def search_issues(self, query: str, per_page: int) -> dict[str, Any]:

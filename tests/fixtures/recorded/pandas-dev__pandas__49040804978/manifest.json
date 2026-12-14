@@ -10,7 +10,7 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "4910",
+      "x-ratelimit-remaining": "4740",
       "x-ratelimit-reset": "1797291176"
     },
     "file": "01.json"
@@ -19,7 +19,7 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "4912",
+      "x-ratelimit-remaining": "4742",
       "x-ratelimit-reset": "1797291176"
     },
     "file": "02.json"
@@ -28,7 +28,7 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "4909",
+      "x-ratelimit-remaining": "4739",
       "x-ratelimit-reset": "1797291176"
     },
     "file": "03.json"
@@ -37,7 +37,7 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "4955",
+      "x-ratelimit-remaining": "4919",
       "x-ratelimit-reset": "1797291450"
     },
     "file": "04.json"
@@ -46,7 +46,7 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "4954",
+      "x-ratelimit-remaining": "4917",
       "x-ratelimit-reset": "1797291450"
     },
     "file": "05.json"
@@ -55,7 +55,7 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "4956",
+      "x-ratelimit-remaining": "4918",
       "x-ratelimit-reset": "1797291450"
     },
     "file": "06.json"
@@ -64,7 +64,7 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "4957",
+      "x-ratelimit-remaining": "4920",
       "x-ratelimit-reset": "1797291450"
     },
     "file": "07.json"
@@ -73,8 +73,8 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "24",
-      "x-ratelimit-reset": "1797288433"
+      "x-ratelimit-remaining": "20",
+      "x-ratelimit-reset": "1797289458"
     },
     "file": "08.json"
   },
@@ -82,8 +82,8 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "25",
-      "x-ratelimit-reset": "1797288433"
+      "x-ratelimit-remaining": "21",
+      "x-ratelimit-reset": "1797289458"
     },
     "file": "09.json"
   }

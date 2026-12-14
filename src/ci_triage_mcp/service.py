@@ -13,6 +13,7 @@ from .models import (
     CommitInfo,
     FailedJob,
     FailedStep,
+    FailureGroup,
     IssueHit,
     IssueSearch,
     LogExcerpt,
@@ -30,7 +31,8 @@ from .runbooks import GENERIC, RunbookIndex, tokenize
 
 REPO = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]*/[A-Za-z0-9_.\-]+$")
 FAILED_CONCLUSIONS = frozenset({"failure", "timed_out", "cancelled", "startup_failure", "action_required"})
-MAX_LOG_JOBS = 3
+MAX_LOG_JOBS = 6
+MAX_JOBS_SHOWN = 20
 MAX_PR_LOOKUPS = 10
 
 T = TypeVar("T")
@@ -68,6 +70,31 @@ def failed_job(job: dict[str, Any]) -> FailedJob:
         failed_steps=steps,
         url=job.get("html_url"),
     )
+
+
+def group_failures(by_step: dict[str, list[FailedJob]]) -> list[FailureGroup]:
+    groups: list[FailureGroup] = []
+    for step, members in by_step.items():
+        by_signature: dict[str | None, list[FailedJob]] = {}
+        for job in members:
+            signature = error_signature(job.log.error_lines) if job.log else None
+            by_signature.setdefault(signature, []).append(job)
+        known = [sig for sig in by_signature if sig is not None]
+        if len(known) == 1 and None in by_signature:
+            by_signature[known[0]] = by_signature[known[0]] + by_signature.pop(None)
+        for signature, group in by_signature.items():
+            groups.append(
+                FailureGroup(
+                    step=step,
+                    error_signature=signature,
+                    job_count=len(group),
+                    logs_read=sum(1 for j in group if j.log is not None),
+                    jobs=[j.name for j in group[:10]],
+                    example_job_id=next((j.id for j in group if j.log is not None), group[0].id),
+                )
+            )
+    groups.sort(key=lambda g: (g.job_count, g.logs_read), reverse=True)
+    return groups
 
 
 def search_terms(text: str, max_terms: int = 4) -> str:
@@ -146,7 +173,7 @@ class TriageService:
 
     async def _job_log(self, repo: str, job: FailedJob) -> LogExcerpt:
         try:
-            lines, total, truncated = await self.github.job_log_tail(repo, job.id)
+            lines, total, truncated, total_bytes = await self.github.job_log_tail(repo, job.id)
         except GitHubError as error:
             detail = f"log for job {job.id} ({job.name}): {error.detail}"
             if error.reason in ("logs_expired", "not_found"):
@@ -154,7 +181,7 @@ class TriageService:
             if error.reason == "forbidden" and not self.github.has_token:
                 detail += "; downloading job logs needs a GITHUB_TOKEN, even for public repos"
             raise GitHubError(error.reason, detail, error.retry_after_s) from error
-        return trim_log(lines, total_lines=total, already_truncated=truncated)
+        return trim_log(lines, total_lines=total, already_truncated=truncated, total_bytes=total_bytes)
 
     async def run_failure(self, repo: str, run_id: int, include_logs: bool = True) -> RunFailure:
         unavailable: list[Unavailable] = []
@@ -165,8 +192,17 @@ class TriageService:
         jobs_data = await self._guard("github_actions", timeout, lambda: self.github.list_jobs(repo, run_id), unavailable)
         run = run_summary(run_data) if run_data else None
         jobs = [failed_job(j) for j in (jobs_data or []) if j.get("conclusion") in FAILED_CONCLUSIONS]
+        by_step: dict[str, list[FailedJob]] = {}
+        for job in jobs:
+            step = job.failed_steps[0].name if job.failed_steps else "(no failed step reported)"
+            by_step.setdefault(step, []).append(job)
+        sampled: list[FailedJob] = []
         if include_logs and jobs:
-            log_jobs = jobs[:MAX_LOG_JOBS]
+            queues = [list(group) for group in sorted(by_step.values(), key=len, reverse=True)]
+            while len(sampled) < MAX_LOG_JOBS and any(queues):
+                for queue in queues:
+                    if queue and len(sampled) < MAX_LOG_JOBS:
+                        sampled.append(queue.pop(0))
             results: dict[int, LogExcerpt | None] = {}
 
             async def fetch(job: FailedJob) -> None:
@@ -175,19 +211,28 @@ class TriageService:
                 )
 
             async with anyio.create_task_group() as tg:
-                for job in log_jobs:
+                for job in sampled:
                     tg.start_soon(fetch, job)
-            for job in log_jobs:
+            for job in sampled:
                 job.log = results.get(job.id)
-            if len(jobs) > MAX_LOG_JOBS:
+            if len(jobs) > len(sampled):
                 unavailable.append(
                     Unavailable(
                         source="github_actions",
                         reason="partial",
-                        detail=f"logs fetched for the first {MAX_LOG_JOBS} of {len(jobs)} failed jobs",
+                        detail=f"logs read for {len(sampled)} of {len(jobs)} failed jobs, spread across {len(by_step)} failing steps",
                     )
                 )
-        return RunFailure(repo=repo, run=run, failed_jobs=jobs, unavailable=unavailable)
+        groups = group_failures(by_step)
+        shown = [j for j in jobs if j.log is not None] + [j for j in jobs if j.log is None]
+        return RunFailure(
+            repo=repo,
+            run=run,
+            failed_job_count=len(jobs),
+            failure_groups=groups,
+            failed_jobs=shown[:MAX_JOBS_SHOWN],
+            unavailable=unavailable,
+        )
 
     async def search_issues(
         self, repo: str, query: str, state: Literal["open", "closed", "all"], limit: int
@@ -354,9 +399,8 @@ class TriageService:
     async def triage(self, repo: str, run_id: int) -> TriageReport:
         failure = await self.run_failure(repo, run_id)
         unavailable = list(failure.unavailable)
-        error_lines = [line for job in failure.failed_jobs if job.log for line in job.log.error_lines]
-        signature = error_signature(error_lines)
-        step_names = " ".join(s.name for job in failure.failed_jobs for s in job.failed_steps)
+        signature = next((g.error_signature for g in failure.failure_groups if g.error_signature), None)
+        step_names = " ".join(dict.fromkeys(g.step for g in failure.failure_groups if not g.step.startswith("(")))
         query_text = " ".join(filter(None, [signature, step_names])) or " ".join(j.name for j in failure.failed_jobs)
 
         issues: IssueSearch | None = None
@@ -391,6 +435,8 @@ class TriageService:
         return TriageReport(
             repo=repo,
             run=failure.run,
+            failed_job_count=failure.failed_job_count,
+            failure_groups=failure.failure_groups,
             failed_jobs=failure.failed_jobs,
             error_signature=signature,
             related_issues=issues.results if issues else [],

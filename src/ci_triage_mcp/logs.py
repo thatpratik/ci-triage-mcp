@@ -51,6 +51,7 @@ def trim_log(
     raw_lines: list[str],
     total_lines: int | None = None,
     already_truncated: bool = False,
+    total_bytes: int | None = None,
     context_before: int = 40,
     context_after: int = 10,
     max_chars: int = 12_000,
@@ -79,6 +80,7 @@ def trim_log(
         error_lines=errors,
         excerpt=excerpt,
         redactions=len(kinds),
+        total_bytes=total_bytes,
         total_lines=total_lines if total_lines is not None else len(raw_lines),
         truncated=truncated,
     )

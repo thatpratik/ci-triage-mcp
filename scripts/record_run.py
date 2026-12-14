@@ -8,7 +8,7 @@ import anyio
 
 from ci_triage_mcp.config import Settings
 from ci_triage_mcp.github import GitHubClient
-from ci_triage_mcp.recording import RecordingTransport
+from ci_triage_mcp.recording import RecordingTransport, ReplayTransport
 from ci_triage_mcp.service import TriageService
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -23,14 +23,20 @@ async def record(repo: str, run_id: int, out: Path) -> None:
     transport = RecordingTransport(host)
     client = GitHubClient(settings, transport=transport)
     try:
-        report = await TriageService(settings, client).triage(repo, run_id)
+        live = await TriageService(settings, client).triage(repo, run_id)
     finally:
         await client.aclose()
     transport.save(out)
+    replay = GitHubClient(settings, transport=ReplayTransport(out))
+    try:
+        report = await TriageService(settings, replay).triage(repo, run_id)
+    finally:
+        await replay.aclose()
     (out / "case.json").write_text(json.dumps({"repo": repo, "run_id": run_id, "authenticated": client.has_token}, indent=2) + "\n", encoding="utf-8")
     (out / "expected_report.json").write_text(report.model_dump_json(indent=2) + "\n", encoding="utf-8")
     print(f"recorded {len(transport.entries)} responses to {out}")
-    print(f"unavailable: {[(u.source, u.reason) for u in report.unavailable]}")
+    print(f"live unavailable: {[(u.source, u.reason) for u in live.unavailable]}")
+    print(f"replay unavailable: {[(u.source, u.reason) for u in report.unavailable]}")
 
 
 def main() -> None:
