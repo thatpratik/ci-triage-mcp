@@ -140,6 +140,7 @@ source = { editable = "." }
 dependencies = [
     { name = "httpx" },
     { name = "mcp" },
+    { name = "pyjwt", extra = ["crypto"] },
 ]
 
 [package.optional-dependencies]
@@ -159,6 +160,7 @@ dev = [
 requires-dist = [
     { name = "httpx", specifier = ">=0.29.0" },
     { name = "mcp", specifier = ">=2.3,<3" },
+    { name = "pyjwt", extras = ["crypto"], specifier = ">=2.10" },
     { name = "redis", marker = "extra == 'redis'", specifier = ">=6" },
 ]
 provides-extras = ["redis"]

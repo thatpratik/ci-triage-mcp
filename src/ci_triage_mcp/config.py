@@ -44,13 +44,20 @@ def repo_matches(repo: str, patterns: frozenset[str]) -> bool:
     return False
 
 
+def _private_key(values: dict[str, str]) -> str | None:
+    if values.get("GITHUB_APP_PRIVATE_KEY_PATH"):
+        return Path(values["GITHUB_APP_PRIVATE_KEY_PATH"]).expanduser().read_text(encoding="utf-8")
+    raw = values.get("GITHUB_APP_PRIVATE_KEY")
+    return raw.replace("\\n", "\n") if raw else None
+
+
 def _csv(value: str) -> frozenset[str]:
     return frozenset(v.strip() for v in value.replace(" ", ",").split(",") if v.strip())
 
 
 @dataclass(frozen=True)
 class Settings:
-    github_token: str | None = None
+    github_token: str | None = field(default=None, repr=False)
     github_api_url: str = "https://api.github.com"
     allowed_repos: frozenset[str] = field(default_factory=frozenset)
     runbook_dirs: tuple[Path, ...] = ()
@@ -70,6 +77,8 @@ class Settings:
     redis_url: str | None = None
     etag_cache: bool = True
     audit_log: Path | None = None
+    github_app_id: str | None = None
+    github_app_private_key: str | None = field(default=None, repr=False)
 
     def repo_allowed(self, repo: str) -> bool:
         return repo_matches(repo, self.allowed_repos)
@@ -106,6 +115,8 @@ class Settings:
             redis_url=merged.get("CI_TRIAGE_REDIS_URL") or None,
             etag_cache=merged.get("CI_TRIAGE_ETAG_CACHE", "1").lower() not in ("0", "false", "no"),
             audit_log=Path(merged["CI_TRIAGE_AUDIT_LOG"]).expanduser() if merged.get("CI_TRIAGE_AUDIT_LOG") else None,
+            github_app_id=merged.get("GITHUB_APP_ID") or None,
+            github_app_private_key=_private_key(merged),
         )
 
     @property

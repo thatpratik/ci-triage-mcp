@@ -11,6 +11,7 @@ import anyio
 import httpx
 
 from .config import Settings
+from .credentials import Credentials, GitHubAppCredentials, TokenCredentials
 from .models import Reason
 from .store import Store
 
@@ -66,6 +67,14 @@ def classify(response: httpx.Response, now: float | None = None) -> GitHubError:
     return GitHubError("upstream_error", f"GitHub returned {status}: {message}".strip())
 
 
+def default_credentials(settings: Settings, transport: httpx.AsyncBaseTransport | None = None) -> Credentials:
+    if settings.github_app_id and settings.github_app_private_key:
+        return GitHubAppCredentials(
+            settings.github_app_id, settings.github_app_private_key, settings.github_api_url, transport=transport
+        )
+    return TokenCredentials(settings.github_token)
+
+
 class GitHubClient:
     def __init__(
         self,
@@ -73,21 +82,18 @@ class GitHubClient:
         transport: httpx.AsyncBaseTransport | None = None,
         sleep: Sleep = anyio.sleep,
         cache: Store | None = None,
-        cache_scope: str | None = None,
+        credentials: Credentials | None = None,
     ) -> None:
         self._settings = settings
         self._sleep = sleep
         self._cache = cache
-        token = settings.github_token or ""
-        self._cache_scope = cache_scope or (hashlib.sha256(token.encode()).hexdigest()[:16] if token else "anonymous")
+        self.credentials = credentials or default_credentials(settings, transport)
         self.cache_hits = 0
         headers = {
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
             "User-Agent": "ci-triage-mcp",
         }
-        if settings.github_token:
-            headers["Authorization"] = f"Bearer {settings.github_token}"
         self._http = httpx.AsyncClient(
             base_url=settings.github_api_url + "/",
             headers=headers,
@@ -98,15 +104,21 @@ class GitHubClient:
 
     @property
     def has_token(self) -> bool:
-        return bool(self._settings.github_token)
+        return self.credentials.kind != "token" or bool(getattr(self.credentials, "token", None))
 
     async def aclose(self) -> None:
         await self._http.aclose()
+        await self.credentials.aclose()
+
+    async def _auth_headers(self, method: str, url: str, params: dict[str, Any] | None) -> dict[str, str]:
+        value = await self.credentials.authorization(method, url, params)
+        return {"Authorization": value} if value else {}
 
     async def _send(self, method: str, url: str, **kwargs: Any) -> httpx.Response:
+        headers = {**(kwargs.pop("headers", None) or {}), **await self._auth_headers(method, url, kwargs.get("params"))}
         for attempt in range(2):
             try:
-                response = await self._http.request(method, url, **kwargs)
+                response = await self._http.request(method, url, headers=headers, **kwargs)
             except httpx.TimeoutException as exc:
                 raise GitHubError("timeout", f"GitHub did not answer in time ({type(exc).__name__})") from exc
             except httpx.TransportError as exc:
@@ -129,7 +141,8 @@ class GitHubClient:
     async def get_json(self, path: str, params: dict[str, Any] | None = None) -> Any:
         if self._cache is None:
             return (await self._send("GET", path, params=params)).json()
-        identity = json.dumps([self._settings.github_api_url, self._cache_scope, path, sorted((params or {}).items())], default=str)
+        scope = self.credentials.cache_scope("GET", path, params)
+        identity = json.dumps([self._settings.github_api_url, scope, path, sorted((params or {}).items())], default=str)
         key = "etag:" + hashlib.sha256(identity.encode()).hexdigest()[:32]
         cached = await self._cache.get(key)
         headers = {"If-None-Match": cached["etag"]} if cached else None
@@ -170,7 +183,9 @@ class GitHubClient:
         max_bytes = self._settings.max_log_bytes
         try:
             with anyio.fail_after(self._settings.log_timeout_s):
-                async with self._http.stream("GET", f"/repos/{repo}/actions/jobs/{job_id}/logs") as response:
+                log_path = f"/repos/{repo}/actions/jobs/{job_id}/logs"
+                auth = await self._auth_headers("GET", log_path, None)
+                async with self._http.stream("GET", log_path, headers=auth) as response:
                     if not response.is_success:
                         await response.aread()
                         raise classify(response)
@@ -183,8 +198,8 @@ class GitHubClient:
                 request = self._http.build_request(
                     "GET", final_url, headers={"Range": f"bytes={total_bytes - max_bytes}-"}
                 )
-                if final_url.host != self._http.base_url.host:
-                    request.headers.pop("Authorization", None)
+                if final_url.host == self._http.base_url.host:
+                    request.headers.update(auth)
                 response = await self._http.send(request, stream=True)
                 try:
                     if response.status_code not in (200, 206):

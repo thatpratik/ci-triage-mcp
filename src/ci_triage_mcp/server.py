@@ -10,7 +10,7 @@ from mcp.types import ToolAnnotations
 from pydantic import Field
 
 from .audit import audited, configure_audit_log
-from .auth import StaticTokenVerifier, current_client, current_scopes
+from .auth import StaticTokenVerifier, current_client, current_repo_patterns, current_scopes
 from .config import Settings
 from .github import GitHubClient
 from .models import IssueSearch, RecentRuns, RunbookSearch, RunFailure, SuspectChanges, TriageReport, WriteResult
@@ -39,8 +39,8 @@ def build_server(
     store = store or build_store(settings.store_kind, settings.state_dir, settings.redis_url)
     client = github or GitHubClient(settings, cache=store if settings.etag_cache else None)
     scopes = lambda: current_scopes(settings)
-    service = TriageService(settings, client, scopes)
-    writes = WriteService(settings, client, scopes, current_client, store)
+    service = TriageService(settings, client, scopes, current_repo_patterns)
+    writes = WriteService(settings, client, scopes, current_client, store, current_repo_patterns)
     auth_kwargs: dict = {}
     if http:
         if settings.tokens_file is None:

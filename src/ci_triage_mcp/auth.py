@@ -30,7 +30,9 @@ def load_tokens(path: Path) -> list[dict]:
     return list(data.get("tokens", []))
 
 
-def mint_token(path: Path, client_id: str, scopes: tuple[str, ...], ttl_days: int | None = 30) -> str:
+def mint_token(
+    path: Path, client_id: str, scopes: tuple[str, ...], ttl_days: int | None = 30, repos: tuple[str, ...] | None = None
+) -> str:
     unknown = set(scopes) - set(SCOPES)
     if unknown:
         raise ValueError(f"unknown scopes: {sorted(unknown)}")
@@ -42,6 +44,7 @@ def mint_token(path: Path, client_id: str, scopes: tuple[str, ...], ttl_days: in
             "sha256": hash_token(token),
             "scopes": list(scopes),
             "expires_at": int(time.time()) + ttl_days * 86400 if ttl_days else None,
+            "repos": list(repos) if repos else None,
         }
     )
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -70,6 +73,7 @@ class StaticTokenVerifier:
                 scopes=[s for s in entry.get("scopes", []) if s in SCOPES],
                 expires_at=expires_at,
                 resource=self.resource,
+                claims={"repos": entry.get("repos")},
             )
         return None
 
@@ -82,3 +86,11 @@ def current_scopes(settings: Settings) -> frozenset[str]:
 def current_client(default: str = "stdio") -> str:
     token = get_access_token()
     return token.client_id if token is not None and token.client_id else default
+
+
+def current_repo_patterns() -> frozenset[str] | None:
+    token = get_access_token()
+    if token is None or not token.claims:
+        return None
+    repos = token.claims.get("repos")
+    return frozenset(repos) if repos else None

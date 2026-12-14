@@ -6,7 +6,7 @@ import time
 from collections.abc import Callable
 from typing import Any
 
-from .config import Settings
+from .config import Settings, repo_matches
 from .github import GitHubClient, GitHubError
 from .models import Source, Unavailable, WriteResult
 from .service import REPO
@@ -30,7 +30,9 @@ class WriteService:
         scopes: Callable[[], frozenset[str]],
         client_id: Callable[[], str],
         store: Store,
+        caller_repos: Callable[[], frozenset[str] | None] = lambda: None,
     ) -> None:
+        self.caller_repos = caller_repos
         self.settings = settings
         self.github = github
         self.scopes = scopes
@@ -52,6 +54,8 @@ class WriteService:
             kind, reason = "repo_not_allowed", "CI_TRIAGE_REPOS is empty, so no repo is allowed; list repos or owner/* patterns"
         elif not self.settings.repo_allowed(repo):
             kind, reason = "repo_not_allowed", f"{repo} is not in CI_TRIAGE_REPOS"
+        elif (patterns := self.caller_repos()) is not None and not repo_matches(repo, patterns):
+            kind, reason = "repo_not_allowed", f"this caller's token does not cover {repo}"
         elif source in self.settings.disabled_sources:
             kind, reason = "disabled", f"{source} is switched off (CI_TRIAGE_DISABLED_SOURCES)"
         elif scope not in self.scopes():

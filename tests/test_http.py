@@ -89,3 +89,30 @@ async def test_maintainer_can_rerun_once(http_server: dict[str, Any], github_api
     assert (first["outcome"], again["outcome"]) == ("rerun_requested", "already_requested")
     assert "maintainer" in again["detail"]
     assert post.call_count == 1
+
+
+async def test_token_limited_to_other_repos_is_refused(settings: Settings, tmp_path: Path) -> None:
+    port = free_port()
+    tokens = tmp_path / "scoped.json"
+    other = mint_token(tokens, "team-x", ("ci:read", "ci:rerun"), repos=("team-x/*",))
+    s = dataclasses.replace(settings, tokens_file=tokens, http_port=port, stdio_scopes=frozenset())
+    app = build_server(s, http=True).streamable_http_app(host="127.0.0.1")
+    server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning", lifespan="on"))
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
+    while not server.started:
+        time.sleep(0.05)
+    try:
+        with respx.mock(assert_all_called=False) as router:
+            router.route(host="127.0.0.1").pass_through()
+            github = router.route(host="api.github.com").respond(200, json={})
+            async with connect(f"http://127.0.0.1:{port}/mcp", other) as client:
+                runs = (await client.call_tool("list_recent_runs", {"repo": REPO})).structured_content
+                rerun = (await client.call_tool("rerun_failed_jobs", {"repo": REPO, "run_id": RUN_ID})).structured_content
+        assert runs["unavailable"][0]["reason"] == "repo_not_allowed"
+        assert "does not cover" in runs["unavailable"][0]["detail"]
+        assert rerun["outcome"] == "refused" and rerun["unavailable"][0]["reason"] == "repo_not_allowed"
+        assert not github.called
+    finally:
+        server.should_exit = True
+        thread.join(timeout=10)

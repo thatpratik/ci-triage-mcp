@@ -6,7 +6,7 @@ from typing import Any, Literal, TypeVar
 
 import anyio
 
-from .config import Settings
+from .config import Settings, repo_matches
 from .github import GitHubClient, GitHubError
 from .logs import error_signature, trim_log
 from .models import (
@@ -114,10 +114,12 @@ class TriageService:
         settings: Settings,
         github: GitHubClient,
         scopes: Callable[[], frozenset[str]] | None = None,
+        caller_repos: Callable[[], frozenset[str] | None] | None = None,
     ) -> None:
         self.settings = settings
         self.github = github
         self.scopes = scopes or (lambda: settings.stdio_scopes)
+        self.caller_repos = caller_repos or (lambda: None)
 
     def source_gate(self, source: Source, scope: str | None = None) -> Unavailable | None:
         if source in self.settings.disabled_sources:
@@ -137,6 +139,9 @@ class TriageService:
                 if self.settings.allowed_repos
                 else "CI_TRIAGE_REPOS is empty, so no repo is allowed; list repos or owner/* patterns",
             )
+        patterns = self.caller_repos()
+        if patterns is not None and not repo_matches(repo, patterns):
+            return Unavailable(source=source, reason="repo_not_allowed", detail=f"this caller's token does not cover {repo}")
         return self.source_gate(source, scope)
 
     @staticmethod
