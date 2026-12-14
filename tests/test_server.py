@@ -135,3 +135,12 @@ async def test_no_earlier_success_is_reported(settings: Settings, github_api: re
 async def test_search_issues_strips_qualifier_syntax(settings: Settings, github_api: respx.MockRouter) -> None:
     await call(settings, "search_issues", {"repo": REPO, "query": 'repo:other/x "flaky" test', "state": "open"})
     assert github_api["search"].calls.last.request.url.params["q"] == f"repo:{REPO} repo other/x flaky test state:open"
+
+
+async def test_log_403_without_token_explains_that_logs_need_one(github_api: respx.MockRouter) -> None:
+    github_api.get(f"{API}/repos/{REPO}/actions/jobs/501/logs").respond(
+        403, json={"message": "Must have admin rights to Repository."}
+    )
+    out = await call(Settings(allowed_repos=frozenset({REPO})), "get_run_failure", {"repo": REPO, "run_id": 9001})
+    assert reasons(out) == {("github_actions", "forbidden")}
+    assert "needs a GITHUB_TOKEN" in out["unavailable"][0]["detail"]

@@ -136,6 +136,8 @@ class TriageService:
             detail = f"log for job {job.id} ({job.name}): {error.detail}"
             if error.reason in ("logs_expired", "not_found"):
                 detail += "; job logs are only kept for the repo's retention period"
+            if error.reason == "forbidden" and not self.github.has_token:
+                detail += "; downloading job logs needs a GITHUB_TOKEN, even for public repos"
             raise GitHubError(error.reason, detail, error.retry_after_s) from error
         return trim_log(lines, total_lines=total, already_truncated=truncated)
 

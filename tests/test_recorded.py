@@ -1,0 +1,42 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import httpx
+import pytest
+import respx
+from mcp import Client
+
+from ci_triage_mcp.config import Settings
+from ci_triage_mcp.recording import replay_responses, request_key
+from ci_triage_mcp.server import build_server
+
+from .conftest import RUNBOOKS
+
+RECORDED = Path(__file__).parent / "fixtures" / "recorded"
+CASES = sorted(p for p in RECORDED.glob("*") if (p / "manifest.json").is_file()) if RECORDED.is_dir() else []
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("case_dir", CASES, ids=[p.name for p in CASES])
+async def test_recorded_run_replays_to_the_same_report(case_dir: Path) -> None:
+    case = json.loads((case_dir / "case.json").read_text())
+    expected = json.loads((case_dir / "expected_report.json").read_text())
+    responses = replay_responses(case_dir)
+    unmatched: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        key = request_key(request)
+        if key not in responses:
+            unmatched.append(key)
+            return httpx.Response(599, json={"message": f"not recorded: {key}"})
+        return responses[key]
+
+    settings = Settings(github_token="replay" if case.get("authenticated") else None, runbook_dirs=(RUNBOOKS,))
+    with respx.mock() as router:
+        router.route(host="api.github.com").mock(side_effect=handler)
+        async with Client(build_server(settings)) as client:
+            result = await client.call_tool("triage_run", {"repo": case["repo"], "run_id": case["run_id"]})
+    assert unmatched == []
+    assert result.structured_content == expected

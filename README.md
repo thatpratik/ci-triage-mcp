@@ -97,8 +97,19 @@ rate limits (short and long), expired logs, bad tokens, GitHub being unreachable
 log trimming and the runbook search.
 
 The GitHub responses in `tests/fixtures/github/` are hand-written in the shape of the GitHub REST API's
-documented responses for a made-up repo, `acme/widgets`. They are not yet recordings of real runs;
-those come once target repos are chosen.
+documented responses for a made-up repo, `acme/widgets`.
+
+### Recording real runs
+
+```bash
+uv run python scripts/record_run.py owner/name RUN_ID
+```
+
+This runs `triage_run` against the live API and saves every response it needed, plus the report it
+produced, to `tests/fixtures/recorded/owner__name__RUN_ID/`. `tests/test_recorded.py` then replays each
+recorded case offline and checks the report comes out the same. The recorder keeps only the API path
+of a log (never the signed download URL), drops `email` and avatar fields, and keeps the last 3,000
+lines of each log. Review a recording before committing it.
 
 ## Known limitations
 
