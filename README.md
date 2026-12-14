@@ -4,7 +4,7 @@ An MCP server that helps an agent answer "why did the build go red?". It reads G
 jobs and logs, searches the repo's issues and pull requests, finds the commits since the last green
 run, and quotes the team's markdown runbooks.
 
-Status: milestone 2 of 4. Runs over stdio or streamable HTTP with bearer tokens and scopes, and has two
+Status: milestone 2 of 4. For use across a larger organisation, see [docs/enterprise.md](docs/enterprise.md). Runs over stdio or streamable HTTP with bearer tokens and scopes, and has two
 write tools that are safe to retry. No eval has been run yet, so this README makes no claims about triage
 accuracy. See [PLAN.md](PLAN.md) for the full plan.
 
@@ -34,8 +34,17 @@ Every result has the same shape at the edge: the data it could get, plus an `una
 
 There is no admin scope. Each tool checks its own scope; a read tool without its scope returns
 `missing_scope` in `unavailable`, a write tool returns `outcome: "refused"` and makes no GitHub call.
-Write tools also refuse any repo that is not in `CI_TRIAGE_REPOS`, and refuse everything while that
-list is empty.
+Every tool refuses any repo that is not in `CI_TRIAGE_REPOS`, and everything while that list is empty.
+Entries are `owner/name` or `owner/*`. A bearer token can also carry its own list
+(`mint_token.py team-x --scopes ci:read --repos 'team-x/*'`); a call must pass both.
+
+### GitHub App instead of a token
+
+Set `GITHUB_APP_ID` and `GITHUB_APP_PRIVATE_KEY_PATH` (or `GITHUB_APP_PRIVATE_KEY`). For each request
+the server mints an installation token for the one repository involved, with read permissions, plus
+`actions: write` only for a re-run and `issues: write` only for an issue write. Tokens are reused until
+five minutes before they expire. The App needs read access to Actions, Contents, Issues, Pull requests
+and Metadata, and write access to Actions and Issues if the write tools are used.
 
 Writes are idempotent, so an agent that retries doesn't act twice:
 
@@ -45,8 +54,8 @@ Writes are idempotent, so an agent that retries doesn't act twice:
 - `open_or_comment_issue` hashes the error signature into a marker (`citriage` plus 12 hex characters)
   that goes into the issue body. It looks for an open issue with that marker before opening one, and
   puts a per-run marker in each note so the same run is noted once.
-- Keys are kept in `.ci-triage-state/writes.json` under a lock. If that file is lost, the markers on
-  GitHub are the fallback. See [docs/decisions/0001-scoped-idempotent-writes.md](docs/decisions/0001-scoped-idempotent-writes.md).
+- Keys and locks live in a store: a file in `.ci-triage-state/` by default, or Redis when several
+  replicas run. If the store is lost, the markers on GitHub are the fallback. See [docs/decisions/0001-scoped-idempotent-writes.md](docs/decisions/0001-scoped-idempotent-writes.md).
 
 Over stdio there is no token, so the scopes come from `CI_TRIAGE_STDIO_SCOPES`, which defaults to
 `ci:read,issues:read`: writes are off unless you turn them on.
@@ -75,6 +84,13 @@ How each failure is handled:
 - **Timeouts**: each source call has its own time limit, so a slow log download doesn't hold up the
   issue search.
 - **Repo scope**: with `CI_TRIAGE_REPOS` set, any other repo is refused before a request is made.
+- **Secrets in logs**: GitHub masks only secrets it was told about. Before an excerpt reaches the
+  model, GitHub tokens, AWS keys, JWTs, private-key blocks, common API keys, credentials in URLs and
+  `password=`-style values become `[REDACTED:<kind>]`. One recorded pandas log had a
+  `POSTGRES_PASSWORD` value in a docker command line.
+- **Large runs**: jobs are paginated up to 1,000, grouped by failing step and error signature, and at
+  most six logs are read, spread across the steps. Logs larger than `CI_TRIAGE_MAX_LOG_BYTES` are fetched
+  as a byte range.
 - **Switched off**: `CI_TRIAGE_DISABLED_SOURCES=github_issues,runbooks` makes those sources answer
   `disabled`, as if they were down. The eval uses this to check what the agent says when a source is missing.
 
@@ -92,12 +108,16 @@ Fill in `.env` (it is git-ignored):
 | Variable | Meaning |
 |---|---|
 | `GITHUB_TOKEN` | A fine-grained token with read access to Actions, Contents, Issues, Pull requests and Metadata on the target repos. Public repos work without one at 60 requests an hour, but job logs need a token. |
-| `CI_TRIAGE_REPOS` | Comma-separated `owner/name` list the server may read. Empty means any repo the token can see. |
+| `CI_TRIAGE_REPOS` | Comma-separated `owner/name` or `owner/*` list the server may use. Empty means none. |
 | `CI_TRIAGE_RUNBOOK_DIRS` | Directories of markdown runbooks, separated by `:`. This repo ships three example runbooks in `runbooks/`. |
 
-Optional: `CI_TRIAGE_STDIO_SCOPES` (`ci:read,issues:read`), `CI_TRIAGE_DISABLED_SOURCES`,
+Optional: `GITHUB_API_URL` (github.com by default; a GHES host gets `/api/v3`, a `*.ghe.com` host gets
+`api.`), `CI_TRIAGE_STORE` (`file`, `memory` or `redis`), `CI_TRIAGE_REDIS_URL`, `CI_TRIAGE_ETAG_CACHE`
+(on), `CI_TRIAGE_AUDIT_LOG` (stderr by default), `CI_TRIAGE_STDIO_SCOPES` (`ci:read,issues:read`), `CI_TRIAGE_DISABLED_SOURCES`,
 `CI_TRIAGE_STATE_DIR` (`.ci-triage-state`), `CI_TRIAGE_GITHUB_TIMEOUT_S` (15), `CI_TRIAGE_LOG_TIMEOUT_S` (30),
-`CI_TRIAGE_MAX_LOG_BYTES` (5000000), `CI_TRIAGE_MAX_RATE_LIMIT_WAIT_S` (10), `GITHUB_API_URL`.
+`CI_TRIAGE_MAX_LOG_BYTES` (5000000), `CI_TRIAGE_MAX_RATE_LIMIT_WAIT_S` (10).
+
+Install `uv sync --extra redis` for the Redis store.
 
 ### In Claude Code
 
@@ -208,7 +228,15 @@ lines, between 2,225 and 3,067 characters, and contains the line that names the 
   first 10 commits only.
 - Runbook search is keyword-based (BM25 over markdown sections), reads local folders only, and has no
   idea whether a runbook is stale.
-- The write ledger is a JSON file behind an in-process lock, so idempotency holds for one server
-  process. Several replicas would need a shared store. GitHub search is eventually consistent, so the
-  marker fallback can miss an issue opened seconds earlier by another process.
+- With the default file store, idempotency holds within one server process; several replicas need
+  `CI_TRIAGE_STORE=redis`. GitHub search is eventually consistent, so if the store is lost the marker
+  fallback can miss an issue opened seconds earlier.
+- The GitHub App path is tested against mocked GitHub endpoints and a locally generated key, not a
+  real installed App yet.
+- Every audit line is written by the server process; nothing stops an operator from deleting the file.
+  Ship it to an append-only log store in production.
+- Not built yet, designed in [docs/enterprise.md](docs/enterprise.md): other CI providers (Azure DevOps
+  Pipelines, GitLab, Jenkins), routing failures to owners via CODEOWNERS or Backstage, runbooks in
+  Confluence or TechDocs, flaky-test detection across runs, human approval for re-runs on protected
+  branches, and a container image with health checks.
 - `open_or_comment_issue` only finds open issues; if the tracking issue was closed, it opens a new one.
