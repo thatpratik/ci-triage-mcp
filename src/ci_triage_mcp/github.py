@@ -178,3 +178,20 @@ class GitHubClient:
     async def pulls_for_commit(self, repo: str, sha: str) -> list[dict[str, Any]]:
         data = await self.get_json(f"/repos/{repo}/commits/{sha}/pulls")
         return list(data) if isinstance(data, list) else []
+
+    async def post_json(self, path: str, body: dict[str, Any] | None = None) -> Any:
+        response = await self._send("POST", path, json=body or {})
+        return response.json() if response.content else None
+
+    async def rerun_failed_jobs(self, repo: str, run_id: int) -> None:
+        await self.post_json(f"/repos/{repo}/actions/runs/{run_id}/rerun-failed-jobs")
+
+    async def create_issue(self, repo: str, title: str, body: str, labels: list[str]) -> dict[str, Any]:
+        return await self.post_json(f"/repos/{repo}/issues", {"title": title, "body": body, "labels": labels})
+
+    async def comment_issue(self, repo: str, number: int, body: str) -> dict[str, Any]:
+        return await self.post_json(f"/repos/{repo}/issues/{number}/comments", {"body": body})
+
+    async def issue_comments(self, repo: str, number: int) -> list[dict[str, Any]]:
+        data = await self.get_json(f"/repos/{repo}/issues/{number}/comments", {"per_page": 100})
+        return list(data) if isinstance(data, list) else []

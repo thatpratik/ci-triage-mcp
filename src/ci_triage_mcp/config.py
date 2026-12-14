@@ -18,6 +18,10 @@ def _load_dotenv(path: Path) -> dict[str, str]:
     return values
 
 
+def _csv(value: str) -> frozenset[str]:
+    return frozenset(v.strip() for v in value.replace(" ", ",").split(",") if v.strip())
+
+
 @dataclass(frozen=True)
 class Settings:
     github_token: str | None = None
@@ -28,6 +32,14 @@ class Settings:
     log_timeout_s: float = 30.0
     max_log_bytes: int = 5_000_000
     max_rate_limit_wait_s: float = 10.0
+    disabled_sources: frozenset[str] = field(default_factory=frozenset)
+    stdio_scopes: frozenset[str] = frozenset({"ci:read", "issues:read"})
+    tokens_file: Path | None = None
+    state_dir: Path = Path(".ci-triage-state")
+    http_host: str = "127.0.0.1"
+    http_port: int = 8000
+    public_url: str | None = None
+    issuer_url: str | None = None
 
     def repo_allowed(self, repo: str) -> bool:
         return not self.allowed_repos or repo.lower() in self.allowed_repos
@@ -52,4 +64,16 @@ class Settings:
             log_timeout_s=float(merged.get("CI_TRIAGE_LOG_TIMEOUT_S", 30.0)),
             max_log_bytes=int(merged.get("CI_TRIAGE_MAX_LOG_BYTES", 5_000_000)),
             max_rate_limit_wait_s=float(merged.get("CI_TRIAGE_MAX_RATE_LIMIT_WAIT_S", 10.0)),
+            disabled_sources=_csv(merged.get("CI_TRIAGE_DISABLED_SOURCES", "")),
+            stdio_scopes=_csv(merged.get("CI_TRIAGE_STDIO_SCOPES", "ci:read,issues:read")),
+            tokens_file=Path(merged["CI_TRIAGE_TOKENS_FILE"]).expanduser() if merged.get("CI_TRIAGE_TOKENS_FILE") else None,
+            state_dir=Path(merged.get("CI_TRIAGE_STATE_DIR", ".ci-triage-state")).expanduser(),
+            http_host=merged.get("CI_TRIAGE_HTTP_HOST", "127.0.0.1"),
+            http_port=int(merged.get("CI_TRIAGE_HTTP_PORT", 8000)),
+            public_url=merged.get("CI_TRIAGE_PUBLIC_URL") or None,
+            issuer_url=merged.get("CI_TRIAGE_ISSUER_URL") or None,
         )
+
+    @property
+    def resource_url(self) -> str:
+        return self.public_url or f"http://{self.http_host}:{self.http_port}/mcp"

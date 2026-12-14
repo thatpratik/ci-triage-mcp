@@ -82,11 +82,24 @@ def search_terms(text: str, max_terms: int = 4) -> str:
 
 
 class TriageService:
-    def __init__(self, settings: Settings, github: GitHubClient) -> None:
+    def __init__(
+        self,
+        settings: Settings,
+        github: GitHubClient,
+        scopes: Callable[[], frozenset[str]] | None = None,
+    ) -> None:
         self.settings = settings
         self.github = github
+        self.scopes = scopes or (lambda: settings.stdio_scopes)
 
-    def _gate(self, repo: str, source: Source) -> Unavailable | None:
+    def source_gate(self, source: Source, scope: str | None = None) -> Unavailable | None:
+        if source in self.settings.disabled_sources:
+            return Unavailable(source=source, reason="disabled", detail=f"{source} is switched off (CI_TRIAGE_DISABLED_SOURCES)")
+        if scope is not None and scope not in self.scopes():
+            return Unavailable(source=source, reason="missing_scope", detail=f"this needs the {scope} scope")
+        return None
+
+    def _gate(self, repo: str, source: Source, scope: str | None = None) -> Unavailable | None:
         if not REPO.match(repo):
             return Unavailable(source=source, reason="invalid_input", detail=f"repo must look like owner/name, got {repo!r}")
         if not self.settings.repo_allowed(repo):
@@ -95,7 +108,7 @@ class TriageService:
                 reason="repo_not_allowed",
                 detail=f"{repo} is not in CI_TRIAGE_REPOS",
             )
-        return None
+        return self.source_gate(source, scope)
 
     @staticmethod
     def _unavailable(source: Source, error: GitHubError) -> Unavailable:
@@ -119,7 +132,7 @@ class TriageService:
         self, repo: str, branch: str | None, status: str | None, limit: int
     ) -> RecentRuns:
         unavailable: list[Unavailable] = []
-        if gate := self._gate(repo, "github_actions"):
+        if gate := self._gate(repo, "github_actions", "ci:read"):
             return RecentRuns(repo=repo, runs=[], unavailable=[gate])
         runs = await self._guard(
             "github_actions",
@@ -143,7 +156,7 @@ class TriageService:
 
     async def run_failure(self, repo: str, run_id: int, include_logs: bool = True) -> RunFailure:
         unavailable: list[Unavailable] = []
-        if gate := self._gate(repo, "github_actions"):
+        if gate := self._gate(repo, "github_actions", "ci:read"):
             return RunFailure(repo=repo, run=None, failed_jobs=[], unavailable=[gate])
         timeout = self.settings.github_timeout_s * 2
         run_data = await self._guard("github_actions", timeout, lambda: self.github.get_run(repo, run_id), unavailable)
@@ -178,7 +191,7 @@ class TriageService:
         self, repo: str, query: str, state: Literal["open", "closed", "all"], limit: int
     ) -> IssueSearch:
         unavailable: list[Unavailable] = []
-        if gate := self._gate(repo, "github_issues"):
+        if gate := self._gate(repo, "github_issues", "issues:read"):
             return IssueSearch(repo=repo, query=query, total_count=0, results=[], unavailable=[gate])
         cleaned = re.sub(r"\s+", " ", re.sub(r"[\"\\:<>]", " ", query)).strip()
         if not cleaned:
@@ -225,7 +238,7 @@ class TriageService:
     async def suspect_changes(self, repo: str, run_id: int, run_data: dict[str, Any] | None = None) -> SuspectChanges:
         unavailable: list[Unavailable] = []
         empty = dict(repo=repo, failing_sha=None, last_good_sha=None, last_good_run_id=None, commits=[], truncated=False)
-        if gate := self._gate(repo, "github_actions"):
+        if gate := self._gate(repo, "github_actions", "ci:read"):
             return SuspectChanges(**empty, unavailable=[gate])
         timeout = self.settings.github_timeout_s * 2
         if run_data is None:
@@ -261,7 +274,7 @@ class TriageService:
         last_good = previous[0]
         last_good_sha = last_good.get("head_sha")
         comparison = await self._guard(
-            "github_issues", timeout, lambda: self.github.compare(repo, last_good_sha, failing_sha), unavailable
+            "github_actions", timeout, lambda: self.github.compare(repo, last_good_sha, failing_sha), unavailable
         )
         raw_commits = (comparison or {}).get("commits", [])
         commits = [
@@ -281,9 +294,12 @@ class TriageService:
             )
             commit.pull_requests = [int(p["number"]) for p in pulls or []]
 
-        async with anyio.create_task_group() as tg:
-            for commit in commits[:MAX_PR_LOOKUPS]:
-                tg.start_soon(attach_prs, commit)
+        if pr_gate := self.source_gate("github_issues", "issues:read"):
+            pr_errors.append(pr_gate)
+        else:
+            async with anyio.create_task_group() as tg:
+                for commit in commits[:MAX_PR_LOOKUPS]:
+                    tg.start_soon(attach_prs, commit)
         if pr_errors:
             unavailable.append(pr_errors[0])
         total = int((comparison or {}).get("total_commits", len(raw_commits)))
@@ -298,6 +314,8 @@ class TriageService:
         )
 
     def search_runbooks(self, query: str, limit: int) -> RunbookSearch:
+        if gate := self.source_gate("runbooks"):
+            return RunbookSearch(query=query, results=[], unavailable=[gate])
         if not self.settings.runbook_dirs:
             return RunbookSearch(
                 query=query,

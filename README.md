@@ -4,8 +4,9 @@ An MCP server that helps an agent answer "why did the build go red?". It reads G
 jobs and logs, searches the repo's issues and pull requests, finds the commits since the last green
 run, and quotes the team's markdown runbooks.
 
-Status: milestone 1 of 4. Read-only, runs locally over stdio. No eval has been run yet, so this
-README makes no claims about triage accuracy. See [PLAN.md](PLAN.md) for the full plan.
+Status: milestone 2 of 4. Runs over stdio or streamable HTTP with bearer tokens and scopes, and has two
+write tools that are safe to retry. No eval has been run yet, so this README makes no claims about triage
+accuracy. See [PLAN.md](PLAN.md) for the full plan.
 
 ## Tools
 
@@ -17,9 +18,38 @@ README makes no claims about triage accuracy. See [PLAN.md](PLAN.md) for the ful
 | `find_suspect_changes` | Commits (and their PRs) between the last successful run of the same workflow and branch and the failing run |
 | `search_runbooks` | The best-matching sections of the markdown runbooks, quoted |
 | `triage_run` | All of the above for one run in a single call |
+| `rerun_failed_jobs` | Re-runs the failed jobs of a failed run, once per run attempt (scope `ci:rerun`) |
+| `open_or_comment_issue` | Opens an issue for an error signature, or adds a note to the open one, once per run (scope `issues:write`) |
 
-All tools are marked read-only. Every result has the same shape at the edge: the data it could get,
-plus an `unavailable` list.
+Every result has the same shape at the edge: the data it could get, plus an `unavailable` list.
+
+## Scopes and writes
+
+| Scope | Allows |
+|---|---|
+| `ci:read` | Runs, jobs, logs, suspect commits |
+| `issues:read` | Issue and PR search, PRs for suspect commits |
+| `ci:rerun` | `rerun_failed_jobs` |
+| `issues:write` | `open_or_comment_issue` |
+
+There is no admin scope. Each tool checks its own scope; a read tool without its scope returns
+`missing_scope` in `unavailable`, a write tool returns `outcome: "refused"` and makes no GitHub call.
+Write tools also refuse any repo that is not in `CI_TRIAGE_REPOS`, and refuse everything while that
+list is empty.
+
+Writes are idempotent, so an agent that retries doesn't act twice:
+
+- `rerun_failed_jobs` is keyed by repo, run id and run attempt. It only acts on a completed, failed
+  attempt, and a second call for the same attempt returns `already_requested`. Once the re-run creates
+  attempt 2, that attempt can be re-run in turn.
+- `open_or_comment_issue` hashes the error signature into a marker (`citriage` plus 12 hex characters)
+  that goes into the issue body. It looks for an open issue with that marker before opening one, and
+  puts a per-run marker in each note so the same run is noted once.
+- Keys are kept in `.ci-triage-state/writes.json` under a lock. If that file is lost, the markers on
+  GitHub are the fallback. See [docs/decisions/0001-scoped-idempotent-writes.md](docs/decisions/0001-scoped-idempotent-writes.md).
+
+Over stdio there is no token, so the scopes come from `CI_TRIAGE_STDIO_SCOPES`, which defaults to
+`ci:read,issues:read`: writes are off unless you turn them on.
 
 ## When a source fails
 
@@ -45,6 +75,8 @@ How each failure is handled:
 - **Timeouts**: each source call has its own time limit, so a slow log download doesn't hold up the
   issue search.
 - **Repo scope**: with `CI_TRIAGE_REPOS` set, any other repo is refused before a request is made.
+- **Switched off**: `CI_TRIAGE_DISABLED_SOURCES=github_issues,runbooks` makes those sources answer
+  `disabled`, as if they were down. The eval uses this to check what the agent says when a source is missing.
 
 ## Run it
 
@@ -63,7 +95,8 @@ Fill in `.env` (it is git-ignored):
 | `CI_TRIAGE_REPOS` | Comma-separated `owner/name` list the server may read. Empty means any repo the token can see. |
 | `CI_TRIAGE_RUNBOOK_DIRS` | Directories of markdown runbooks, separated by `:`. This repo ships three example runbooks in `runbooks/`. |
 
-Optional: `CI_TRIAGE_GITHUB_TIMEOUT_S` (15), `CI_TRIAGE_LOG_TIMEOUT_S` (30),
+Optional: `CI_TRIAGE_STDIO_SCOPES` (`ci:read,issues:read`), `CI_TRIAGE_DISABLED_SOURCES`,
+`CI_TRIAGE_STATE_DIR` (`.ci-triage-state`), `CI_TRIAGE_GITHUB_TIMEOUT_S` (15), `CI_TRIAGE_LOG_TIMEOUT_S` (30),
 `CI_TRIAGE_MAX_LOG_BYTES` (5000000), `CI_TRIAGE_MAX_RATE_LIMIT_WAIT_S` (10), `GITHUB_API_URL`.
 
 ### In Claude Code
@@ -76,6 +109,26 @@ claude mcp add ci-triage -- uv run --directory /path/to/ci-triage-mcp ci-triage-
 ```
 
 The server reads `.env` from the directory it is started in.
+
+### Over HTTP with tokens
+
+```bash
+uv run python scripts/mint_token.py viewer
+uv run python scripts/mint_token.py maintainer
+CI_TRIAGE_TOKENS_FILE=.ci-triage-state/tokens.json uv run ci-triage-mcp --http --port 8000
+```
+
+`mint_token.py` prints a token once and stores only its SHA-256 hash, with its scopes and a 30-day
+expiry. `viewer` gets `ci:read issues:read`; `maintainer` gets all four scopes; any other name needs
+`--scopes`. Clients send `Authorization: Bearer <token>` to `http://127.0.0.1:8000/mcp`. A request
+without a valid token gets a 401 that points at the server's OAuth protected-resource metadata.
+
+```bash
+claude mcp add --transport http ci-triage http://127.0.0.1:8000/mcp --header "Authorization: Bearer <token>"
+```
+
+These are pre-shared tokens, not an OAuth flow: the server only verifies them. A real deployment would
+swap `StaticTokenVerifier` for one that checks tokens from the team's identity provider.
 
 ### Any other MCP client
 
@@ -124,4 +177,7 @@ lines of each log. Review a recording before committing it.
   first 10 commits only.
 - Runbook search is keyword-based (BM25 over markdown sections), reads local folders only, and has no
   idea whether a runbook is stale.
-- No HTTP transport, auth, scopes or write tools yet: those are milestone 2.
+- The write ledger is a JSON file behind an in-process lock, so idempotency holds for one server
+  process. Several replicas would need a shared store. GitHub search is eventually consistent, so the
+  marker fallback can miss an issue opened seconds earlier by another process.
+- `open_or_comment_issue` only finds open issues; if the tracking issue was closed, it opens a new one.

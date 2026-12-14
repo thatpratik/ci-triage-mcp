@@ -17,6 +17,8 @@ Reason = Literal[
     "upstream_error",
     "invalid_input",
     "partial",
+    "disabled",
+    "missing_scope",
 ]
 
 
@@ -135,4 +137,26 @@ class TriageReport(BaseModel):
     suspect_commits: list[CommitInfo]
     last_good_sha: str | None
     runbooks: list[RunbookHit]
+    unavailable: list[Unavailable]
+
+
+class WriteResult(BaseModel):
+    action: Literal["rerun_failed_jobs", "open_or_comment_issue"]
+    outcome: Literal[
+        "rerun_requested",
+        "already_requested",
+        "run_in_progress",
+        "run_not_failed",
+        "issue_opened",
+        "commented",
+        "already_commented",
+        "refused",
+        "failed",
+    ]
+    repo: str
+    idempotency_key: str | None
+    run_id: int | None = None
+    issue_number: int | None = None
+    url: str | None = None
+    detail: str
     unavailable: list[Unavailable]

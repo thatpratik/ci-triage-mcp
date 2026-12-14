@@ -4,30 +4,51 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from typing import Annotated, Literal
 
+from mcp.server.auth.settings import AuthSettings
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
+from .auth import StaticTokenVerifier, current_client, current_scopes
 from .config import Settings
 from .github import GitHubClient
-from .models import IssueSearch, RecentRuns, RunbookSearch, RunFailure, SuspectChanges, TriageReport
+from .models import IssueSearch, RecentRuns, RunbookSearch, RunFailure, SuspectChanges, TriageReport, WriteResult
 from .service import TriageService
+from .writes import WriteService
 
 INSTRUCTIONS = """\
 Tools for triaging failing GitHub Actions builds. Start with triage_run when you have a run id, or
 list_recent_runs to find one. Every result has an `unavailable` list: when a source failed (rate limit,
 expired logs, missing token, timeout) the rest of the result is still valid, and you should say which
-source was missing instead of guessing what it would have shown. All tools are read-only."""
+source was missing instead of guessing what it would have shown. The two write tools (rerun_failed_jobs,
+open_or_comment_issue) need their own scopes, only touch repos on the server's allow-list, and are safe to
+retry: a repeated call returns the earlier outcome instead of acting twice."""
 
 READ_ONLY = ToolAnnotations(read_only_hint=True, destructive_hint=False, idempotent_hint=True, open_world_hint=True)
+WRITE = ToolAnnotations(read_only_hint=False, destructive_hint=False, idempotent_hint=True, open_world_hint=True)
 
 Repo = Annotated[str, Field(description="GitHub repository as owner/name")]
 RunId = Annotated[int, Field(description="GitHub Actions workflow run id")]
 
 
-def build_server(settings: Settings, github: GitHubClient | None = None) -> MCPServer:
+def build_server(settings: Settings, github: GitHubClient | None = None, http: bool = False) -> MCPServer:
     client = github or GitHubClient(settings)
-    service = TriageService(settings, client)
+    scopes = lambda: current_scopes(settings)
+    service = TriageService(settings, client, scopes)
+    writes = WriteService(settings, client, scopes, current_client)
+    auth_kwargs: dict = {}
+    if http:
+        if settings.tokens_file is None:
+            raise ValueError("HTTP mode needs CI_TRIAGE_TOKENS_FILE; mint tokens with scripts/mint_token.py")
+        auth_kwargs = dict(
+            token_verifier=StaticTokenVerifier(settings.tokens_file, settings.resource_url),
+            auth=AuthSettings(
+                issuer_url=settings.issuer_url or settings.resource_url.rsplit("/", 1)[0],
+                resource_server_url=settings.resource_url,
+                required_scopes=[],
+                validate_token_resource=True,
+            ),
+        )
 
     @asynccontextmanager
     async def lifespan(_: MCPServer) -> AsyncIterator[None]:
@@ -36,7 +57,7 @@ def build_server(settings: Settings, github: GitHubClient | None = None) -> MCPS
         finally:
             await client.aclose()
 
-    mcp = MCPServer("ci-triage", instructions=INSTRUCTIONS, version="0.1.0", lifespan=lifespan)
+    mcp = MCPServer("ci-triage", instructions=INSTRUCTIONS, version="0.2.0", lifespan=lifespan, **auth_kwargs)
 
     @mcp.tool(annotations=READ_ONLY)
     async def list_recent_runs(
@@ -87,5 +108,23 @@ def build_server(settings: Settings, github: GitHubClient | None = None) -> MCPS
     async def triage_run(repo: Repo, run_id: RunId) -> TriageReport:
         """One-call triage of a failed run: failing jobs and trimmed logs, related issues, suspect commits and runbooks."""
         return await service.triage(repo, run_id)
+
+    @mcp.tool(annotations=WRITE)
+    async def rerun_failed_jobs(repo: Repo, run_id: RunId) -> WriteResult:
+        """Re-run only the failed jobs of a completed, failed run. Needs the ci:rerun scope. Calling it again for the
+        same run attempt does nothing and reports the earlier request."""
+        return await writes.rerun_failed_jobs(repo, run_id)
+
+    @mcp.tool(annotations=WRITE)
+    async def open_or_comment_issue(
+        repo: Repo,
+        error_signature: Annotated[str, Field(description="The error_signature from triage_run, used to find the existing issue")],
+        title: Annotated[str, Field(description="Issue title, used only when a new issue is opened")],
+        body: Annotated[str, Field(description="Markdown: what failed, the evidence, and the suspected cause")],
+        run_id: Annotated[int | None, Field(description="The failing run this note is about")] = None,
+    ) -> WriteResult:
+        """Open an issue for a CI failure, or add a note to the open issue that already tracks the same error
+        signature. Needs the issues:write scope. Repeating the call for the same signature and run does nothing."""
+        return await writes.open_or_comment_issue(repo, error_signature, title, body, run_id)
 
     return mcp

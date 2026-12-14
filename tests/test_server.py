@@ -27,18 +27,15 @@ def reasons(payload: dict[str, Any]) -> set[tuple[str, str]]:
     return {(u["source"], u["reason"]) for u in payload["unavailable"]}
 
 
-async def test_all_tools_are_read_only(settings: Settings) -> None:
+async def test_read_tools_are_read_only_and_write_tools_are_not(settings: Settings) -> None:
     async with Client(build_server(settings)) as client:
-        tools = (await client.list_tools()).tools
-    assert {t.name for t in tools} == {
-        "list_recent_runs",
-        "get_run_failure",
-        "search_issues",
-        "find_suspect_changes",
-        "search_runbooks",
-        "triage_run",
-    }
-    assert all(t.annotations and t.annotations.read_only_hint for t in tools)
+        tools = {t.name: t for t in (await client.list_tools()).tools}
+    reads = {"list_recent_runs", "get_run_failure", "search_issues", "find_suspect_changes", "search_runbooks", "triage_run"}
+    writes = {"rerun_failed_jobs", "open_or_comment_issue"}
+    assert set(tools) == reads | writes
+    assert all(tools[name].annotations.read_only_hint for name in reads)
+    assert not any(tools[name].annotations.read_only_hint for name in writes)
+    assert all(tools[name].annotations.idempotent_hint for name in writes)
 
 
 async def test_list_recent_runs(settings: Settings, github_api: respx.MockRouter) -> None:

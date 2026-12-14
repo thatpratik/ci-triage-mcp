@@ -32,9 +32,10 @@ def anyio_backend() -> str:
 
 
 @pytest.fixture
-def settings() -> Settings:
+def settings(tmp_path: Path) -> Settings:
     return Settings(
         github_token="test-token",
+        state_dir=tmp_path / "state",
         allowed_repos=frozenset({REPO}),
         runbook_dirs=(RUNBOOKS,),
         max_rate_limit_wait_s=10.0,
