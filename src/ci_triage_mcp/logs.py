@@ -9,12 +9,15 @@ ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 ERROR_MARK = re.compile(r"^##\[error\]")
 BOILERPLATE = re.compile(r"^Process completed with exit code \d+\.?$")
 EXCEPTION = re.compile(r"\b\w*(?:Error|Exception)\b:?")
+EXCEPTION_WITH_MESSAGE = re.compile(r"\b\w*(?:Error|Exception|ERROR|Error)\b:\s+\S")
+RAISE = re.compile(r"^\s*raise\b")
+ADDRESS = re.compile(r"\b0x[0-9a-fA-F]+\b")
 ERROR_HINT = re.compile(
     r"(?:\bERROR\b|\bFAILED\b|\b\w*(?:Error|Exception)\b|Traceback \(most recent call last\)|npm ERR!|exit code [1-9])"
 )
 STEP_START = re.compile(r"^##\[group\]Run (.*)$")
 HEX = re.compile(r"\b[0-9a-f]{7,40}\b")
-NUMBER = re.compile(r"\b\d+(?:\.\d+)?\b")
+NUMBER = re.compile(r"(?<![\w\-])\d+(?:\.\d+)?(?![\w\-])")
 PATHISH = re.compile(r"(?:/[\w.\-]+){2,}")
 DECORATION = re.compile(r"^[_=\-*\s]{3,}|[_=\-*\s]{3,}$")
 PYTEST_PREFIX = re.compile(r"^(?:E\s+|FAILED\s+\S+\s+-\s+|ERROR\s+\S+\s+-\s+)")
@@ -79,6 +82,7 @@ def trim_log(
 
 def _normalise(text: str) -> str:
     text = PYTEST_PREFIX.sub("", text.strip())
+    text = ADDRESS.sub(" ", text)
     text = PATHISH.sub(" ", text)
     text = HEX.sub(" ", text)
     text = NUMBER.sub(" ", text)
@@ -88,9 +92,18 @@ def _normalise(text: str) -> str:
 
 def error_signature(error_lines: list[str]) -> str | None:
     candidates = [line for line in error_lines if line.strip() and not BOILERPLATE.match(line.strip())]
-    candidates.sort(key=lambda line: 0 if EXCEPTION.search(line) else 1)
+    def rank(line: str) -> int:
+        if RAISE.match(line):
+            return 3
+        if EXCEPTION_WITH_MESSAGE.search(line):
+            return 0
+        if EXCEPTION.search(line):
+            return 1
+        return 2
+
+    candidates.sort(key=rank)
     for line in candidates:
         text = _normalise(line)
         if len(text) >= 8:
-            return text[:120]
+            return text[:120].rstrip()
     return None

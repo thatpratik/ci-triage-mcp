@@ -1,0 +1,452 @@
+{
+  "url": "https://api.github.com/repos/pandas-dev/pandas/compare/ab75e0ff1c43cd30040971d6f7eed496a527f837...586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+  "html_url": "https://github.com/pandas-dev/pandas/compare/ab75e0ff1c43cd30040971d6f7eed496a527f837...586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+  "permalink_url": "https://github.com/pandas-dev/pandas/compare/pandas-dev:ab75e0f...pandas-dev:586a39b",
+  "diff_url": "https://github.com/pandas-dev/pandas/compare/ab75e0ff1c43cd30040971d6f7eed496a527f837...586a39b1e82ed541ae14e6f00ef493cd2e71fab8.diff",
+  "patch_url": "https://github.com/pandas-dev/pandas/compare/ab75e0ff1c43cd30040971d6f7eed496a527f837...586a39b1e82ed541ae14e6f00ef493cd2e71fab8.patch",
+  "base_commit": {
+    "sha": "ab75e0ff1c43cd30040971d6f7eed496a527f837",
+    "commit": {
+      "author": {
+        "name": "waniiakhaliid",
+        "date": "2026-12-11T22:39:41Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "date": "2026-12-11T22:39:41Z"
+      },
+      "message": "DOC: fix remaining broken links in source files (GH#70086) (#72947)",
+      "tree": {
+        "sha": "c711d8d7336081f0c641df748c8c65b6e0c3d0a7",
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/c711d8d7336081f0c641df748c8c65b6e0c3d0a7"
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/ab75e0ff1c43cd30040971d6f7eed496a527f837",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHHutCRC1aQ7uu5UhlAAAHm0QAFa/fI30OTFmMhlUfjs1F8bP\nnNq9EpTMIJ79bTLp7uA0PacAdgQGFgvYCe4kQ34J29YN54HWPwJTeLzYLEfQaEhz\n5VwuN1KGdtr+ZafAAxnC7T/zXkxElxd0D4/nk5jo6fda15N2ADm2DBPCfIgBcBnc\nvIY0yZklAu11Z8ReRIR33MNeaVgmU7urxGtEzZimvG5ocBW+GakJ5xgeXAVzIfvW\nLei94OCsaMMyyJo4JaMDYKqr/sjR4vdQs0DJzwfio+mHVqpAbq/srfb+X+wuj7Jq\n8xzGgPeN74tNmX7nFMXW8z/9W+Uq+yaYMiuegT1uFmyRYnitloRZ1X1KeRW+czJM\npx20XhJb3f00qPlQ3ORtE9wKtwzF1pMS6laLvbKDi+VpOCEZeqKr0dUGIFFmu+bu\n85n0yD6FDEPbqh2sM55sIK9t2kYf1OuNNEzEpRKRhV3OB1tPv42myzE8qwkSeU5K\n1wvOQdsDZ6Dd5Uq8Pgji3MHKJ8dOcJni04j6/GOFe0aFx3LwUMe1QAF+fCn2G9+t\nlZLwRW1LALZcbmAAF5VdIKUpIXpUFjTKEd9BfZnx2OnN6yfE58oerMZ+whQFgjVy\n+A+/IaDBIcabf1BrQTIPiUENjk26Zf85m1M3G9/kW6pF1R9IvNVrQGvzYOL8Jlqo\n1TQTi+nSwNAxhVZseTbo\n=BwDh\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree c711d8d7336081f0c641df748c8c65b6e0c3d0a7\nparent 0b71e2f3a63e9c4c50558d2b67986b50c86843df\nauthor waniiakhaliid <<email>> 1797028781 +0500\ncommitter GitHub <<email>> 1797028781 -0800\n\nDOC: fix remaining broken links in source files (GH#70086) (#72947)",
+        "verified_at": "2026-12-11T22:39:42Z"
+      }
+    },
+    "url": "https://api.github.com/repos/pandas-dev/pandas/commits/ab75e0ff1c43cd30040971d6f7eed496a527f837",
+    "html_url": "https://github.com/pandas-dev/pandas/commit/ab75e0ff1c43cd30040971d6f7eed496a527f837",
+    "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/ab75e0ff1c43cd30040971d6f7eed496a527f837/comments",
+    "author": {
+      "login": "waniiakhaliid",
+      "id": 174727086,
+      "url": "https://api.github.com/users/waniiakhaliid",
+      "html_url": "https://github.com/waniiakhaliid",
+      "followers_url": "https://api.github.com/users/waniiakhaliid/followers",
+      "following_url": "https://api.github.com/users/waniiakhaliid/following{/other_user}",
+      "gists_url": "https://api.github.com/users/waniiakhaliid/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/waniiakhaliid/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/waniiakhaliid/subscriptions",
+      "organizations_url": "https://api.github.com/users/waniiakhaliid/orgs",
+      "repos_url": "https://api.github.com/users/waniiakhaliid/repos",
+      "events_url": "https://api.github.com/users/waniiakhaliid/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/waniiakhaliid/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "0b71e2f3a63e9c4c50558d2b67986b50c86843df",
+        "url": "https://api.github.com/repos/pandas-dev/pandas/commits/0b71e2f3a63e9c4c50558d2b67986b50c86843df",
+        "html_url": "https://github.com/pandas-dev/pandas/commit/0b71e2f3a63e9c4c50558d2b67986b50c86843df"
+      }
+    ]
+  },
+  "merge_base_commit": {
+    "sha": "ab75e0ff1c43cd30040971d6f7eed496a527f837",
+    "commit": {
+      "author": {
+        "name": "waniiakhaliid",
+        "date": "2026-12-11T22:39:41Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "date": "2026-12-11T22:39:41Z"
+      },
+      "message": "DOC: fix remaining broken links in source files (GH#70086) (#72947)",
+      "tree": {
+        "sha": "c711d8d7336081f0c641df748c8c65b6e0c3d0a7",
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/c711d8d7336081f0c641df748c8c65b6e0c3d0a7"
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/ab75e0ff1c43cd30040971d6f7eed496a527f837",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHHutCRC1aQ7uu5UhlAAAHm0QAFa/fI30OTFmMhlUfjs1F8bP\nnNq9EpTMIJ79bTLp7uA0PacAdgQGFgvYCe4kQ34J29YN54HWPwJTeLzYLEfQaEhz\n5VwuN1KGdtr+ZafAAxnC7T/zXkxElxd0D4/nk5jo6fda15N2ADm2DBPCfIgBcBnc\nvIY0yZklAu11Z8ReRIR33MNeaVgmU7urxGtEzZimvG5ocBW+GakJ5xgeXAVzIfvW\nLei94OCsaMMyyJo4JaMDYKqr/sjR4vdQs0DJzwfio+mHVqpAbq/srfb+X+wuj7Jq\n8xzGgPeN74tNmX7nFMXW8z/9W+Uq+yaYMiuegT1uFmyRYnitloRZ1X1KeRW+czJM\npx20XhJb3f00qPlQ3ORtE9wKtwzF1pMS6laLvbKDi+VpOCEZeqKr0dUGIFFmu+bu\n85n0yD6FDEPbqh2sM55sIK9t2kYf1OuNNEzEpRKRhV3OB1tPv42myzE8qwkSeU5K\n1wvOQdsDZ6Dd5Uq8Pgji3MHKJ8dOcJni04j6/GOFe0aFx3LwUMe1QAF+fCn2G9+t\nlZLwRW1LALZcbmAAF5VdIKUpIXpUFjTKEd9BfZnx2OnN6yfE58oerMZ+whQFgjVy\n+A+/IaDBIcabf1BrQTIPiUENjk26Zf85m1M3G9/kW6pF1R9IvNVrQGvzYOL8Jlqo\n1TQTi+nSwNAxhVZseTbo\n=BwDh\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree c711d8d7336081f0c641df748c8c65b6e0c3d0a7\nparent 0b71e2f3a63e9c4c50558d2b67986b50c86843df\nauthor waniiakhaliid <<email>> 1797028781 +0500\ncommitter GitHub <<email>> 1797028781 -0800\n\nDOC: fix remaining broken links in source files (GH#70086) (#72947)",
+        "verified_at": "2026-12-11T22:39:42Z"
+      }
+    },
+    "url": "https://api.github.com/repos/pandas-dev/pandas/commits/ab75e0ff1c43cd30040971d6f7eed496a527f837",
+    "html_url": "https://github.com/pandas-dev/pandas/commit/ab75e0ff1c43cd30040971d6f7eed496a527f837",
+    "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/ab75e0ff1c43cd30040971d6f7eed496a527f837/comments",
+    "author": {
+      "login": "waniiakhaliid",
+      "id": 174727086,
+      "url": "https://api.github.com/users/waniiakhaliid",
+      "html_url": "https://github.com/waniiakhaliid",
+      "followers_url": "https://api.github.com/users/waniiakhaliid/followers",
+      "following_url": "https://api.github.com/users/waniiakhaliid/following{/other_user}",
+      "gists_url": "https://api.github.com/users/waniiakhaliid/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/waniiakhaliid/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/waniiakhaliid/subscriptions",
+      "organizations_url": "https://api.github.com/users/waniiakhaliid/orgs",
+      "repos_url": "https://api.github.com/users/waniiakhaliid/repos",
+      "events_url": "https://api.github.com/users/waniiakhaliid/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/waniiakhaliid/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "0b71e2f3a63e9c4c50558d2b67986b50c86843df",
+        "url": "https://api.github.com/repos/pandas-dev/pandas/commits/0b71e2f3a63e9c4c50558d2b67986b50c86843df",
+        "html_url": "https://github.com/pandas-dev/pandas/commit/0b71e2f3a63e9c4c50558d2b67986b50c86843df"
+      }
+    ]
+  },
+  "status": "ahead",
+  "ahead_by": 3,
+  "behind_by": 0,
+  "total_commits": 3,
+  "commits": [
+    {
+      "sha": "14e47413cab9a8d3bcbbb98a88f9e12b4762e446",
+      "commit": {
+        "author": {
+          "name": "Kian Eliasi",
+          "date": "2026-12-12T18:58:26Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "date": "2026-12-12T18:58:26Z"
+        },
+        "message": "DOC: Correct sort criteria of sort whatsnew script (#72971)",
+        "tree": {
+          "sha": "cd28cdd3c61bc229203c34474129c380c1c7b42a",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/cd28cdd3c61bc229203c34474129c380c1c7b42a"
+        },
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/14e47413cab9a8d3bcbbb98a88f9e12b4762e446",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHZlSCRC1aQ7uu5UhlAAAa8gQAGh+25L8SGjFPAqfwvFmDZF5\nWK9Bc60V9H9AUbo1LNZiRbp0+55847sKsC0hN3M/wq995Nic7CaEnxpqQJ2q/WrX\nv4WilnCpnan3faFBPGzOP6RfAneXA3wXqZRefpryMPryWd4NGCI8x1TX48pgMNPv\nlkfivTlX02DFyR+iPF+XVBafDzTpFlRwN7e5uMcBGrqIav85vK2eFlB9/gvVLxgG\nfgbZ8LjbrGl5u3EcWAJ4cS8Ohf8lISvybyvvWve9n8XJx9OCJReSnc3F32/ugxcP\nofgrvbqBJZ7eWVUEgcErExDBBVlL2f6MlW1srDgp5UY78rE4U57W3nlj7lm6Bai5\n/gduj3I3CWw+133xOA73Lzz+srs9yLDkWaJxxLp2i73kXkHDfkCjGBY4gq5syPXh\nz4vunx9I+slGs7FBIFvNG66gZZ7FLYMDGhlOW60UVp1ap9mDFTohSb3EDgKS3sxZ\ngH90NLCmV5NdNKSrkecO67N8KFbavWK3sQu8ql3IS88vgCyXtPfWzhsOM4bAW5Xf\nhLbqhMKS91lhMRKfacChD4K5k9XEJM5jXQ7A0cX6r6Zf0ZMUG4KY97xmgH8JT3aX\nXM7t2VfcFBV6IbE2oiNx6FlL864hM7mcbpceHrAt3R6q26FYt4gyL/EcmnkTDART\nV9uGUZWOkoIqEtSF6K8k\n=KxQI\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree cd28cdd3c61bc229203c34474129c380c1c7b42a\nparent ab75e0ff1c43cd30040971d6f7eed496a527f837\nauthor Kian Eliasi <<email>> 1797101906 +0330\ncommitter GitHub <<email>> 1797101906 -0800\n\nDOC: Correct sort criteria of sort whatsnew script (#72971)",
+          "verified_at": "2026-12-12T18:58:27Z"
+        }
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/commits/14e47413cab9a8d3bcbbb98a88f9e12b4762e446",
+      "html_url": "https://github.com/pandas-dev/pandas/commit/14e47413cab9a8d3bcbbb98a88f9e12b4762e446",
+      "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/14e47413cab9a8d3bcbbb98a88f9e12b4762e446/comments",
+      "author": {
+        "login": "kianelbo",
+        "id": 34425507,
+        "url": "https://api.github.com/users/kianelbo",
+        "html_url": "https://github.com/kianelbo",
+        "followers_url": "https://api.github.com/users/kianelbo/followers",
+        "following_url": "https://api.github.com/users/kianelbo/following{/other_user}",
+        "gists_url": "https://api.github.com/users/kianelbo/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/kianelbo/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/kianelbo/subscriptions",
+        "organizations_url": "https://api.github.com/users/kianelbo/orgs",
+        "repos_url": "https://api.github.com/users/kianelbo/repos",
+        "events_url": "https://api.github.com/users/kianelbo/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/kianelbo/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "ab75e0ff1c43cd30040971d6f7eed496a527f837",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/commits/ab75e0ff1c43cd30040971d6f7eed496a527f837",
+          "html_url": "https://github.com/pandas-dev/pandas/commit/ab75e0ff1c43cd30040971d6f7eed496a527f837"
+        }
+      ]
+    },
+    {
+      "sha": "c1382919764a756b7910725a4f24b6c6ac8ca202",
+      "commit": {
+        "author": {
+          "name": "Aidan Feldman",
+          "date": "2026-12-12T19:03:09Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "date": "2026-12-12T19:03:09Z"
+        },
+        "message": "BUG/DOC: preserve UTC in RSS publication dates (#72920)\n\nCo-authored-by: Copilot <<email>>",
+        "tree": {
+          "sha": "384dd8e16691f435267fc9bb32b53b853d9d1e57",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/384dd8e16691f435267fc9bb32b53b853d9d1e57"
+        },
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/c1382919764a756b7910725a4f24b6c6ac8ca202",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHZptCRC1aQ7uu5UhlAAASfwQAD3PgAmV7i1JN7k2CbyWmDk7\ndaatocllo/xO9jqY9HIFAfZi6vPjBLRERFbI868ViSFyM5CIS3//lQ8bZnSYG22p\np8I+P1JHbKOPXOU8RmBUtt6L1+2FjxNZMYfRtksn29eH18sMQ+HyWTHGF4jRAYKL\n8Y1mKn2Md4HbeCX5mPcdttDDhwAYprfZBaV7ZKxcpWFrOC8+vBKTwmTxl/zO3yeX\nt2oY5fFP6ThgOaGYNNvmcelnVnrNaQvbXGnvzFM88DJeh1hi3T2A3hI840zpomkU\nIjQd1cvuMnyU2l6rtQikgiAtq0V1qJx0zWEHGBMD6ViK5qLe5KTqsEzE/qjhb3YC\nEcYhyr3ix7oPb24XZVbN1BP9XcYQemICOkA4P8kEpFiB16TFQwhGTdEiAMm/Mbg/\ndPO/4Wlm1b9/OYF1hGjfvnbHJusm1w5iLvEhwIYALXNP8/wPechgh9PLbt0QfwlU\nsohmyUK5/URe2xAewyZq/NFyQ3x7tq9E7lpmfJ5qaf+Ffo4Ot6ZgnrO4Jnp5nqhh\nRz3MsKftXiqrusxtK5cR/QDSwv3rSODBwYhAguizgthmeQyGYdGNSVaquzSBERn6\n8sB5CSW9/rXbBk+X+i9gXMGRGFLB5nWQl/2xyEkVpqCxxkqwdPMuI/UZEXlT345u\nf+ekcHJPVd1iELZMMdwJ\n=bxL3\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 384dd8e16691f435267fc9bb32b53b853d9d1e57\nparent 14e47413cab9a8d3bcbbb98a88f9e12b4762e446\nauthor Aidan Feldman <<email>> 1797102189 -0500\ncommitter GitHub <<email>> 1797102189 -0800\n\nBUG/DOC: preserve UTC in RSS publication dates (#72920)\n\nCo-authored-by: Copilot <<email>>",
+          "verified_at": "2026-12-12T19:03:10Z"
+        }
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/commits/c1382919764a756b7910725a4f24b6c6ac8ca202",
+      "html_url": "https://github.com/pandas-dev/pandas/commit/c1382919764a756b7910725a4f24b6c6ac8ca202",
+      "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/c1382919764a756b7910725a4f24b6c6ac8ca202/comments",
+      "author": {
+        "login": "afeld",
+        "id": 86842,
+        "url": "https://api.github.com/users/afeld",
+        "html_url": "https://github.com/afeld",
+        "followers_url": "https://api.github.com/users/afeld/followers",
+        "following_url": "https://api.github.com/users/afeld/following{/other_user}",
+        "gists_url": "https://api.github.com/users/afeld/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/afeld/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/afeld/subscriptions",
+        "organizations_url": "https://api.github.com/users/afeld/orgs",
+        "repos_url": "https://api.github.com/users/afeld/repos",
+        "events_url": "https://api.github.com/users/afeld/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/afeld/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "14e47413cab9a8d3bcbbb98a88f9e12b4762e446",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/commits/14e47413cab9a8d3bcbbb98a88f9e12b4762e446",
+          "html_url": "https://github.com/pandas-dev/pandas/commit/14e47413cab9a8d3bcbbb98a88f9e12b4762e446"
+        }
+      ]
+    },
+    {
+      "sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "commit": {
+        "author": {
+          "name": "rakshit rawat",
+          "date": "2026-12-12T23:33:35Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "date": "2026-12-12T23:33:35Z"
+        },
+        "message": "BUG : raise ValueError for invalid how in Series.dropna (GH#72530) (#72979)",
+        "tree": {
+          "sha": "06dd401ccd54aff3c7e7a8294c5136d04d1ed7ef",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/06dd401ccd54aff3c7e7a8294c5136d04d1ed7ef"
+        },
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHdnPCRC1aQ7uu5UhlAAAzhQQACcPBAAloJ1LzZfHsNe3GoSD\n7aSbdttHs7L7l4S24R7ZmublQWuCQ4l7q0CEWdx/4y1VVFFgfl6eISYf7cz/VcB4\nq/xsoZFV4r9BZhJWRa437z0nazWbwyt6KPHQZfvE0CwKyI5zGTDMpC/WAW4LgE73\n2UP3eksmYS71xaL0mg8e/417wDKe/zVpLQKQRnGpvZL9LI/yAqD42zp0sFCHKHqM\n4dZIBYEzZ4yr3r/M7eEunMCQbVdZ64/T0msictWOKVpOYWcGrCu6l2uwLzXxJg1l\nEZhk1KA0j6ddAHcNpBPC1HtmCte6Nc2X3X2YifUFhDdXvxwTnTnk2Zd4bnuDBFmd\nJtyR80d6nWesl4HrcOC+0IS6H7yW5xnewg5GABpNyveQdeFVlU2K4VNWAyE2eYWQ\nXW9hz9S8ZUbgXbCfAhRI+c9oQ0S4VaBFuGdt0eQIRaIRYxLkQh5Jm2Lwpp/R9eSQ\nr8DBxtTmUYS9fOeo+MKwZH8qamriNU25ZG37yW1lUNlILunG6NkhrR3qoyJyosbU\n4PUV25Up0IKHUYXlXWpI7JPNqVxTqHpIYnmcANlp9v5MjbNP7YIs7QicUH5hrcq+\n+7S8q9Kz3PR7ivSeFtqFdDS/X73UtlDbohI2RhSGelaj9oluRlf8GoMeGv3oLbeu\n+6/8a1/C/GKxWk26gsgK\n=508R\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 06dd401ccd54aff3c7e7a8294c5136d04d1ed7ef\nparent c1382919764a756b7910725a4f24b6c6ac8ca202\nauthor rakshit rawat <<email>> 1797118415 +0530\ncommitter GitHub <<email>> 1797118415 -0800\n\nBUG : raise ValueError for invalid how in Series.dropna (GH#72530) (#72979)",
+          "verified_at": "2026-12-12T23:33:36Z"
+        }
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/commits/586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "html_url": "https://github.com/pandas-dev/pandas/commit/586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/586a39b1e82ed541ae14e6f00ef493cd2e71fab8/comments",
+      "author": {
+        "login": "rrawat10",
+        "id": 184249323,
+        "url": "https://api.github.com/users/rrawat10",
+        "html_url": "https://github.com/rrawat10",
+        "followers_url": "https://api.github.com/users/rrawat10/followers",
+        "following_url": "https://api.github.com/users/rrawat10/following{/other_user}",
+        "gists_url": "https://api.github.com/users/rrawat10/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/rrawat10/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/rrawat10/subscriptions",
+        "organizations_url": "https://api.github.com/users/rrawat10/orgs",
+        "repos_url": "https://api.github.com/users/rrawat10/repos",
+        "events_url": "https://api.github.com/users/rrawat10/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/rrawat10/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "c1382919764a756b7910725a4f24b6c6ac8ca202",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/commits/c1382919764a756b7910725a4f24b6c6ac8ca202",
+          "html_url": "https://github.com/pandas-dev/pandas/commit/c1382919764a756b7910725a4f24b6c6ac8ca202"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "sha": "b19f2c63ce5595992f36d958365425500135b5d0",
+      "filename": "doc/source/whatsnew/v3.2.0.rst",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/586a39b1e82ed541ae14e6f00ef493cd2e71fab8/doc%2Fsource%2Fwhatsnew%2Fv3.2.0.rst",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/586a39b1e82ed541ae14e6f00ef493cd2e71fab8/doc%2Fsource%2Fwhatsnew%2Fv3.2.0.rst",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/doc%2Fsource%2Fwhatsnew%2Fv3.2.0.rst?ref=586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "patch": "@@ -408,6 +408,7 @@ Missing\n - Bug in :meth:`DataFrame.mask`, :meth:`DataFrame.where`, :meth:`Series.mask`, and :meth:`Series.where` handling missing values in a nullable boolean ``cond`` inconsistently between the two methods and depending on ``inplace``; missing values are now treated as ``False``, as in boolean indexing (:issue:`35429`, :issue:`52955`, :issue:`56844`, :issue:`60729`)\n - Bug in :func:`array`, :meth:`Series.map`, :meth:`Index.insert`, the :class:`DataFrame` constructor and setting with enlargement with the ``future.distinguish_nan_and_na`` option enabled converting ``NaN`` to ``NA`` for nullable and PyArrow dtypes, or raising for :meth:`Series.map` on nullable integer data when every result is ``NaN`` (:issue:`71870`)\n - Bug in :meth:`Series.drop_duplicates`, :meth:`Series.unique`, :meth:`Series.value_counts`, :meth:`Series.isin` and related methods on ``object`` dtype treating NumPy NaN scalars such as ``np.float64(\"nan\")`` as distinct values (:issue:`16632`)\n+- Bug in :meth:`Series.dropna` accepting invalid ``how`` values instead of raising ``ValueError`` (:issue:`72530`)\n - Bug in :meth:`Series.eq`, :meth:`Series.ne`, :meth:`Series.lt`, :meth:`Series.le`, :meth:`Series.gt` and :meth:`Series.ge` on ``object`` data with a :class:`Series` or list-like ``other`` not treating ``None`` and ``pd.NA`` as missing, unlike the operators (:issue:`20442`)\n - Bug in :meth:`Series.map` and :meth:`Index.map` with the ``future.distinguish_nan_and_na`` option enabled turning ``None`` results and values missing from a dict or :class:`Series` mapper into ``NaN`` instead of ``NA`` for nullable and PyArrow dtypes (:issue:`71949`)\n - Bug in :meth:`Series.value_counts`, :meth:`Index.value_counts` and :meth:`.SeriesGroupBy.value_counts` with ``bins`` ignoring ``dropna=False``; missing values and values outside the bins are now counted in a ``NaN`` row (:issue:`25970`)"
+    },
+    {
+      "sha": "3d062d02c7ba072367b80a4ee5691436e8adbad8",
+      "filename": "doc/sphinxext/pandas_website.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 4,
+      "changes": 6,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/586a39b1e82ed541ae14e6f00ef493cd2e71fab8/doc%2Fsphinxext%2Fpandas_website.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/586a39b1e82ed541ae14e6f00ef493cd2e71fab8/doc%2Fsphinxext%2Fpandas_website.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/doc%2Fsphinxext%2Fpandas_website.py?ref=586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "patch": "@@ -26,7 +26,6 @@\n import re\n import shutil\n import sys\n-import time\n from typing import (\n     TYPE_CHECKING,\n     Any,\n@@ -108,9 +107,8 @@ def blog_add_posts(context):\n         for feed_url in context[\"blog\"][\"feed\"]:\n             feed_data = feedparser.parse(feed_url)\n             for entry in feed_data.entries:\n-                published = datetime.datetime.fromtimestamp(\n-                    time.mktime(entry.published_parsed)\n-                )\n+                # feedparser normalizes dates to UTC; keep them naive like local posts.\n+                published = datetime.datetime(*entry.published_parsed[:6])\n                 summary = re.sub(tag_expr, \"\", entry.summary)\n                 posts.append(\n                     {"
+    },
+    {
+      "sha": "6b2ea69891906b3dc86d035c1091974708837191",
+      "filename": "doc/sphinxext/tests/test_pandas_website.py",
+      "status": "modified",
+      "additions": 51,
+      "deletions": 0,
+      "changes": 51,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/586a39b1e82ed541ae14e6f00ef493cd2e71fab8/doc%2Fsphinxext%2Ftests%2Ftest_pandas_website.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/586a39b1e82ed541ae14e6f00ef493cd2e71fab8/doc%2Fsphinxext%2Ftests%2Ftest_pandas_website.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/doc%2Fsphinxext%2Ftests%2Ftest_pandas_website.py?ref=586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "patch": "@@ -1,12 +1,14 @@\n import datetime\n import pathlib\n import sys\n+import time\n from types import SimpleNamespace\n from unittest.mock import (  # noqa: TID251\n     mock_open,\n     patch,\n )\n \n+import feedparser\n import pytest\n import requests\n \n@@ -170,6 +172,55 @@ def test_copy_static(tmp_path: pathlib.Path) -> None:\n     assert (output / \"static\" / \"img\" / \"books\" / \"book.gif\").read_bytes() == b\"book\"\n \n \n<email>(not hasattr(time, \"tzset\"), reason=\"requires time.tzset\")\n<email>(\"timezone\", [\"UTC\", \"EST5EDT\"])\n+def test_web_preprocessor_blog_feed_dates_are_utc(\n+    tmp_path: pathlib.Path, monkeypatch, timezone: str\n+) -> None:\n+    posts_path = tmp_path / \"blog\"\n+    posts_path.mkdir()\n+    (posts_path / \"local.md\").write_text(\n+        \"---\\ntitle: Local post\\ndate: 2024-07-20\\n---\\n# Local post\\n\",\n+        encoding=\"utf-8\",\n+    )\n+    feed = feedparser.parse(\n+        \"\"\"\\\n+<rss version=\"2.0\"><channel><title>Feed</title>\n+<item><title>Summer</title><link>https://example.com/summer</link>\n+<description>Summer post</description>\n+<pubDate>Fri, 19 Jul 2024 20:30:00 -0400</pubDate></item>\n+<item><title>Winter</title><link>https://example.com/winter</link>\n+<description>Winter post</description>\n+<pubDate>Sat, 20 Jan 2024 00:30:00 GMT</pubDate></item>\n+</channel></rss>\n+\"\"\"\n+    )\n+    context = {\n+        \"source_path\": tmp_path,\n+        \"blog\": {\n+            \"posts_path\": \"blog\",\n+            \"author\": \"pandas team\",\n+            \"feed_name\": \"pandas blog\",\n+            \"feed\": [\"https://example.com/feed\"],\n+            \"num_posts\": 10,\n+        },\n+    }\n+    try:\n+        with monkeypatch.context() as m:\n+            m.setenv(\"TZ\", timezone)\n+            time.tzset()\n+            m.setattr(feedparser, \"parse\", lambda url: feed)\n+            posts = Preprocessors.blog_add_posts(context)[\"blog\"][\"posts\"]\n+    finally:\n+        time.tzset()\n+\n+    assert [(post[\"title\"], post[\"published\"]) for post in posts] == [\n+        (\"Summer\", datetime.datetime(2024, 7, 20, 0, 30)),\n+        (\"Local post\", datetime.datetime(2024, 7, 20)),\n+        (\"Winter\", datetime.datetime(2024, 1, 20, 0, 30)),\n+    ]\n+\n+\n def test_legacy_heading_ids() -> None:\n     # ids of the headings in the pages previously generated with Python-Markdown,\n     # kept so links to sections of the website pages keep working"
+    },
+    {
+      "sha": "df2e7c47293810b1bd95d108cb18be7904921260",
+      "filename": "pandas/core/series.py",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 2,
+      "changes": 7,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/586a39b1e82ed541ae14e6f00ef493cd2e71fab8/pandas%2Fcore%2Fseries.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/586a39b1e82ed541ae14e6f00ef493cd2e71fab8/pandas%2Fcore%2Fseries.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2Fcore%2Fseries.py?ref=586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "patch": "@@ -7219,8 +7219,8 @@ def dropna(\n                 <https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace>`__\n                 for more details.\n \n-        how : str, optional\n-            Not in use. Kept for compatibility.\n+        how : {'any', 'all', None}, default None\n+            Kept for DataFrame compatibility. All three choices behave identically.\n         ignore_index : bool, default ``False``\n             If ``True``, the resulting axis will be labeled 0, 1, \u2026, n - 1.\n \n@@ -7279,6 +7279,9 @@ def dropna(\n         # Validate the axis parameter\n         self._get_axis_number(axis or 0)\n \n+        if how is not None and (not isinstance(how, str) or how not in (\"any\", \"all\")):\n+            raise ValueError(f\"how must be None, 'any', or 'all', got {how!r}\")\n+\n         if self._can_hold_na:\n             result = remove_na_arraylike(self)\n         elif not inplace:"
+    },
+    {
+      "sha": "006e88ca4ac5ba930220d775f63b8e3e0862fafc",
+      "filename": "pandas/tests/series/methods/test_dropna.py",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 0,
+      "changes": 8,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/586a39b1e82ed541ae14e6f00ef493cd2e71fab8/pandas%2Ftests%2Fseries%2Fmethods%2Ftest_dropna.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/586a39b1e82ed541ae14e6f00ef493cd2e71fab8/pandas%2Ftests%2Fseries%2Fmethods%2Ftest_dropna.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2Ftests%2Fseries%2Fmethods%2Ftest_dropna.py?ref=586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "patch": "@@ -48,6 +48,14 @@ def test_dropna_no_nan(self):\n             assert return_value is None\n             tm.assert_series_equal(s2, ser)\n \n+    @pytest.mark.parametrize(\n+        \"data, how\", [([1.0, np.nan], \"ANY\"), ([], pd.NA), ([1], np.array([\"any\"]))]\n+    )\n+    def test_dropna_invalid_how(self, data, how):\n+        # GH#72530\n+        with pytest.raises(ValueError, match=\"how must be None, 'any', or 'all'\"):\n+            pd.Series(data).dropna(how=how)\n+\n     def test_dropna_intervals(self):\n         ser = pd.Series(\n             [np.nan, 1, 2, 3],"
+    },
+    {
+      "sha": "c1e7aea3e83a075affcb974a15f39f72b4b35c1f",
+      "filename": "scripts/sort_whatsnew_note.py",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 5,
+      "changes": 10,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/586a39b1e82ed541ae14e6f00ef493cd2e71fab8/scripts%2Fsort_whatsnew_note.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/586a39b1e82ed541ae14e6f00ef493cd2e71fab8/scripts%2Fsort_whatsnew_note.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/scripts%2Fsort_whatsnew_note.py?ref=586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "patch": "@@ -1,5 +1,5 @@\n \"\"\"\n-Sort whatsnew note blocks by issue number.\n+Sort whatsnew note blocks alphabetically.\n \n NOTE: this assumes that each entry is on its own line, and ends with an issue number.\n If that's not the case, then an entry might not get sorted. However, virtually all\n@@ -8,13 +8,13 @@\n \n For example:\n \n-- Fixed bug in resample (:issue:`321`)\n-- Fixed bug in groupby (:issue:`123`)\n+- Fixed bug in resample (:issue:`123`)\n+- Fixed bug in groupby (:issue:`321`)\n \n would become\n \n-- Fixed bug in groupby (:issue:`123`)\n-- Fixed bug in resample (:issue:`321`)\n+- Fixed bug in groupby (:issue:`321`)\n+- Fixed bug in resample (:issue:`123`)\n \n The motivation is to reduce merge conflicts by reducing the chances that multiple\n contributors will edit the same line of code."
+    }
+  ]
+}

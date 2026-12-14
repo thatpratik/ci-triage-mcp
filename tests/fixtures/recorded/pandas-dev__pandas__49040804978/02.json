@@ -1,0 +1,4265 @@
+{
+  "total_count": 37,
+  "jobs": [
+    {
+      "id": 150846485142,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485142",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485142",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:41Z",
+      "completed_at": "2026-12-12T23:56:33Z",
+      "name": "Clang (ASAN/UBSAN)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:33:42Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:34:14Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:14Z",
+          "completed_at": "2026-12-12T23:34:25Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:25Z",
+          "completed_at": "2026-12-12T23:39:42Z"
+        },
+        {
+          "name": "Get Sanitizer Path",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:39:42Z",
+          "completed_at": "2026-12-12T23:39:42Z"
+        },
+        {
+          "name": "Test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:39:42Z",
+          "completed_at": "2026-12-12T23:56:31Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-12T23:56:31Z",
+          "completed_at": "2026-12-12T23:56:31Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-12T23:56:31Z",
+          "completed_at": "2026-12-12T23:56:32Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-12T23:56:32Z",
+          "completed_at": "2026-12-12T23:56:32Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485142",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1001245541,
+      "runner_name": "GitHub Actions 1001245541",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485246,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485246",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485246",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:41Z",
+      "completed_at": "2026-12-12T23:38:40Z",
+      "name": "Windows-MinGW",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:41Z",
+          "completed_at": "2026-12-12T23:33:42Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:34:14Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:14Z",
+          "completed_at": "2026-12-12T23:34:43Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:43Z",
+          "completed_at": "2026-12-12T23:38:37Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:38:37Z",
+          "completed_at": "2026-12-12T23:38:37Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T23:38:37Z",
+          "completed_at": "2026-12-12T23:38:39Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-12T23:38:39Z",
+          "completed_at": "2026-12-12T23:38:39Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485246",
+      "labels": [
+        "windows-2025"
+      ],
+      "runner_id": 1001245540,
+      "runner_name": "GitHub Actions 1001245540",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485323,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485323",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485323",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:42Z",
+      "completed_at": "2026-12-13T00:08:53Z",
+      "name": "macos-15-intel py315",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:33:44Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:44Z",
+          "completed_at": "2026-12-12T23:34:30Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:30Z",
+          "completed_at": "2026-12-12T23:35:52Z"
+        },
+        {
+          "name": "Remove link.EXE for Windows",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:35:52Z",
+          "completed_at": "2026-12-12T23:35:52Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:35:52Z",
+          "completed_at": "2026-12-12T23:40:38Z"
+        },
+        {
+          "name": "Test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:40:38Z",
+          "completed_at": "2026-12-13T00:08:47Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-13T00:08:47Z",
+          "completed_at": "2026-12-13T00:08:48Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-13T00:08:48Z",
+          "completed_at": "2026-12-13T00:08:49Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-13T00:08:49Z",
+          "completed_at": "2026-12-13T00:08:50Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485323",
+      "labels": [
+        "macos-15-intel"
+      ],
+      "runner_id": 1001245547,
+      "runner_name": "GitHub Actions 1001245547",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485348,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485348",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485348",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:42Z",
+      "completed_at": "2026-12-12T23:58:48Z",
+      "name": "Clang (ASAN/LSAN)",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:33:45Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:45Z",
+          "completed_at": "2026-12-12T23:34:06Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:06Z",
+          "completed_at": "2026-12-12T23:34:33Z"
+        },
+        {
+          "name": "Install dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:33Z",
+          "completed_at": "2026-12-12T23:35:12Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:35:12Z",
+          "completed_at": "2026-12-12T23:39:49Z"
+        },
+        {
+          "name": "Test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:39:49Z",
+          "completed_at": "2026-12-12T23:58:42Z"
+        },
+        {
+          "name": "Report sanitizer logs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:58:42Z",
+          "completed_at": "2026-12-12T23:58:43Z"
+        },
+        {
+          "name": "Upload sanitizer logs",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T23:58:43Z",
+          "completed_at": "2026-12-12T23:58:43Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-12T23:58:43Z",
+          "completed_at": "2026-12-12T23:58:44Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-12T23:58:44Z",
+          "completed_at": "2026-12-12T23:58:44Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-12T23:58:44Z",
+          "completed_at": "2026-12-12T23:58:44Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485348",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1001245545,
+      "runner_name": "GitHub Actions 1001245545",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485351,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485351",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485351",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:42Z",
+      "completed_at": "2026-12-13T00:02:35Z",
+      "name": "Minimum Versions",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:33:44Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:44Z",
+          "completed_at": "2026-12-12T23:34:18Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:18Z",
+          "completed_at": "2026-12-12T23:35:03Z"
+        },
+        {
+          "name": "Generate extra locales",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:35:03Z",
+          "completed_at": "2026-12-12T23:35:03Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:35:03Z",
+          "completed_at": "2026-12-12T23:35:23Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:35:23Z",
+          "completed_at": "2026-12-12T23:39:25Z"
+        },
+        {
+          "name": "Import check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:39:25Z",
+          "completed_at": "2026-12-12T23:39:27Z"
+        },
+        {
+          "name": "Test (not single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T23:39:27Z",
+          "completed_at": "2026-12-13T00:02:32Z"
+        },
+        {
+          "name": "Test (single_cpu)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-13T00:02:32Z",
+          "completed_at": "2026-12-13T00:02:32Z"
+        },
+        {
+          "name": "Upload test coverage to Codecov",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-13T00:02:32Z",
+          "completed_at": "2026-12-13T00:02:32Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-13T00:02:32Z",
+          "completed_at": "2026-12-13T00:02:32Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-13T00:02:32Z",
+          "completed_at": "2026-12-13T00:02:32Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-13T00:02:32Z",
+          "completed_at": "2026-12-13T00:02:33Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-13T00:02:33Z",
+          "completed_at": "2026-12-13T00:02:33Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485351",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1001245550,
+      "runner_name": "GitHub Actions 1001245550",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485353,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485353",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485353",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:42Z",
+      "completed_at": "2026-12-12T23:54:44Z",
+      "name": "Future configs legacy values",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:33:47Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:47Z",
+          "completed_at": "2026-12-12T23:34:18Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:18Z",
+          "completed_at": "2026-12-12T23:34:43Z"
+        },
+        {
+          "name": "Generate extra locales",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:43Z",
+          "completed_at": "2026-12-12T23:34:43Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:43Z",
+          "completed_at": "2026-12-12T23:35:09Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:35:09Z",
+          "completed_at": "2026-12-12T23:37:53Z"
+        },
+        {
+          "name": "Import check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:37:53Z",
+          "completed_at": "2026-12-12T23:37:54Z"
+        },
+        {
+          "name": "Test (not single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T23:37:54Z",
+          "completed_at": "2026-12-12T23:47:25Z"
+        },
+        {
+          "name": "Test (single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-12T23:47:25Z",
+          "completed_at": "2026-12-12T23:54:36Z"
+        },
+        {
+          "name": "Upload test coverage to Codecov",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-12T23:54:36Z",
+          "completed_at": "2026-12-12T23:54:40Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-12T23:54:40Z",
+          "completed_at": "2026-12-12T23:54:40Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-12T23:54:40Z",
+          "completed_at": "2026-12-12T23:54:40Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-12T23:54:40Z",
+          "completed_at": "2026-12-12T23:54:41Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-12T23:54:41Z",
+          "completed_at": "2026-12-12T23:54:41Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485353",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1001245542,
+      "runner_name": "GitHub Actions 1001245542",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485365,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485365",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485365",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:41Z",
+      "completed_at": "2026-12-12T23:49:21Z",
+      "name": "Numpy Nightly",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:33:44Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:44Z",
+          "completed_at": "2026-12-12T23:34:16Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:16Z",
+          "completed_at": "2026-12-12T23:34:44Z"
+        },
+        {
+          "name": "Generate extra locales",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:44Z",
+          "completed_at": "2026-12-12T23:34:44Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:44Z",
+          "completed_at": "2026-12-12T23:34:53Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:34:53Z",
+          "completed_at": "2026-12-12T23:38:53Z"
+        },
+        {
+          "name": "Import check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:38:53Z",
+          "completed_at": "2026-12-12T23:38:54Z"
+        },
+        {
+          "name": "Test (not single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T23:38:54Z",
+          "completed_at": "2026-12-12T23:49:18Z"
+        },
+        {
+          "name": "Test (single_cpu)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-12T23:49:18Z",
+          "completed_at": "2026-12-12T23:49:18Z"
+        },
+        {
+          "name": "Upload test coverage to Codecov",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-12T23:49:18Z",
+          "completed_at": "2026-12-12T23:49:18Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-12T23:49:18Z",
+          "completed_at": "2026-12-12T23:49:18Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-12T23:49:18Z",
+          "completed_at": "2026-12-12T23:49:18Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-12T23:49:18Z",
+          "completed_at": "2026-12-12T23:49:19Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-12T23:49:19Z",
+          "completed_at": "2026-12-12T23:49:19Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485365",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1001245543,
+      "runner_name": "GitHub Actions 1001245543",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485373,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485373",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485373",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:41Z",
+      "completed_at": "2026-12-12T23:51:29Z",
+      "name": "Locale: zh_CN",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:33:43Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:34:16Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:16Z",
+          "completed_at": "2026-12-12T23:34:43Z"
+        },
+        {
+          "name": "Generate extra locales",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:43Z",
+          "completed_at": "2026-12-12T23:34:59Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:59Z",
+          "completed_at": "2026-12-12T23:35:12Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:35:12Z",
+          "completed_at": "2026-12-12T23:39:11Z"
+        },
+        {
+          "name": "Import check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:39:11Z",
+          "completed_at": "2026-12-12T23:39:13Z"
+        },
+        {
+          "name": "Test (not single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T23:39:13Z",
+          "completed_at": "2026-12-12T23:51:27Z"
+        },
+        {
+          "name": "Test (single_cpu)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-12T23:51:27Z",
+          "completed_at": "2026-12-12T23:51:27Z"
+        },
+        {
+          "name": "Upload test coverage to Codecov",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-12T23:51:27Z",
+          "completed_at": "2026-12-12T23:51:27Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-12T23:51:27Z",
+          "completed_at": "2026-12-12T23:51:27Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-12T23:51:27Z",
+          "completed_at": "2026-12-12T23:51:27Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-12T23:51:27Z",
+          "completed_at": "2026-12-12T23:51:28Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-12T23:51:28Z",
+          "completed_at": "2026-12-12T23:51:28Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485373",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1001245544,
+      "runner_name": "GitHub Actions 1001245544",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485376,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485376",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485376",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:42Z",
+      "completed_at": "2026-12-13T00:28:06Z",
+      "name": "macos-15-intel py312",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:33:45Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:45Z",
+          "completed_at": "2026-12-12T23:34:50Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:50Z",
+          "completed_at": "2026-12-12T23:36:19Z"
+        },
+        {
+          "name": "Remove link.EXE for Windows",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:36:19Z",
+          "completed_at": "2026-12-12T23:36:19Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:36:19Z",
+          "completed_at": "2026-12-12T23:41:24Z"
+        },
+        {
+          "name": "Test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:41:24Z",
+          "completed_at": "2026-12-13T00:28:00Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-13T00:28:00Z",
+          "completed_at": "2026-12-13T00:28:01Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-13T00:28:01Z",
+          "completed_at": "2026-12-13T00:28:02Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-13T00:28:02Z",
+          "completed_at": "2026-12-13T00:28:04Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485376",
+      "labels": [
+        "macos-15-intel"
+      ],
+      "runner_id": 1001245548,
+      "runner_name": "GitHub Actions 1001245548",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485391,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485391",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485391",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:43Z",
+      "completed_at": "2026-12-13T00:04:52Z",
+      "name": "ubuntu-24.04-arm py313",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:44Z",
+          "completed_at": "2026-12-12T23:33:45Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:45Z",
+          "completed_at": "2026-12-12T23:34:19Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:19Z",
+          "completed_at": "2026-12-12T23:34:40Z"
+        },
+        {
+          "name": "Generate extra locales",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:40Z",
+          "completed_at": "2026-12-12T23:34:40Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:40Z",
+          "completed_at": "2026-12-12T23:34:59Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:34:59Z",
+          "completed_at": "2026-12-12T23:37:52Z"
+        },
+        {
+          "name": "Import check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:37:52Z",
+          "completed_at": "2026-12-12T23:37:54Z"
+        },
+        {
+          "name": "Test (not single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T23:37:54Z",
+          "completed_at": "2026-12-12T23:52:32Z"
+        },
+        {
+          "name": "Test (single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-12T23:52:32Z",
+          "completed_at": "2026-12-13T00:04:46Z"
+        },
+        {
+          "name": "Upload test coverage to Codecov",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-13T00:04:46Z",
+          "completed_at": "2026-12-13T00:04:50Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-13T00:04:50Z",
+          "completed_at": "2026-12-13T00:04:50Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-13T00:04:50Z",
+          "completed_at": "2026-12-13T00:04:50Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-13T00:04:50Z",
+          "completed_at": "2026-12-13T00:04:51Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-13T00:04:51Z",
+          "completed_at": "2026-12-13T00:04:51Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485391",
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "runner_id": 1001245554,
+      "runner_name": "GitHub Actions 1001245554",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485404,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485404",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485404",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:42Z",
+      "completed_at": "2026-12-12T23:49:15Z",
+      "name": "Linux-32-bit",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:33:45Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:45Z",
+          "completed_at": "2026-12-12T23:34:13Z"
+        },
+        {
+          "name": "Checkout pandas Repo",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:13Z",
+          "completed_at": "2026-12-12T23:34:40Z"
+        },
+        {
+          "name": "Build environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:40Z",
+          "completed_at": "2026-12-12T23:41:06Z"
+        },
+        {
+          "name": "Run Tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:41:06Z",
+          "completed_at": "2026-12-12T23:49:12Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-12T23:49:12Z",
+          "completed_at": "2026-12-12T23:49:12Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-12T23:49:12Z",
+          "completed_at": "2026-12-12T23:49:12Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485404",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1001245562,
+      "runner_name": "GitHub Actions 1001245562",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485406,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485406",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485406",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:42Z",
+      "completed_at": "2026-12-12T23:54:16Z",
+      "name": "Pyodide build",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:33:45Z"
+        },
+        {
+          "name": "Checkout pandas Repo",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:45Z",
+          "completed_at": "2026-12-12T23:34:11Z"
+        },
+        {
+          "name": "Build and test pandas for Pyodide",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:11Z",
+          "completed_at": "2026-12-12T23:54:12Z"
+        },
+        {
+          "name": "Post Build and test pandas for Pyodide",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:54:12Z",
+          "completed_at": "2026-12-12T23:54:12Z"
+        },
+        {
+          "name": "Post Checkout pandas Repo",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:54:12Z",
+          "completed_at": "2026-12-12T23:54:12Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:54:12Z",
+          "completed_at": "2026-12-12T23:54:13Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485406",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1001245549,
+      "runner_name": "GitHub Actions 1001245549",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485420,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485420",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485420",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:42Z",
+      "completed_at": "2026-12-12T23:50:52Z",
+      "name": "windows-2025 py315",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:33:44Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:44Z",
+          "completed_at": "2026-12-12T23:34:14Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:14Z",
+          "completed_at": "2026-12-12T23:34:37Z"
+        },
+        {
+          "name": "Remove link.EXE for Windows",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:37Z",
+          "completed_at": "2026-12-12T23:34:38Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:38Z",
+          "completed_at": "2026-12-12T23:37:29Z"
+        },
+        {
+          "name": "Test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:37:29Z",
+          "completed_at": "2026-12-12T23:50:48Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-12T23:50:48Z",
+          "completed_at": "2026-12-12T23:50:49Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-12T23:50:49Z",
+          "completed_at": "2026-12-12T23:50:51Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-12T23:50:51Z",
+          "completed_at": "2026-12-12T23:50:51Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485420",
+      "labels": [
+        "windows-2025"
+      ],
+      "runner_id": 1001245557,
+      "runner_name": "GitHub Actions 1001245557",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485433,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485433",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485433",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:43Z",
+      "completed_at": "2026-12-13T00:21:52Z",
+      "name": "macos-15 py312",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:33:44Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:44Z",
+          "completed_at": "2026-12-12T23:34:21Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:21Z",
+          "completed_at": "2026-12-12T23:34:59Z"
+        },
+        {
+          "name": "Remove link.EXE for Windows",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:59Z",
+          "completed_at": "2026-12-12T23:34:59Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:59Z",
+          "completed_at": "2026-12-12T23:37:21Z"
+        },
+        {
+          "name": "Test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:37:21Z",
+          "completed_at": "2026-12-13T00:21:45Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-13T00:21:45Z",
+          "completed_at": "2026-12-13T00:21:46Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-13T00:21:46Z",
+          "completed_at": "2026-12-13T00:21:47Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-13T00:21:47Z",
+          "completed_at": "2026-12-13T00:21:50Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485433",
+      "labels": [
+        "macos-15"
+      ],
+      "runner_id": 1001245560,
+      "runner_name": "GitHub Actions 1001245560",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485434,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485434",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485434",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:43Z",
+      "completed_at": "2026-12-13T00:05:37Z",
+      "name": "windows-2025 py312",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:33:44Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:44Z",
+          "completed_at": "2026-12-12T23:34:19Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:19Z",
+          "completed_at": "2026-12-12T23:34:49Z"
+        },
+        {
+          "name": "Remove link.EXE for Windows",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:49Z",
+          "completed_at": "2026-12-12T23:34:49Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:49Z",
+          "completed_at": "2026-12-12T23:37:53Z"
+        },
+        {
+          "name": "Test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:37:53Z",
+          "completed_at": "2026-12-13T00:05:34Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-13T00:05:34Z",
+          "completed_at": "2026-12-13T00:05:34Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-13T00:05:34Z",
+          "completed_at": "2026-12-13T00:05:36Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-13T00:05:36Z",
+          "completed_at": "2026-12-13T00:05:36Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485434",
+      "labels": [
+        "windows-2025"
+      ],
+      "runner_id": 1001245546,
+      "runner_name": "GitHub Actions 1001245546",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485441,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485441",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485441",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:42Z",
+      "completed_at": "2026-12-13T00:05:59Z",
+      "name": "macos-15 py315",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:33:45Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:45Z",
+          "completed_at": "2026-12-12T23:34:30Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:30Z",
+          "completed_at": "2026-12-12T23:34:59Z"
+        },
+        {
+          "name": "Remove link.EXE for Windows",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:59Z",
+          "completed_at": "2026-12-12T23:34:59Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:59Z",
+          "completed_at": "2026-12-12T23:37:21Z"
+        },
+        {
+          "name": "Test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:37:21Z",
+          "completed_at": "2026-12-13T00:05:50Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-13T00:05:50Z",
+          "completed_at": "2026-12-13T00:05:51Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-13T00:05:51Z",
+          "completed_at": "2026-12-13T00:05:52Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-13T00:05:52Z",
+          "completed_at": "2026-12-13T00:05:57Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485441",
+      "labels": [
+        "macos-15"
+      ],
+      "runner_id": 1001245559,
+      "runner_name": "GitHub Actions 1001245559",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485467,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485467",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485467",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:42Z",
+      "completed_at": "2026-12-13T00:13:58Z",
+      "name": "windows-2025 py313",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:33:44Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:44Z",
+          "completed_at": "2026-12-12T23:34:25Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:25Z",
+          "completed_at": "2026-12-12T23:35:00Z"
+        },
+        {
+          "name": "Remove link.EXE for Windows",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-12T23:35:00Z",
+          "completed_at": "2026-12-12T23:35:00Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:35:00Z",
+          "completed_at": "2026-12-12T23:38:58Z"
+        },
+        {
+          "name": "Test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:38:58Z",
+          "completed_at": "2026-12-13T00:13:53Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-13T00:13:53Z",
+          "completed_at": "2026-12-13T00:13:54Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-13T00:13:54Z",
+          "completed_at": "2026-12-13T00:13:56Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-13T00:13:56Z",
+          "completed_at": "2026-12-13T00:13:56Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485467",
+      "labels": [
+        "windows-2025"
+      ],
+      "runner_id": 1001245556,
+      "runner_name": "GitHub Actions 1001245556",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485494,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485494",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485494",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:42Z",
+      "completed_at": "2026-12-12T23:50:47Z",
+      "name": "Without PyArrow",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:33:43Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:34:16Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:16Z",
+          "completed_at": "2026-12-12T23:34:44Z"
+        },
+        {
+          "name": "Generate extra locales",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:44Z",
+          "completed_at": "2026-12-12T23:34:44Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:44Z",
+          "completed_at": "2026-12-12T23:34:59Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:34:59Z",
+          "completed_at": "2026-12-12T23:39:02Z"
+        },
+        {
+          "name": "Import check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:39:02Z",
+          "completed_at": "2026-12-12T23:39:04Z"
+        },
+        {
+          "name": "Test (not single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T23:39:04Z",
+          "completed_at": "2026-12-12T23:50:45Z"
+        },
+        {
+          "name": "Test (single_cpu)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-12T23:50:45Z",
+          "completed_at": "2026-12-12T23:50:45Z"
+        },
+        {
+          "name": "Upload test coverage to Codecov",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-12T23:50:45Z",
+          "completed_at": "2026-12-12T23:50:45Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-12T23:50:45Z",
+          "completed_at": "2026-12-12T23:50:45Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-12T23:50:45Z",
+          "completed_at": "2026-12-12T23:50:45Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-12T23:50:45Z",
+          "completed_at": "2026-12-12T23:50:46Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-12T23:50:46Z",
+          "completed_at": "2026-12-12T23:50:46Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485494",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1001245551,
+      "runner_name": "GitHub Actions 1001245551",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485516,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485516",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485516",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:42Z",
+      "completed_at": "2026-12-13T00:02:53Z",
+      "name": "ubuntu-24.04 py313",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:33:45Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:45Z",
+          "completed_at": "2026-12-12T23:34:16Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:16Z",
+          "completed_at": "2026-12-12T23:34:40Z"
+        },
+        {
+          "name": "Generate extra locales",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:40Z",
+          "completed_at": "2026-12-12T23:34:40Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:40Z",
+          "completed_at": "2026-12-12T23:34:58Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:34:58Z",
+          "completed_at": "2026-12-12T23:37:45Z"
+        },
+        {
+          "name": "Import check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:37:45Z",
+          "completed_at": "2026-12-12T23:37:46Z"
+        },
+        {
+          "name": "Test (not single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T23:37:46Z",
+          "completed_at": "2026-12-12T23:53:22Z"
+        },
+        {
+          "name": "Test (single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-12T23:53:22Z",
+          "completed_at": "2026-12-13T00:02:48Z"
+        },
+        {
+          "name": "Upload test coverage to Codecov",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-13T00:02:48Z",
+          "completed_at": "2026-12-13T00:02:51Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-13T00:02:51Z",
+          "completed_at": "2026-12-13T00:02:51Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-13T00:02:51Z",
+          "completed_at": "2026-12-13T00:02:51Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-13T00:02:51Z",
+          "completed_at": "2026-12-13T00:02:51Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-13T00:02:51Z",
+          "completed_at": "2026-12-13T00:02:51Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485516",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1001245552,
+      "runner_name": "GitHub Actions 1001245552",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485524,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485524",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485524",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:42Z",
+      "completed_at": "2026-12-12T23:47:18Z",
+      "name": "Freethreading",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:33:44Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:44Z",
+          "completed_at": "2026-12-12T23:34:17Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:17Z",
+          "completed_at": "2026-12-12T23:34:45Z"
+        },
+        {
+          "name": "Generate extra locales",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:45Z",
+          "completed_at": "2026-12-12T23:34:45Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:45Z",
+          "completed_at": "2026-12-12T23:34:54Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:34:54Z",
+          "completed_at": "2026-12-12T23:38:33Z"
+        },
+        {
+          "name": "Import check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:38:33Z",
+          "completed_at": "2026-12-12T23:38:35Z"
+        },
+        {
+          "name": "Test (not single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T23:38:35Z",
+          "completed_at": "2026-12-12T23:47:16Z"
+        },
+        {
+          "name": "Test (single_cpu)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-12T23:47:16Z",
+          "completed_at": "2026-12-12T23:47:16Z"
+        },
+        {
+          "name": "Upload test coverage to Codecov",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-12T23:47:16Z",
+          "completed_at": "2026-12-12T23:47:16Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-12T23:47:16Z",
+          "completed_at": "2026-12-12T23:47:16Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-12T23:47:16Z",
+          "completed_at": "2026-12-12T23:47:16Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-12T23:47:16Z",
+          "completed_at": "2026-12-12T23:47:16Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-12T23:47:16Z",
+          "completed_at": "2026-12-12T23:47:16Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485524",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1001245564,
+      "runner_name": "GitHub Actions 1001245564",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485527,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485527",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485527",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:42Z",
+      "completed_at": "2026-12-13T00:06:44Z",
+      "name": "macos-15 py313",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:33:43Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:34:14Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:14Z",
+          "completed_at": "2026-12-12T23:34:37Z"
+        },
+        {
+          "name": "Remove link.EXE for Windows",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:37Z",
+          "completed_at": "2026-12-12T23:34:37Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:37Z",
+          "completed_at": "2026-12-12T23:36:35Z"
+        },
+        {
+          "name": "Test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:36:35Z",
+          "completed_at": "2026-12-13T00:06:37Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-13T00:06:37Z",
+          "completed_at": "2026-12-13T00:06:37Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-13T00:06:37Z",
+          "completed_at": "2026-12-13T00:06:38Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-13T00:06:38Z",
+          "completed_at": "2026-12-13T00:06:42Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485527",
+      "labels": [
+        "macos-15"
+      ],
+      "runner_id": 1001245561,
+      "runner_name": "GitHub Actions 1001245561",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485528,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485528",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485528",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:41Z",
+      "completed_at": "2026-12-12T23:50:37Z",
+      "name": "Locale: it_IT",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:33:43Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:34:22Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:22Z",
+          "completed_at": "2026-12-12T23:34:54Z"
+        },
+        {
+          "name": "Generate extra locales",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:54Z",
+          "completed_at": "2026-12-12T23:35:08Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:35:08Z",
+          "completed_at": "2026-12-12T23:35:26Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:35:26Z",
+          "completed_at": "2026-12-12T23:39:01Z"
+        },
+        {
+          "name": "Import check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:39:01Z",
+          "completed_at": "2026-12-12T23:39:02Z"
+        },
+        {
+          "name": "Test (not single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T23:39:02Z",
+          "completed_at": "2026-12-12T23:50:34Z"
+        },
+        {
+          "name": "Test (single_cpu)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-12T23:50:34Z",
+          "completed_at": "2026-12-12T23:50:34Z"
+        },
+        {
+          "name": "Upload test coverage to Codecov",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-12T23:50:34Z",
+          "completed_at": "2026-12-12T23:50:34Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-12T23:50:34Z",
+          "completed_at": "2026-12-12T23:50:35Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-12T23:50:35Z",
+          "completed_at": "2026-12-12T23:50:35Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-12T23:50:35Z",
+          "completed_at": "2026-12-12T23:50:35Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-12T23:50:35Z",
+          "completed_at": "2026-12-12T23:50:35Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485528",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1001245565,
+      "runner_name": "GitHub Actions 1001245565",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485549,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485549",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485549",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:41Z",
+      "completed_at": "2026-12-12T23:49:12Z",
+      "name": "Linux-Musl",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:33:42Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:34:18Z"
+        },
+        {
+          "name": "Checkout pandas Repo",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:18Z",
+          "completed_at": "2026-12-12T23:34:56Z"
+        },
+        {
+          "name": "Configure System Packages",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:56Z",
+          "completed_at": "2026-12-12T23:34:57Z"
+        },
+        {
+          "name": "Build environment",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:57Z",
+          "completed_at": "2026-12-12T23:39:57Z"
+        },
+        {
+          "name": "Run Tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:39:57Z",
+          "completed_at": "2026-12-12T23:49:10Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-12T23:49:10Z",
+          "completed_at": "2026-12-12T23:49:10Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-12T23:49:10Z",
+          "completed_at": "2026-12-12T23:49:11Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485549",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1001245566,
+      "runner_name": "GitHub Actions 1001245566",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485551,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485551",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485551",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:42Z",
+      "completed_at": "2026-12-12T23:58:25Z",
+      "name": "windows-2025 py314",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:33:46Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:46Z",
+          "completed_at": "2026-12-12T23:34:25Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:25Z",
+          "completed_at": "2026-12-12T23:35:01Z"
+        },
+        {
+          "name": "Remove link.EXE for Windows",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-12T23:35:01Z",
+          "completed_at": "2026-12-12T23:35:01Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:35:01Z",
+          "completed_at": "2026-12-12T23:38:43Z"
+        },
+        {
+          "name": "Test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:38:43Z",
+          "completed_at": "2026-12-12T23:58:20Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-12T23:58:20Z",
+          "completed_at": "2026-12-12T23:58:21Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-12T23:58:21Z",
+          "completed_at": "2026-12-12T23:58:23Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-12T23:58:23Z",
+          "completed_at": "2026-12-12T23:58:24Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485551",
+      "labels": [
+        "windows-2025"
+      ],
+      "runner_id": 1001245558,
+      "runner_name": "GitHub Actions 1001245558",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485580,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485580",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485580",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:41Z",
+      "completed_at": "2026-12-13T00:01:13Z",
+      "name": "ubuntu-24.04 py312",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:33:44Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:44Z",
+          "completed_at": "2026-12-12T23:34:20Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:20Z",
+          "completed_at": "2026-12-12T23:34:40Z"
+        },
+        {
+          "name": "Generate extra locales",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:40Z",
+          "completed_at": "2026-12-12T23:34:40Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:40Z",
+          "completed_at": "2026-12-12T23:35:06Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:35:06Z",
+          "completed_at": "2026-12-12T23:37:28Z"
+        },
+        {
+          "name": "Import check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:37:28Z",
+          "completed_at": "2026-12-12T23:37:29Z"
+        },
+        {
+          "name": "Test (not single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T23:37:29Z",
+          "completed_at": "2026-12-12T23:51:26Z"
+        },
+        {
+          "name": "Test (single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-12T23:51:26Z",
+          "completed_at": "2026-12-13T00:01:05Z"
+        },
+        {
+          "name": "Upload test coverage to Codecov",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-13T00:01:05Z",
+          "completed_at": "2026-12-13T00:01:08Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-13T00:01:08Z",
+          "completed_at": "2026-12-13T00:01:08Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-13T00:01:08Z",
+          "completed_at": "2026-12-13T00:01:08Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-13T00:01:08Z",
+          "completed_at": "2026-12-13T00:01:09Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-13T00:01:09Z",
+          "completed_at": "2026-12-13T00:01:09Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485580",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1001245567,
+      "runner_name": "GitHub Actions 1001245567",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485587,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485587",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485587",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:44Z",
+      "completed_at": "2026-12-12T23:55:04Z",
+      "name": "ubuntu-24.04-arm py315",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:45Z",
+          "completed_at": "2026-12-12T23:33:46Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:46Z",
+          "completed_at": "2026-12-12T23:34:22Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:22Z",
+          "completed_at": "2026-12-12T23:34:51Z"
+        },
+        {
+          "name": "Generate extra locales",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:51Z",
+          "completed_at": "2026-12-12T23:34:51Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:51Z",
+          "completed_at": "2026-12-12T23:35:11Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:35:11Z",
+          "completed_at": "2026-12-12T23:38:02Z"
+        },
+        {
+          "name": "Import check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:38:02Z",
+          "completed_at": "2026-12-12T23:38:04Z"
+        },
+        {
+          "name": "Test (not single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T23:38:04Z",
+          "completed_at": "2026-12-12T23:46:01Z"
+        },
+        {
+          "name": "Test (single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-12T23:46:01Z",
+          "completed_at": "2026-12-12T23:54:56Z"
+        },
+        {
+          "name": "Upload test coverage to Codecov",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-12T23:54:56Z",
+          "completed_at": "2026-12-12T23:55:00Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-12T23:55:00Z",
+          "completed_at": "2026-12-12T23:55:00Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-12T23:55:00Z",
+          "completed_at": "2026-12-12T23:55:00Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-12T23:55:00Z",
+          "completed_at": "2026-12-12T23:55:01Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-12T23:55:01Z",
+          "completed_at": "2026-12-12T23:55:01Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485587",
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "runner_id": 1001245555,
+      "runner_name": "GitHub Actions 1001245555",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485624,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485624",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485624",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:42Z",
+      "completed_at": "2026-12-13T00:06:27Z",
+      "name": "macos-15-intel py314",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:33:43Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:34:31Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:31Z",
+          "completed_at": "2026-12-12T23:35:38Z"
+        },
+        {
+          "name": "Remove link.EXE for Windows",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:35:38Z",
+          "completed_at": "2026-12-12T23:35:38Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:35:38Z",
+          "completed_at": "2026-12-12T23:39:47Z"
+        },
+        {
+          "name": "Test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:39:47Z",
+          "completed_at": "2026-12-13T00:06:20Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-13T00:06:20Z",
+          "completed_at": "2026-12-13T00:06:22Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-13T00:06:22Z",
+          "completed_at": "2026-12-13T00:06:23Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-13T00:06:23Z",
+          "completed_at": "2026-12-13T00:06:25Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485624",
+      "labels": [
+        "macos-15-intel"
+      ],
+      "runner_id": 1001245574,
+      "runner_name": "GitHub Actions 1001245574",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485646,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485646",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485646",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:42Z",
+      "completed_at": "2026-12-13T00:07:46Z",
+      "name": "macos-15-intel py313",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:33:44Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:44Z",
+          "completed_at": "2026-12-12T23:34:23Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:23Z",
+          "completed_at": "2026-12-12T23:35:26Z"
+        },
+        {
+          "name": "Remove link.EXE for Windows",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:35:26Z",
+          "completed_at": "2026-12-12T23:35:26Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:35:26Z",
+          "completed_at": "2026-12-12T23:38:44Z"
+        },
+        {
+          "name": "Test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:38:44Z",
+          "completed_at": "2026-12-13T00:07:37Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-13T00:07:37Z",
+          "completed_at": "2026-12-13T00:07:37Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-13T00:07:37Z",
+          "completed_at": "2026-12-13T00:07:38Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-13T00:07:38Z",
+          "completed_at": "2026-12-13T00:07:44Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485646",
+      "labels": [
+        "macos-15-intel"
+      ],
+      "runner_id": 1001245576,
+      "runner_name": "GitHub Actions 1001245576",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485647,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485647",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485647",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:41Z",
+      "completed_at": "2026-12-12T23:34:49Z",
+      "name": "Pyarrow Nightly",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:33:43Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:34:15Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:15Z",
+          "completed_at": "2026-12-12T23:34:42Z"
+        },
+        {
+          "name": "Generate extra locales",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:42Z",
+          "completed_at": "2026-12-12T23:34:42Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:42Z",
+          "completed_at": "2026-12-12T23:34:47Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6,
+          "started_at": "2026-12-12T23:34:47Z",
+          "completed_at": "2026-12-12T23:34:47Z"
+        },
+        {
+          "name": "Import check",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7,
+          "started_at": "2026-12-12T23:34:47Z",
+          "completed_at": "2026-12-12T23:34:47Z"
+        },
+        {
+          "name": "Test (not single_cpu)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-12T23:34:47Z",
+          "completed_at": "2026-12-12T23:34:47Z"
+        },
+        {
+          "name": "Test (single_cpu)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-12T23:34:47Z",
+          "completed_at": "2026-12-12T23:34:47Z"
+        },
+        {
+          "name": "Upload test coverage to Codecov",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-12T23:34:47Z",
+          "completed_at": "2026-12-12T23:34:47Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-12T23:34:47Z",
+          "completed_at": "2026-12-12T23:34:47Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-12T23:34:47Z",
+          "completed_at": "2026-12-12T23:34:47Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-12T23:34:47Z",
+          "completed_at": "2026-12-12T23:34:48Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-12T23:34:48Z",
+          "completed_at": "2026-12-12T23:34:48Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485647",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1001245571,
+      "runner_name": "GitHub Actions 1001245571",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485651,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485651",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485651",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:41Z",
+      "completed_at": "2026-12-12T23:39:03Z",
+      "name": "Downstream Compat",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:33:43Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:34:22Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:22Z",
+          "completed_at": "2026-12-12T23:34:49Z"
+        },
+        {
+          "name": "Generate extra locales",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:49Z",
+          "completed_at": "2026-12-12T23:34:49Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:49Z",
+          "completed_at": "2026-12-12T23:34:59Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:34:59Z",
+          "completed_at": "2026-12-12T23:37:56Z"
+        },
+        {
+          "name": "Import check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:37:56Z",
+          "completed_at": "2026-12-12T23:37:57Z"
+        },
+        {
+          "name": "Test (not single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T23:37:57Z",
+          "completed_at": "2026-12-12T23:39:00Z"
+        },
+        {
+          "name": "Test (single_cpu)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-12T23:39:00Z",
+          "completed_at": "2026-12-12T23:39:00Z"
+        },
+        {
+          "name": "Upload test coverage to Codecov",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-12T23:39:00Z",
+          "completed_at": "2026-12-12T23:39:00Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-12T23:39:00Z",
+          "completed_at": "2026-12-12T23:39:00Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-12T23:39:00Z",
+          "completed_at": "2026-12-12T23:39:00Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-12T23:39:00Z",
+          "completed_at": "2026-12-12T23:39:01Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-12T23:39:01Z",
+          "completed_at": "2026-12-12T23:39:01Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485651",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1001245563,
+      "runner_name": "GitHub Actions 1001245563",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485652,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485652",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485652",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:44Z",
+      "completed_at": "2026-12-13T00:06:58Z",
+      "name": "ubuntu-24.04-arm py312",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:45Z",
+          "completed_at": "2026-12-12T23:33:46Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:46Z",
+          "completed_at": "2026-12-12T23:34:25Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:25Z",
+          "completed_at": "2026-12-12T23:34:48Z"
+        },
+        {
+          "name": "Generate extra locales",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:48Z",
+          "completed_at": "2026-12-12T23:34:48Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:48Z",
+          "completed_at": "2026-12-12T23:35:10Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:35:10Z",
+          "completed_at": "2026-12-12T23:38:02Z"
+        },
+        {
+          "name": "Import check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:38:02Z",
+          "completed_at": "2026-12-12T23:38:03Z"
+        },
+        {
+          "name": "Test (not single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T23:38:03Z",
+          "completed_at": "2026-12-12T23:52:55Z"
+        },
+        {
+          "name": "Test (single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-12T23:52:55Z",
+          "completed_at": "2026-12-13T00:06:50Z"
+        },
+        {
+          "name": "Upload test coverage to Codecov",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-13T00:06:50Z",
+          "completed_at": "2026-12-13T00:06:54Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-13T00:06:54Z",
+          "completed_at": "2026-12-13T00:06:54Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-13T00:06:54Z",
+          "completed_at": "2026-12-13T00:06:54Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-13T00:06:54Z",
+          "completed_at": "2026-12-13T00:06:56Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-13T00:06:56Z",
+          "completed_at": "2026-12-13T00:06:56Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485652",
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "runner_id": 1001245572,
+      "runner_name": "GitHub Actions 1001245572",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485665,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485665",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485665",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:43Z",
+      "completed_at": "2026-12-12T23:48:06Z",
+      "name": "ubuntu-24.04-arm py314",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:33:44Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:44Z",
+          "completed_at": "2026-12-12T23:34:16Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:16Z",
+          "completed_at": "2026-12-12T23:34:34Z"
+        },
+        {
+          "name": "Generate extra locales",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:34Z",
+          "completed_at": "2026-12-12T23:34:34Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:34Z",
+          "completed_at": "2026-12-12T23:34:53Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:34:53Z",
+          "completed_at": "2026-12-12T23:36:44Z"
+        },
+        {
+          "name": "Import check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:36:44Z",
+          "completed_at": "2026-12-12T23:36:45Z"
+        },
+        {
+          "name": "Test (not single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T23:36:45Z",
+          "completed_at": "2026-12-12T23:41:32Z"
+        },
+        {
+          "name": "Test (single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-12T23:41:32Z",
+          "completed_at": "2026-12-12T23:48:00Z"
+        },
+        {
+          "name": "Upload test coverage to Codecov",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-12T23:48:00Z",
+          "completed_at": "2026-12-12T23:48:03Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-12T23:48:03Z",
+          "completed_at": "2026-12-12T23:48:03Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-12T23:48:03Z",
+          "completed_at": "2026-12-12T23:48:04Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-12T23:48:04Z",
+          "completed_at": "2026-12-12T23:48:04Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-12T23:48:04Z",
+          "completed_at": "2026-12-12T23:48:04Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485665",
+      "labels": [
+        "ubuntu-24.04-arm"
+      ],
+      "runner_id": 1001245573,
+      "runner_name": "GitHub Actions 1001245573",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485677,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485677",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485677",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:41Z",
+      "completed_at": "2026-12-12T23:55:14Z",
+      "name": "ubuntu-24.04 py314",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:33:45Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:45Z",
+          "completed_at": "2026-12-12T23:34:14Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:14Z",
+          "completed_at": "2026-12-12T23:34:40Z"
+        },
+        {
+          "name": "Generate extra locales",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:40Z",
+          "completed_at": "2026-12-12T23:34:40Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:40Z",
+          "completed_at": "2026-12-12T23:34:59Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:34:59Z",
+          "completed_at": "2026-12-12T23:37:41Z"
+        },
+        {
+          "name": "Import check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:37:41Z",
+          "completed_at": "2026-12-12T23:37:42Z"
+        },
+        {
+          "name": "Test (not single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T23:37:42Z",
+          "completed_at": "2026-12-12T23:47:37Z"
+        },
+        {
+          "name": "Test (single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-12T23:47:37Z",
+          "completed_at": "2026-12-12T23:55:08Z"
+        },
+        {
+          "name": "Upload test coverage to Codecov",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-12T23:55:08Z",
+          "completed_at": "2026-12-12T23:55:11Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-12T23:55:11Z",
+          "completed_at": "2026-12-12T23:55:11Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-12T23:55:11Z",
+          "completed_at": "2026-12-12T23:55:11Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-12T23:55:11Z",
+          "completed_at": "2026-12-12T23:55:12Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-12T23:55:12Z",
+          "completed_at": "2026-12-12T23:55:12Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485677",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1001245568,
+      "runner_name": "GitHub Actions 1001245568",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485726,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485726",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485726",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:42Z",
+      "completed_at": "2026-12-12T23:55:28Z",
+      "name": "Future configs upcoming values",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:33:46Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:46Z",
+          "completed_at": "2026-12-12T23:34:15Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:15Z",
+          "completed_at": "2026-12-12T23:34:41Z"
+        },
+        {
+          "name": "Generate extra locales",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:41Z",
+          "completed_at": "2026-12-12T23:34:41Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:41Z",
+          "completed_at": "2026-12-12T23:35:07Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:35:07Z",
+          "completed_at": "2026-12-12T23:37:49Z"
+        },
+        {
+          "name": "Import check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:37:49Z",
+          "completed_at": "2026-12-12T23:37:51Z"
+        },
+        {
+          "name": "Test (not single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T23:37:51Z",
+          "completed_at": "2026-12-12T23:47:39Z"
+        },
+        {
+          "name": "Test (single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-12T23:47:39Z",
+          "completed_at": "2026-12-12T23:55:20Z"
+        },
+        {
+          "name": "Upload test coverage to Codecov",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-12T23:55:20Z",
+          "completed_at": "2026-12-12T23:55:23Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-12T23:55:23Z",
+          "completed_at": "2026-12-12T23:55:23Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-12T23:55:23Z",
+          "completed_at": "2026-12-12T23:55:24Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-12T23:55:24Z",
+          "completed_at": "2026-12-12T23:55:24Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-12T23:55:24Z",
+          "completed_at": "2026-12-12T23:55:24Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485726",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1001245569,
+      "runner_name": "GitHub Actions 1001245569",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485727,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485727",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485727",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:41Z",
+      "completed_at": "2026-12-13T00:02:00Z",
+      "name": "ubuntu-24.04 py315",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:42Z",
+          "completed_at": "2026-12-12T23:33:43Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:34:15Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:15Z",
+          "completed_at": "2026-12-12T23:34:43Z"
+        },
+        {
+          "name": "Generate extra locales",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:34:43Z",
+          "completed_at": "2026-12-12T23:34:43Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:34:43Z",
+          "completed_at": "2026-12-12T23:34:56Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:34:56Z",
+          "completed_at": "2026-12-12T23:39:07Z"
+        },
+        {
+          "name": "Import check",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-12T23:39:07Z",
+          "completed_at": "2026-12-12T23:39:09Z"
+        },
+        {
+          "name": "Test (not single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-12T23:39:09Z",
+          "completed_at": "2026-12-12T23:52:09Z"
+        },
+        {
+          "name": "Test (single_cpu)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-12T23:52:09Z",
+          "completed_at": "2026-12-13T00:01:55Z"
+        },
+        {
+          "name": "Upload test coverage to Codecov",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-13T00:01:55Z",
+          "completed_at": "2026-12-13T00:01:58Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-13T00:01:58Z",
+          "completed_at": "2026-12-13T00:01:58Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-13T00:01:58Z",
+          "completed_at": "2026-12-13T00:01:58Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-13T00:01:58Z",
+          "completed_at": "2026-12-13T00:01:59Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-13T00:01:59Z",
+          "completed_at": "2026-12-13T00:01:59Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485727",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "runner_id": 1001245570,
+      "runner_name": "GitHub Actions 1001245570",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846485826,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846485826",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846485826",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:42Z",
+      "completed_at": "2026-12-13T00:07:29Z",
+      "name": "macos-15 py314",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-12T23:33:43Z",
+          "completed_at": "2026-12-12T23:33:44Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-12T23:33:44Z",
+          "completed_at": "2026-12-12T23:34:27Z"
+        },
+        {
+          "name": "Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-12T23:34:27Z",
+          "completed_at": "2026-12-12T23:35:00Z"
+        },
+        {
+          "name": "Remove link.EXE for Windows",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 4,
+          "started_at": "2026-12-12T23:35:00Z",
+          "completed_at": "2026-12-12T23:35:00Z"
+        },
+        {
+          "name": "Build pandas",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-12T23:35:00Z",
+          "completed_at": "2026-12-12T23:37:19Z"
+        },
+        {
+          "name": "Test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-12T23:37:19Z",
+          "completed_at": "2026-12-13T00:07:20Z"
+        },
+        {
+          "name": "Post Create virtual environment with Pixi",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-13T00:07:20Z",
+          "completed_at": "2026-12-13T00:07:21Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-13T00:07:21Z",
+          "completed_at": "2026-12-13T00:07:21Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-13T00:07:21Z",
+          "completed_at": "2026-12-13T00:07:27Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846485826",
+      "labels": [
+        "macos-15"
+      ],
+      "runner_id": 1001245575,
+      "runner_name": "GitHub Actions 1001245575",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 150846486472,
+      "run_id": 49040804978,
+      "workflow_name": "Unit Tests",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/pandas-dev/pandas/actions/runs/49040804978",
+      "run_attempt": 1,
+      "head_sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "url": "https://api.github.com/repos/pandas-dev/pandas/actions/jobs/150846486472",
+      "html_url": "https://github.com/pandas-dev/pandas/actions/runs/49040804978/job/150846486472",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-12-12T23:33:39Z",
+      "started_at": "2026-12-12T23:33:39Z",
+      "completed_at": "2026-12-12T23:33:39Z",
+      "name": "python-dev",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/pandas-dev/pandas/check-runs/150846486472",
+      "labels": [],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    }
+  ]
+}

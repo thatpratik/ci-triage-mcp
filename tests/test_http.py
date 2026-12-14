@@ -19,7 +19,7 @@ from ci_triage_mcp.auth import mint_token
 from ci_triage_mcp.config import Settings
 from ci_triage_mcp.server import build_server
 
-from .conftest import API, REPO
+from .conftest import API, REPO, RUN_ID
 
 pytestmark = pytest.mark.anyio
 
@@ -71,21 +71,21 @@ async def test_requests_without_a_valid_token_get_401(http_server: dict[str, Any
 
 async def test_viewer_reads_but_cannot_write(http_server: dict[str, Any], github_api: respx.MockRouter) -> None:
     github_api.route(host="127.0.0.1").pass_through()
-    post = github_api.post(f"{API}/repos/{REPO}/actions/runs/9001/rerun-failed-jobs").respond(201)
+    post = github_api.post(f"{API}/repos/{REPO}/actions/runs/{RUN_ID}/rerun-failed-jobs").respond(201)
     async with connect(http_server["url"], http_server["viewer"]) as client:
         runs = (await client.call_tool("list_recent_runs", {"repo": REPO})).structured_content
-        rerun = (await client.call_tool("rerun_failed_jobs", {"repo": REPO, "run_id": 9001})).structured_content
-    assert [r["id"] for r in runs["runs"]] == [9001, 8990]
+        rerun = (await client.call_tool("rerun_failed_jobs", {"repo": REPO, "run_id": RUN_ID})).structured_content
+    assert [r["id"] for r in runs["runs"]] == [49365992276, 49263589226, 49263588920]
     assert rerun["outcome"] == "refused" and rerun["unavailable"][0]["reason"] == "missing_scope"
     assert not post.called
 
 
 async def test_maintainer_can_rerun_once(http_server: dict[str, Any], github_api: respx.MockRouter) -> None:
     github_api.route(host="127.0.0.1").pass_through()
-    post = github_api.post(f"{API}/repos/{REPO}/actions/runs/9001/rerun-failed-jobs").respond(201)
+    post = github_api.post(f"{API}/repos/{REPO}/actions/runs/{RUN_ID}/rerun-failed-jobs").respond(201)
     async with connect(http_server["url"], http_server["maintainer"]) as client:
-        first = (await client.call_tool("rerun_failed_jobs", {"repo": REPO, "run_id": 9001})).structured_content
-        again = (await client.call_tool("rerun_failed_jobs", {"repo": REPO, "run_id": 9001})).structured_content
+        first = (await client.call_tool("rerun_failed_jobs", {"repo": REPO, "run_id": RUN_ID})).structured_content
+        again = (await client.call_tool("rerun_failed_jobs", {"repo": REPO, "run_id": RUN_ID})).structured_content
     assert (first["outcome"], again["outcome"]) == ("rerun_requested", "already_requested")
     assert "maintainer" in again["detail"]
     assert post.call_count == 1

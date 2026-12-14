@@ -26,7 +26,7 @@ from .models import (
     TriageReport,
     Unavailable,
 )
-from .runbooks import RunbookIndex, tokenize
+from .runbooks import GENERIC, RunbookIndex, tokenize
 
 REPO = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]*/[A-Za-z0-9_.\-]+$")
 FAILED_CONCLUSIONS = frozenset({"failure", "timed_out", "cancelled", "startup_failure", "action_required"})
@@ -73,7 +73,7 @@ def failed_job(job: dict[str, Any]) -> FailedJob:
 def search_terms(text: str, max_terms: int = 4) -> str:
     seen: list[str] = []
     for token in tokenize(text):
-        if len(token) < 3 or token.isdigit() or token in seen:
+        if len(token) < 3 or token.isdigit() or token in seen or token in GENERIC:
             continue
         seen.append(token)
         if len(seen) == max_terms:
@@ -205,12 +205,32 @@ class TriageService:
         q = f"repo:{repo} {cleaned[:200]}"
         if state != "all":
             q += f" state:{state}"
-        data = await self._guard(
-            "github_issues",
-            self.settings.github_timeout_s * 2,
-            lambda: self.github.search_issues(q, max(1, min(limit, 50))),
-            unavailable,
-        )
+        per_kind: dict[str, Any] = {}
+
+        async def search(kind: str) -> None:
+            per_kind[kind] = await self._guard(
+                "github_issues",
+                self.settings.github_timeout_s * 2,
+                lambda: self.github.search_issues(f"{q} is:{kind}", max(1, min(limit, 50))),
+                unavailable,
+            )
+
+        async with anyio.create_task_group() as tg:
+            tg.start_soon(search, "issue")
+            tg.start_soon(search, "pull-request")
+        found = [d for d in (per_kind.get("issue"), per_kind.get("pull-request")) if d]
+        data: dict[str, Any] | None = None
+        if found:
+            items = sorted(
+                (item for d in found for item in d.get("items", [])),
+                key=lambda item: item.get("updated_at") or "",
+                reverse=True,
+            )
+            data = {
+                "total_count": sum(int(d.get("total_count", 0)) for d in found),
+                "incomplete_results": any(d.get("incomplete_results") for d in found),
+                "items": items,
+            }
         hits = [
             IssueHit(
                 number=int(item["number"]),
@@ -232,7 +252,7 @@ class TriageService:
             query=q,
             total_count=int((data or {}).get("total_count", 0)),
             results=hits,
-            unavailable=unavailable,
+            unavailable=_dedupe(unavailable),
         )
 
     async def suspect_changes(self, repo: str, run_id: int, run_data: dict[str, Any] | None = None) -> SuspectChanges:
@@ -345,6 +365,9 @@ class TriageService:
             terms = search_terms(signature or query_text)
             if terms:
                 issues = await self.search_issues(repo, terms, "all", 5)
+                fewer = " ".join(terms.split()[:2])
+                if issues.total_count == 0 and not issues.unavailable and fewer != terms:
+                    issues = await self.search_issues(repo, fewer, "all", 5)
 
         async def run_suspects() -> None:
             nonlocal suspects

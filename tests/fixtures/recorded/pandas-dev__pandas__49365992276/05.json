@@ -1,0 +1,258 @@
+{
+  "url": "https://api.github.com/repos/pandas-dev/pandas/compare/ff15da46f9a53438d22011abf12ced1e0f808338...c025f65a99fd410460f946079b0f457f84c793ed",
+  "html_url": "https://github.com/pandas-dev/pandas/compare/ff15da46f9a53438d22011abf12ced1e0f808338...c025f65a99fd410460f946079b0f457f84c793ed",
+  "permalink_url": "https://github.com/pandas-dev/pandas/compare/pandas-dev:ff15da4...pandas-dev:c025f65",
+  "diff_url": "https://github.com/pandas-dev/pandas/compare/ff15da46f9a53438d22011abf12ced1e0f808338...c025f65a99fd410460f946079b0f457f84c793ed.diff",
+  "patch_url": "https://github.com/pandas-dev/pandas/compare/ff15da46f9a53438d22011abf12ced1e0f808338...c025f65a99fd410460f946079b0f457f84c793ed.patch",
+  "base_commit": {
+    "sha": "ff15da46f9a53438d22011abf12ced1e0f808338",
+    "commit": {
+      "author": {
+        "name": "jbrockmendel",
+        "date": "2026-12-14T17:07:29Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "date": "2026-12-14T17:07:29Z"
+      },
+      "message": "DOC: cross-reference plot(kind=)/plot.<kind>() and inline regex flags (#73012)\n\nCo-authored-by: Claude Opus 5.5 <<email>>",
+      "tree": {
+        "sha": "b527e38c4f5dccad4a7ce905ccd1748d6b614343",
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/b527e38c4f5dccad4a7ce905ccd1748d6b614343"
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/ff15da46f9a53438d22011abf12ced1e0f808338",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrICJRCRC1aQ7uu5UhlAAA4TUQACMqMpVC20FPMZDWWZ3xcvw0\n/zXB0mYmeFjpiNotiWXV1SaQzqo8DcJUB8xtiDxFnoQW6GC2luopcQnYkAX10eul\nphXIYkCQHD/0F1RIgGY1UWx3/+Cl2ScgU29Pc38ZKr3J/aXkAXYNQA6xyKlzCnYj\nxUg0bb+WzJ5I06f6oG2WuiexYb4VrmS1SCV5LGDztbjd82pHT6jIhUMj0nFw7Aci\nOTAXFEcozi2Td7ioJN1dGRmUVSrbmJLlnVA2ma11tvSFDwEAYxkXetSxhNvCHJ2A\nboowg2FcP/PO/MenClSxZWHdF1KgriEoQQ2zpvRVE/LayGnVP4qf2VaRs/hivhAv\nKe7SQsEF7Zk1fPV1p+WAZkABnVmXHXVF00zvCR+fVz0iAAa/zCq+2Z/i1l+p8ArN\nvUMQp5vFBFbi5qZBzUfEJRCOuNMRX+8YMq988pxv2FSupXRilmYzmT2JBCHx+csG\ntxrBMtMHy1oSiyAIX8gDDbprCilz5oYQYJlT0mLJV6+wDBknUouInTN2zfrm3GjW\nahaeO0DQ7MVBItsW71EBCtnazskyNu6gjv2kiCQjZYGEMtHlCBs63d5gzRY5WSJQ\nCwVCfTSVLW5Lml+wCqdvxN9wtRSy/BIYRNg+1J31ZpAd5wzPuUkWVGSfom0pjKVj\nJ5CCRANirEMa+L47ID9G\n=fwy3\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree b527e38c4f5dccad4a7ce905ccd1748d6b614343\nparent bf6fba2761eed51ec5aeac368c95b787b3962890\nauthor jbrockmendel <<email>> 1797268049 -0800\ncommitter GitHub <<email>> 1797268049 -0800\n\nDOC: cross-reference plot(kind=)/plot.<kind>() and inline regex flags (#73012)\n\nCo-authored-by: Claude Opus 5.5 <<email>>",
+        "verified_at": "2026-12-14T17:07:29Z"
+      }
+    },
+    "url": "https://api.github.com/repos/pandas-dev/pandas/commits/ff15da46f9a53438d22011abf12ced1e0f808338",
+    "html_url": "https://github.com/pandas-dev/pandas/commit/ff15da46f9a53438d22011abf12ced1e0f808338",
+    "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/ff15da46f9a53438d22011abf12ced1e0f808338/comments",
+    "author": {
+      "login": "jbrockmendel",
+      "id": 8078968,
+      "url": "https://api.github.com/users/jbrockmendel",
+      "html_url": "https://github.com/jbrockmendel",
+      "followers_url": "https://api.github.com/users/jbrockmendel/followers",
+      "following_url": "https://api.github.com/users/jbrockmendel/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jbrockmendel/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jbrockmendel/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jbrockmendel/subscriptions",
+      "organizations_url": "https://api.github.com/users/jbrockmendel/orgs",
+      "repos_url": "https://api.github.com/users/jbrockmendel/repos",
+      "events_url": "https://api.github.com/users/jbrockmendel/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jbrockmendel/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "bf6fba2761eed51ec5aeac368c95b787b3962890",
+        "url": "https://api.github.com/repos/pandas-dev/pandas/commits/bf6fba2761eed51ec5aeac368c95b787b3962890",
+        "html_url": "https://github.com/pandas-dev/pandas/commit/bf6fba2761eed51ec5aeac368c95b787b3962890"
+      }
+    ]
+  },
+  "merge_base_commit": {
+    "sha": "ff15da46f9a53438d22011abf12ced1e0f808338",
+    "commit": {
+      "author": {
+        "name": "jbrockmendel",
+        "date": "2026-12-14T17:07:29Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "date": "2026-12-14T17:07:29Z"
+      },
+      "message": "DOC: cross-reference plot(kind=)/plot.<kind>() and inline regex flags (#73012)\n\nCo-authored-by: Claude Opus 5.5 <<email>>",
+      "tree": {
+        "sha": "b527e38c4f5dccad4a7ce905ccd1748d6b614343",
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/b527e38c4f5dccad4a7ce905ccd1748d6b614343"
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/ff15da46f9a53438d22011abf12ced1e0f808338",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrICJRCRC1aQ7uu5UhlAAA4TUQACMqMpVC20FPMZDWWZ3xcvw0\n/zXB0mYmeFjpiNotiWXV1SaQzqo8DcJUB8xtiDxFnoQW6GC2luopcQnYkAX10eul\nphXIYkCQHD/0F1RIgGY1UWx3/+Cl2ScgU29Pc38ZKr3J/aXkAXYNQA6xyKlzCnYj\nxUg0bb+WzJ5I06f6oG2WuiexYb4VrmS1SCV5LGDztbjd82pHT6jIhUMj0nFw7Aci\nOTAXFEcozi2Td7ioJN1dGRmUVSrbmJLlnVA2ma11tvSFDwEAYxkXetSxhNvCHJ2A\nboowg2FcP/PO/MenClSxZWHdF1KgriEoQQ2zpvRVE/LayGnVP4qf2VaRs/hivhAv\nKe7SQsEF7Zk1fPV1p+WAZkABnVmXHXVF00zvCR+fVz0iAAa/zCq+2Z/i1l+p8ArN\nvUMQp5vFBFbi5qZBzUfEJRCOuNMRX+8YMq988pxv2FSupXRilmYzmT2JBCHx+csG\ntxrBMtMHy1oSiyAIX8gDDbprCilz5oYQYJlT0mLJV6+wDBknUouInTN2zfrm3GjW\nahaeO0DQ7MVBItsW71EBCtnazskyNu6gjv2kiCQjZYGEMtHlCBs63d5gzRY5WSJQ\nCwVCfTSVLW5Lml+wCqdvxN9wtRSy/BIYRNg+1J31ZpAd5wzPuUkWVGSfom0pjKVj\nJ5CCRANirEMa+L47ID9G\n=fwy3\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree b527e38c4f5dccad4a7ce905ccd1748d6b614343\nparent bf6fba2761eed51ec5aeac368c95b787b3962890\nauthor jbrockmendel <<email>> 1797268049 -0800\ncommitter GitHub <<email>> 1797268049 -0800\n\nDOC: cross-reference plot(kind=)/plot.<kind>() and inline regex flags (#73012)\n\nCo-authored-by: Claude Opus 5.5 <<email>>",
+        "verified_at": "2026-12-14T17:07:29Z"
+      }
+    },
+    "url": "https://api.github.com/repos/pandas-dev/pandas/commits/ff15da46f9a53438d22011abf12ced1e0f808338",
+    "html_url": "https://github.com/pandas-dev/pandas/commit/ff15da46f9a53438d22011abf12ced1e0f808338",
+    "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/ff15da46f9a53438d22011abf12ced1e0f808338/comments",
+    "author": {
+      "login": "jbrockmendel",
+      "id": 8078968,
+      "url": "https://api.github.com/users/jbrockmendel",
+      "html_url": "https://github.com/jbrockmendel",
+      "followers_url": "https://api.github.com/users/jbrockmendel/followers",
+      "following_url": "https://api.github.com/users/jbrockmendel/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jbrockmendel/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jbrockmendel/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jbrockmendel/subscriptions",
+      "organizations_url": "https://api.github.com/users/jbrockmendel/orgs",
+      "repos_url": "https://api.github.com/users/jbrockmendel/repos",
+      "events_url": "https://api.github.com/users/jbrockmendel/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jbrockmendel/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "bf6fba2761eed51ec5aeac368c95b787b3962890",
+        "url": "https://api.github.com/repos/pandas-dev/pandas/commits/bf6fba2761eed51ec5aeac368c95b787b3962890",
+        "html_url": "https://github.com/pandas-dev/pandas/commit/bf6fba2761eed51ec5aeac368c95b787b3962890"
+      }
+    ]
+  },
+  "status": "ahead",
+  "ahead_by": 1,
+  "behind_by": 0,
+  "total_commits": 1,
+  "commits": [
+    {
+      "sha": "c025f65a99fd410460f946079b0f457f84c793ed",
+      "commit": {
+        "author": {
+          "name": "Aidan Feldman",
+          "date": "2026-12-14T18:54:44Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "date": "2026-12-14T18:54:44Z"
+        },
+        "message": "DOC: remove the unused PDF (LaTeX) build of the documentation (#73069)\n\nCo-authored-by: Claude Sonnet 5.5 <<email>>",
+        "tree": {
+          "sha": "26dd5b6ef3d11d7391bcf06f11b10e26441a1356",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/26dd5b6ef3d11d7391bcf06f11b10e26441a1356"
+        },
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/c025f65a99fd410460f946079b0f457f84c793ed",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrIDt0CRC1aQ7uu5UhlAAAuK8QAEd+GZvJgiyZmWuxqBFRz82x\nG1xdGmJo/URw4QUtTlJXFqZmjAOLp40T8y37l/dUdHB3aki8RINNVaoUa0IJqfDm\nMHgVvJbAxR+n1LAO5nHk79zdfpmBXIeK15vHjMopOzGO+3MkxL/UamVTu/xAOxzn\n/S6O3gaKG/Lv8YvBtLw66U252yN2jt392yA+T0KWqAQqHImSHqFxtKe+9tcSCneI\nf6eEXmdAwcKQ57ClEhzgXv6kJhy+YCylJ2veL4HlCAKSts0+9zABcZdWabSlYwWD\nyK5x4ZDGzWk6shcTZGCGh1P8joHPr7PWqu25uRbl0dyyFDPdYLCnb6m/Xvpy99GH\nRUrt48Cly/rueP1LfdUM1HhiWNWrkQ7OY0srRKuU1koNAiKwzZvIH1SKbecVm4Kx\nPfP5KJLwSmWpqpemQ2WxyKwBVc1YsLmGfenEoAlxKU705NeYsL/6hL8fhsdlXRyG\nIhf2x/HApYkQ1NRPqcUJlh41Y6yaG/33n4zD36HHdX+NHiWOawOS6Auv1GYyxaEI\npG9vhkmOcJlYAfYXyE2NN/uzVkRBNL8BI/xTUn+L9z8Hw+tp7nfhtauVdwJTLkwu\nVqVIL8ZZAeKQjm9LfIOBW975uO70JOFcwivaEYH3I+fuQquurVyuTGMnSYCEDlIu\nhUdsOZyLHFBMd8Lrs6XU\n=Vw9f\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 26dd5b6ef3d11d7391bcf06f11b10e26441a1356\nparent ff15da46f9a53438d22011abf12ced1e0f808338\nauthor Aidan Feldman <<email>> 1797274484 -0500\ncommitter GitHub <<email>> 1797274484 -0800\n\nDOC: remove the unused PDF (LaTeX) build of the documentation (#73069)\n\nCo-authored-by: Claude Sonnet 5.5 <<email>>",
+          "verified_at": "2026-12-14T18:54:45Z"
+        }
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/commits/c025f65a99fd410460f946079b0f457f84c793ed",
+      "html_url": "https://github.com/pandas-dev/pandas/commit/c025f65a99fd410460f946079b0f457f84c793ed",
+      "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/c025f65a99fd410460f946079b0f457f84c793ed/comments",
+      "author": {
+        "login": "afeld",
+        "id": 86842,
+        "url": "https://api.github.com/users/afeld",
+        "html_url": "https://github.com/afeld",
+        "followers_url": "https://api.github.com/users/afeld/followers",
+        "following_url": "https://api.github.com/users/afeld/following{/other_user}",
+        "gists_url": "https://api.github.com/users/afeld/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/afeld/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/afeld/subscriptions",
+        "organizations_url": "https://api.github.com/users/afeld/orgs",
+        "repos_url": "https://api.github.com/users/afeld/repos",
+        "events_url": "https://api.github.com/users/afeld/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/afeld/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "ff15da46f9a53438d22011abf12ced1e0f808338",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/commits/ff15da46f9a53438d22011abf12ced1e0f808338",
+          "html_url": "https://github.com/pandas-dev/pandas/commit/ff15da46f9a53438d22011abf12ced1e0f808338"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "sha": "3eb96d71ff1bbb26dd460723047b7f4bba7b8b61",
+      "filename": "doc/make.py",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 28,
+      "changes": 31,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c025f65a99fd410460f946079b0f457f84c793ed/doc%2Fmake.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c025f65a99fd410460f946079b0f457f84c793ed/doc%2Fmake.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/doc%2Fmake.py?ref=c025f65a99fd410460f946079b0f457f84c793ed",
+      "patch": "@@ -9,7 +9,6 @@\n -----\n     $ python make.py clean\n     $ python make.py html\n-    $ python make.py latex\n \"\"\"\n \n import argparse\n@@ -124,14 +123,14 @@ def _sphinx_build(self, kind: str):\n \n         Parameters\n         ----------\n-        kind : {'html', 'latex', 'linkcheck'}\n+        kind : {'html', 'linkcheck'}\n \n         Examples\n         --------\n         >>> DocBuilder(num_jobs=4)._sphinx_build(\"html\")\n         \"\"\"\n-        if kind not in (\"html\", \"latex\", \"linkcheck\"):\n-            raise ValueError(f\"kind must be html, latex or linkcheck, not {kind}\")\n+        if kind not in (\"html\", \"linkcheck\"):\n+            raise ValueError(f\"kind must be html or linkcheck, not {kind}\")\n \n         cmd = [\"sphinx-build\", \"-b\", kind]\n         if self.num_jobs:\n@@ -249,30 +248,6 @@ def html(self):\n \n         return ret_code\n \n-    def latex(self, force=False):\n-        \"\"\"\n-        Build PDF documentation.\n-        \"\"\"\n-        if sys.platform == \"win32\":\n-            sys.stderr.write(\"latex build has not been tested on windows\\n\")\n-        else:\n-            ret_code = self._sphinx_build(\"latex\")\n-            os.chdir(os.path.join(BUILD_PATH, \"latex\"))\n-            if force:\n-                for i in range(3):\n-                    self._run_os(\"pdflatex\", \"-interaction=nonstopmode\", \"pandas.tex\")\n-                raise SystemExit(\n-                    'You should check the file \"build/latex/pandas.pdf\" for problems.'\n-                )\n-            self._run_os(\"make\")\n-            return ret_code\n-\n-    def latex_forced(self):\n-        \"\"\"\n-        Build PDF documentation with retries to find missing references.\n-        \"\"\"\n-        return self.latex(force=True)\n-\n     @staticmethod\n     def clean() -> None:\n         \"\"\""
+    },
+    {
+      "sha": "1ebf8072864349567a3564daedbde6bc36136db6",
+      "filename": "doc/source/conf.py",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 40,
+      "changes": 40,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c025f65a99fd410460f946079b0f457f84c793ed/doc%2Fsource%2Fconf.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c025f65a99fd410460f946079b0f457f84c793ed/doc%2Fsource%2Fconf.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/doc%2Fsource%2Fconf.py?ref=c025f65a99fd410460f946079b0f457f84c793ed",
+      "patch": "@@ -901,46 +901,6 @@ def _pandas_validate(obj_name, validator_cls=None, **validator_kwargs):\n \n nbsphinx_allow_errors = True\n \n-# -- Options for LaTeX output --------------------------------------------\n-\n-latex_elements = {}\n-\n-# The paper size ('letter' or 'a4').\n-# latex_paper_size = 'letter'\n-\n-# The font size ('10pt', '11pt' or '12pt').\n-# latex_font_size = '10pt'\n-\n-# Grouping the document tree into LaTeX files. List of tuples (source start\n-# file, target name, title, author, documentclass [howto/manual]).\n-latex_documents = [\n-    (\n-        \"index\",\n-        \"pandas.tex\",\n-        \"pandas: powerful Python data analysis toolkit\",\n-        \"Wes McKinney and the pandas Development Team\",\n-        \"manual\",\n-    )\n-]\n-\n-# The name of an image file (relative to this directory) to place at the top of\n-# the title page.\n-# latex_logo = None\n-\n-# For \"manual\" documents, if this is true, then toplevel headings are parts,\n-# not chapters.\n-# latex_use_parts = False\n-\n-# Additional stuff for the LaTeX preamble.\n-# latex_preamble = ''\n-\n-# Documents to append as an appendix to all manuals.\n-# latex_appendices = []\n-\n-# If false, no module index is generated.\n-# latex_use_modindex = True\n-\n-\n intersphinx_mapping = {\n     \"dateutil\": (\"https://dateutil.readthedocs.io/en/stable/\", None),\n     \"matplotlib\": (\"https://matplotlib.org/stable/\", None),"
+    }
+  ]
+}

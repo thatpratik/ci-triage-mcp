@@ -149,8 +149,18 @@ the MCP tests drive the real server through the SDK's in-memory client. They cov
 rate limits (short and long), expired logs, bad tokens, GitHub being unreachable, the repo allow-list,
 log trimming and the runbook search.
 
-The GitHub responses in `tests/fixtures/github/` are hand-written in the shape of the GitHub REST API's
-documented responses for a made-up repo, `acme/widgets`.
+The GitHub data is real. `tests/fixtures/recorded/` holds three failed `main` runs of
+[pandas-dev/pandas](https://github.com/pandas-dev/pandas), recorded on 2026-12-14 with
+`scripts/record_run.py`: a pixi environment that would not solve (run 49040804978), a Windows meson build
+with a bad subproject hash (49365992276) and a Sphinx doc build that timed out calling the GitHub API
+(48846705540). Most tests replay the first one and then break one source at a time. The 401 and 404 bodies
+in `tests/fixtures/github/` are real GitHub answers too; the rate-limit body is copied from GitHub's
+documented message because a real one can't be triggered on demand.
+
+pandas was picked because its `main` branch actually goes red: 11 of the last 100 push runs had failed
+when checked on 2026-12-14, against 0 or 1 for FastAPI, mypy, LangChain, Home Assistant and Poetry. Its
+logs are also long (1,114 to 2,578 lines in the recorded jobs), which is what log trimming is for. The
+server only reads from it.
 
 ### Recording real runs
 
@@ -164,10 +174,31 @@ recorded case offline and checks the report comes out the same. The recorder kee
 of a log (never the signed download URL), drops `email` and avatar fields, and keeps the last 3,000
 lines of each log. Review a recording before committing it.
 
+## What real data changed
+
+Running against the recorded pandas failures found problems that the first, hand-written fixtures hid:
+
+- **Issue search was broken.** GitHub's search API now rejects a query without `is:issue` or
+  `is:pull-request` (HTTP 422), so every real triage came back with `invalid_input` for issues. The
+  server now runs both searches in parallel and merges them. For the pixi failure, the top hit is
+  pandas#72980, "CI: Pyarrow Nightly job fails at `pixi update`", the issue that tracks it.
+- **Signatures picked the wrong line.** For the Sphinx failure it chose `raise ExtensionError(` over
+  the line with the message. Lines with `SomeError: message` now come first, `raise` lines last, and
+  memory addresses are dropped.
+- **Search terms were noisy.** Words like `error` and `failed` were sent as search terms, and GitHub
+  ANDs terms. They are now dropped, and if four terms find nothing the search retries with two. For
+  the meson failure that retry finds one hit, pandas#72626, a PR that mentions `dragonbox`; whether it is the cause is not checked.
+- **Runbooks matched on single common words.** A pixi failure matched "flaky tests" because both say
+  "failed". Generic words are ignored and a hit needs a BM25 score of at least 2.0. The three example
+  runbooks don't cover any of the pandas failures, and now none of them are returned.
+
+On the three recorded logs (1,114, 1,784 and 2,578 lines), the excerpt sent to the model is 51 to 63
+lines, between 2,225 and 3,067 characters, and contains the line that names the cause.
+
 ## Known limitations
 
-- Not yet run against a real repo's failures; only against fixtures, plus a check that the server
-  starts and answers in Claude Code.
+- Tested on three real failures of one public repo so far. The Sphinx signature still leads with the
+  exception name rather than the root cause (`Read timed out`), which is only in the excerpt.
 - Error detection in logs is heuristic: it looks for `##[error]` lines and common patterns
   (`FAILED`, `ERROR`, `...Error:`, tracebacks, `npm ERR!`). Unusual tools may need more patterns.
 - Logs are fetched for the first three failed jobs of a run only.

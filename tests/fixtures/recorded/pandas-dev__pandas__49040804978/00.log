@@ -1,0 +1,1114 @@
+﻿2026-12-12T23:33:42.4472103Z Current runner version: '2.338.2'
+2026-12-12T23:33:42.4505851Z ##[group]Runner Image Provisioner
+2026-12-12T23:33:42.4506956Z Hosted Compute Agent
+2026-12-12T23:33:42.4507650Z Version: 20261111.635
+2026-12-12T23:33:42.4508329Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-12T23:33:42.4509437Z Build Date: 2026-11-11T01:49:01Z
+2026-12-12T23:33:42.4510181Z Worker ID: {84fa1d40-14c4-4c89-81c9-2ee8a32609b4}
+2026-12-12T23:33:42.4510966Z Region: eastus2
+2026-12-12T23:33:42.4511568Z Cloud: Azure
+2026-12-12T23:33:42.4512131Z ##[endgroup]
+2026-12-12T23:33:42.4515231Z ##[group]Operating System
+2026-12-12T23:33:42.4515958Z Ubuntu
+2026-12-12T23:33:42.4516582Z 24.04.5
+2026-12-12T23:33:42.4517113Z LTS
+2026-12-12T23:33:42.4517607Z ##[endgroup]
+2026-12-12T23:33:42.4518242Z ##[group]Runner Image
+2026-12-12T23:33:42.4519422Z Image: ubuntu-24.04
+2026-12-12T23:33:42.4520332Z Version: 20261129.29.1
+2026-12-12T23:33:42.4521755Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-12T23:33:42.4523672Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-12T23:33:42.4524727Z ##[endgroup]
+2026-12-12T23:33:42.4525938Z ##[group]GITHUB_TOKEN Permissions
+2026-12-12T23:33:42.4528217Z Contents: read
+2026-12-12T23:33:42.4529444Z Metadata: read
+2026-12-12T23:33:42.4530042Z ##[endgroup]
+2026-12-12T23:33:42.4533249Z Secret source: Actions
+2026-12-12T23:33:42.4534649Z Cache mode: write
+2026-12-12T23:33:42.4536220Z Prepare workflow directory
+2026-12-12T23:33:42.5172155Z Prepare all required actions
+2026-12-12T23:33:42.5221429Z Getting action download info
+2026-12-12T23:33:42.8285707Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-12T23:33:42.9736165Z Download action repository 'codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5' (SHA:303a32d7a59b442fa8d48b6a1cc6825c09c847a5)
+2026-12-12T23:33:43.2051507Z Getting action download info
+2026-12-12T23:33:43.3853183Z Download action repository 'actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd' (SHA:ed597411d8f924073f98dfc5c65a23a2325f34cd)
+2026-12-12T23:33:43.6122719Z Complete job name: Pyarrow Nightly
+2026-12-12T23:33:43.6792117Z ##[group]Checking docker version
+2026-12-12T23:33:43.6806173Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-12T23:33:43.8588070Z '1.48'
+2026-12-12T23:33:43.8604759Z Docker daemon API version: '1.48'
+2026-12-12T23:33:43.8606317Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-12T23:33:43.9094395Z '1.48'
+2026-12-12T23:33:43.9110306Z Docker client API version: '1.48'
+2026-12-12T23:33:43.9117986Z ##[endgroup]
+2026-12-12T23:33:43.9123494Z ##[group]Clean up resources from previous jobs
+2026-12-12T23:33:43.9131641Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=4b54ac"
+2026-12-12T23:33:43.9304175Z ##[command]/usr/bin/docker network prune --force --filter "label=4b54ac"
+2026-12-12T23:33:43.9465501Z ##[endgroup]
+2026-12-12T23:33:43.9466488Z ##[group]Create local container network
+2026-12-12T23:33:43.9478073Z ##[command]/usr/bin/docker network create --label 4b54ac github_network_b6028dcf1d4a4b27b66028e7773c87ec
+2026-12-12T23:33:44.0024462Z f503724db1d85767f12ef00b3b944a2cbf28e958d698ac23d13ae8a02e2d12b8
+2026-12-12T23:33:44.0046498Z ##[endgroup]
+2026-12-12T23:33:44.0073467Z ##[group]Starting mysql service container
+2026-12-12T23:33:44.0095197Z ##[command]/usr/bin/docker pull mysql:9
+2026-12-12T23:33:44.3125977Z 9: Pulling from library/mysql
+2026-12-12T23:33:44.3989571Z 4a474cbbca80: Pulling fs layer
+2026-12-12T23:33:44.3991682Z 8342df833b3b: Pulling fs layer
+2026-12-12T23:33:44.3993118Z eff44ee9b68f: Pulling fs layer
+2026-12-12T23:33:44.3994491Z 74b79743b55b: Pulling fs layer
+2026-12-12T23:33:44.3995830Z 905554a59152: Pulling fs layer
+2026-12-12T23:33:44.3997379Z dba51476b298: Pulling fs layer
+2026-12-12T23:33:44.3999033Z 8ae038bf7bfb: Pulling fs layer
+2026-12-12T23:33:44.4000787Z f65e4d9da147: Pulling fs layer
+2026-12-12T23:33:44.4002146Z 00fad4012dd6: Pulling fs layer
+2026-12-12T23:33:44.4003502Z 10f1f8d1f7b4: Pulling fs layer
+2026-12-12T23:33:44.4004830Z 74b79743b55b: Waiting
+2026-12-12T23:33:44.4006075Z 905554a59152: Waiting
+2026-12-12T23:33:44.4007288Z dba51476b298: Waiting
+2026-12-12T23:33:44.4008533Z 8ae038bf7bfb: Waiting
+2026-12-12T23:33:44.4010086Z 10f1f8d1f7b4: Waiting
+2026-12-12T23:33:44.4011304Z f65e4d9da147: Waiting
+2026-12-12T23:33:44.4012536Z 00fad4012dd6: Waiting
+2026-12-12T23:33:44.4575638Z 8342df833b3b: Verifying Checksum
+2026-12-12T23:33:44.4579440Z 8342df833b3b: Download complete
+2026-12-12T23:33:44.4821202Z eff44ee9b68f: Download complete
+2026-12-12T23:33:44.5340012Z 905554a59152: Verifying Checksum
+2026-12-12T23:33:44.5342383Z 905554a59152: Download complete
+2026-12-12T23:33:44.5569224Z 74b79743b55b: Verifying Checksum
+2026-12-12T23:33:44.5571909Z 74b79743b55b: Download complete
+2026-12-12T23:33:44.5844715Z dba51476b298: Verifying Checksum
+2026-12-12T23:33:44.5847016Z dba51476b298: Download complete
+2026-12-12T23:33:44.6108309Z 4a474cbbca80: Verifying Checksum
+2026-12-12T23:33:44.6110359Z 4a474cbbca80: Download complete
+2026-12-12T23:33:44.6332553Z f65e4d9da147: Download complete
+2026-12-12T23:33:44.6864150Z 10f1f8d1f7b4: Verifying Checksum
+2026-12-12T23:33:44.6866180Z 10f1f8d1f7b4: Download complete
+2026-12-12T23:33:44.8217180Z 8ae038bf7bfb: Verifying Checksum
+2026-12-12T23:33:44.8219777Z 8ae038bf7bfb: Download complete
+2026-12-12T23:33:45.2452226Z 00fad4012dd6: Verifying Checksum
+2026-12-12T23:33:45.2454178Z 00fad4012dd6: Download complete
+2026-12-12T23:33:46.0790139Z 4a474cbbca80: Pull complete
+2026-12-12T23:33:47.0833342Z 8342df833b3b: Pull complete
+2026-12-12T23:33:47.1079586Z eff44ee9b68f: Pull complete
+2026-12-12T23:33:47.3104382Z 74b79743b55b: Pull complete
+2026-12-12T23:33:47.3206071Z 905554a59152: Pull complete
+2026-12-12T23:33:47.3299946Z dba51476b298: Pull complete
+2026-12-12T23:33:48.2604601Z 8ae038bf7bfb: Pull complete
+2026-12-12T23:33:48.2709643Z f65e4d9da147: Pull complete
+2026-12-12T23:33:57.7098917Z 00fad4012dd6: Pull complete
+2026-12-12T23:33:57.7204958Z 10f1f8d1f7b4: Pull complete
+2026-12-12T23:33:57.7244646Z Digest: sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb
+2026-12-12T23:33:57.7256652Z Status: Downloaded newer image for mysql:9
+2026-12-12T23:33:57.7266217Z docker.io/library/mysql:9
+2026-12-12T23:33:57.7332636Z ##[command]/usr/bin/docker create --name 91ac3a98bb224b3cb71b94a53c2653f5_mysql9_926aeb --label 4b54ac --network github_network_b6028dcf1d4a4b27b66028e7773c87ec --network-alias mysql -p 3306:3306 --health-cmd "mysqladmin ping" --health-interval 10s --health-timeout 5s --health-retries 5 -e "MYSQL_ALLOW_EMPTY_PASSWORD=yes" -e "MYSQL_DATABASE=pandas" -e GITHUB_ACTIONS=true -e CI=true mysql:9
+2026-12-12T23:33:57.7638421Z 9fb23476177d30e29efca943bf3b4e3e2845c58f8e2e9bfd04f10d7c7fbec326
+2026-12-12T23:33:57.7662406Z ##[command]/usr/bin/docker start 9fb23476177d30e29efca943bf3b4e3e2845c58f8e2e9bfd04f10d7c7fbec326
+2026-12-12T23:33:57.9967707Z 9fb23476177d30e29efca943bf3b4e3e2845c58f8e2e9bfd04f10d7c7fbec326
+2026-12-12T23:33:57.9999064Z ##[command]/usr/bin/docker ps --all --filter id=9fb23476177d30e29efca943bf3b4e3e2845c58f8e2e9bfd04f10d7c7fbec326 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-12T23:33:58.0153569Z 9fb23476177d30e29efca943bf3b4e3e2845c58f8e2e9bfd04f10d7c7fbec326 Up Less than a second (health: starting)
+2026-12-12T23:33:58.0181118Z ##[command]/usr/bin/docker port 9fb23476177d30e29efca943bf3b4e3e2845c58f8e2e9bfd04f10d7c7fbec326
+2026-12-12T23:33:58.0336451Z 3306/tcp -> 0.0.0.0:3306
+2026-12-12T23:33:58.0337226Z 3306/tcp -> [::]:3306
+2026-12-12T23:33:58.0385499Z ##[endgroup]
+2026-12-12T23:33:58.0386730Z ##[group]Starting postgres service container
+2026-12-12T23:33:58.0388149Z ##[command]/usr/bin/docker pull postgres:18
+2026-12-12T23:33:58.3106356Z 18: Pulling from library/postgres
+2026-12-12T23:33:58.3979636Z 40748add9f4f: Pulling fs layer
+2026-12-12T23:33:58.3980871Z 8e4857f35fce: Pulling fs layer
+2026-12-12T23:33:58.3982012Z 0f12a37b90bb: Pulling fs layer
+2026-12-12T23:33:58.3982734Z c1436cf65049: Pulling fs layer
+2026-12-12T23:33:58.3983512Z a1361b767ece: Pulling fs layer
+2026-12-12T23:33:58.3984107Z 84a852dae169: Pulling fs layer
+2026-12-12T23:33:58.3984521Z 7fe3468bf416: Pulling fs layer
+2026-12-12T23:33:58.3984964Z 0afa8bd0fe3a: Pulling fs layer
+2026-12-12T23:33:58.3985418Z edf2405c6afe: Pulling fs layer
+2026-12-12T23:33:58.3985870Z 1c59edd7eb40: Pulling fs layer
+2026-12-12T23:33:58.3986335Z 61061a425fb0: Pulling fs layer
+2026-12-12T23:33:58.3986810Z 7cb67b3b537a: Pulling fs layer
+2026-12-12T23:33:58.3987277Z 7fe3468bf416: Waiting
+2026-12-12T23:33:58.3987669Z 0afa8bd0fe3a: Waiting
+2026-12-12T23:33:58.3988039Z edf2405c6afe: Waiting
+2026-12-12T23:33:58.3988474Z 1c59edd7eb40: Waiting
+2026-12-12T23:33:58.3989089Z 61061a425fb0: Waiting
+2026-12-12T23:33:58.3989466Z 7cb67b3b537a: Waiting
+2026-12-12T23:33:58.3989832Z c1436cf65049: Waiting
+2026-12-12T23:33:58.3990192Z a1361b767ece: Waiting
+2026-12-12T23:33:58.3990572Z 84a852dae169: Waiting
+2026-12-12T23:33:58.4499615Z 8e4857f35fce: Verifying Checksum
+2026-12-12T23:33:58.4500339Z 8e4857f35fce: Download complete
+2026-12-12T23:33:58.5017367Z 0f12a37b90bb: Verifying Checksum
+2026-12-12T23:33:58.5019749Z 0f12a37b90bb: Download complete
+2026-12-12T23:33:58.5359779Z c1436cf65049: Verifying Checksum
+2026-12-12T23:33:58.5361725Z c1436cf65049: Download complete
+2026-12-12T23:33:58.5726798Z 40748add9f4f: Verifying Checksum
+2026-12-12T23:33:58.5727703Z 40748add9f4f: Download complete
+2026-12-12T23:33:58.6059582Z a1361b767ece: Verifying Checksum
+2026-12-12T23:33:58.6062304Z a1361b767ece: Download complete
+2026-12-12T23:33:58.6182364Z 84a852dae169: Verifying Checksum
+2026-12-12T23:33:58.6184820Z 84a852dae169: Download complete
+2026-12-12T23:33:58.6221325Z 7fe3468bf416: Verifying Checksum
+2026-12-12T23:33:58.6223904Z 7fe3468bf416: Download complete
+2026-12-12T23:33:58.6565875Z 0afa8bd0fe3a: Verifying Checksum
+2026-12-12T23:33:58.6567236Z 0afa8bd0fe3a: Download complete
+2026-12-12T23:33:58.6750427Z 1c59edd7eb40: Download complete
+2026-12-12T23:33:58.7039155Z 61061a425fb0: Download complete
+2026-12-12T23:33:58.7207994Z 7cb67b3b537a: Verifying Checksum
+2026-12-12T23:33:58.7209353Z 7cb67b3b537a: Download complete
+2026-12-12T23:33:59.1531883Z edf2405c6afe: Verifying Checksum
+2026-12-12T23:33:59.1532786Z edf2405c6afe: Download complete
+2026-12-12T23:33:59.8120893Z 40748add9f4f: Pull complete
+2026-12-12T23:34:00.1579509Z 8e4857f35fce: Pull complete
+2026-12-12T23:34:00.3518232Z 0f12a37b90bb: Pull complete
+2026-12-12T23:34:00.3965492Z c1436cf65049: Pull complete
+2026-12-12T23:34:00.7232572Z a1361b767ece: Pull complete
+2026-12-12T23:34:00.7796387Z 84a852dae169: Pull complete
+2026-12-12T23:34:00.7870984Z 7fe3468bf416: Pull complete
+2026-12-12T23:34:00.7971737Z 0afa8bd0fe3a: Pull complete
+2026-12-12T23:34:04.6220471Z edf2405c6afe: Pull complete
+2026-12-12T23:34:04.6345128Z 1c59edd7eb40: Pull complete
+2026-12-12T23:34:04.6461231Z 61061a425fb0: Pull complete
+2026-12-12T23:34:04.6552171Z 7cb67b3b537a: Pull complete
+2026-12-12T23:34:04.6612983Z Digest: sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
+2026-12-12T23:34:04.6625989Z Status: Downloaded newer image for postgres:18
+2026-12-12T23:34:04.6635019Z docker.io/library/postgres:18
+2026-12-12T23:34:04.6654651Z ##[command]/usr/bin/docker create --name 4abb65f689ab429c828bf18c5857359c_postgres18_cbb940 --label 4b54ac --network github_network_b6028dcf1d4a4b27b66028e7773c87ec --network-alias postgres -p 5432:5432 --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5 -e "PGUSER=postgres" -e "POSTGRES_USER=postgres" -e "POSTGRES_PASSWORD=postgres" -e "POSTGRES_DB=pandas" -e GITHUB_ACTIONS=true -e CI=true postgres:18
+2026-12-12T23:34:04.6915456Z 23b71a8ea03ecb5052949e3f7baa1d8bf430935b4f1cbf4190e142223d3b82f9
+2026-12-12T23:34:04.6933146Z ##[command]/usr/bin/docker start 23b71a8ea03ecb5052949e3f7baa1d8bf430935b4f1cbf4190e142223d3b82f9
+2026-12-12T23:34:04.8387263Z 23b71a8ea03ecb5052949e3f7baa1d8bf430935b4f1cbf4190e142223d3b82f9
+2026-12-12T23:34:04.8419101Z ##[command]/usr/bin/docker ps --all --filter id=23b71a8ea03ecb5052949e3f7baa1d8bf430935b4f1cbf4190e142223d3b82f9 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-12T23:34:04.8581970Z 23b71a8ea03ecb5052949e3f7baa1d8bf430935b4f1cbf4190e142223d3b82f9 Up Less than a second (health: starting)
+2026-12-12T23:34:04.8599304Z ##[command]/usr/bin/docker port 23b71a8ea03ecb5052949e3f7baa1d8bf430935b4f1cbf4190e142223d3b82f9
+2026-12-12T23:34:04.8778182Z 5432/tcp -> 0.0.0.0:5432
+2026-12-12T23:34:04.8789296Z 5432/tcp -> [::]:5432
+2026-12-12T23:34:04.8795835Z ##[endgroup]
+2026-12-12T23:34:04.8796691Z ##[group]Starting moto service container
+2026-12-12T23:34:04.8797446Z ##[command]/usr/bin/docker pull motoserver/moto:5.1.18
+2026-12-12T23:34:05.1546895Z 5.1.18: Pulling from motoserver/moto
+2026-12-12T23:34:05.2391420Z 2d35ebdb57d9: Pulling fs layer
+2026-12-12T23:34:05.2393064Z d24e45344b41: Pulling fs layer
+2026-12-12T23:34:05.2393936Z 0c1a564c7d4a: Pulling fs layer
+2026-12-12T23:34:05.2394677Z 6f6fa290b4c7: Pulling fs layer
+2026-12-12T23:34:05.2395456Z bce3c7bfc4b0: Pulling fs layer
+2026-12-12T23:34:05.2396134Z 4f4fb700ef54: Pulling fs layer
+2026-12-12T23:34:05.2396819Z 530dfe0cbdde: Pulling fs layer
+2026-12-12T23:34:05.2397524Z f24973985cdd: Pulling fs layer
+2026-12-12T23:34:05.2398484Z bce3c7bfc4b0: Waiting
+2026-12-12T23:34:05.2399441Z 4f4fb700ef54: Waiting
+2026-12-12T23:34:05.2400140Z 530dfe0cbdde: Waiting
+2026-12-12T23:34:05.2400672Z f24973985cdd: Waiting
+2026-12-12T23:34:05.2401245Z 6f6fa290b4c7: Waiting
+2026-12-12T23:34:05.3124530Z d24e45344b41: Download complete
+2026-12-12T23:34:05.3333517Z 2d35ebdb57d9: Verifying Checksum
+2026-12-12T23:34:05.3337136Z 2d35ebdb57d9: Download complete
+2026-12-12T23:34:05.3620575Z 0c1a564c7d4a: Verifying Checksum
+2026-12-12T23:34:05.3621285Z 0c1a564c7d4a: Download complete
+2026-12-12T23:34:05.4177498Z 4f4fb700ef54: Verifying Checksum
+2026-12-12T23:34:05.4178833Z 4f4fb700ef54: Download complete
+2026-12-12T23:34:05.4459737Z bce3c7bfc4b0: Verifying Checksum
+2026-12-12T23:34:05.4462318Z bce3c7bfc4b0: Download complete
+2026-12-12T23:34:05.5083274Z 2d35ebdb57d9: Pull complete
+2026-12-12T23:34:05.5090710Z f24973985cdd: Verifying Checksum
+2026-12-12T23:34:05.5091690Z f24973985cdd: Download complete
+2026-12-12T23:34:05.7019302Z 530dfe0cbdde: Verifying Checksum
+2026-12-12T23:34:05.7020132Z 530dfe0cbdde: Download complete
+2026-12-12T23:34:05.8379098Z d24e45344b41: Pull complete
+2026-12-12T23:34:06.5296913Z 0c1a564c7d4a: Pull complete
+2026-12-12T23:34:06.5453475Z 6f6fa290b4c7: Pull complete
+2026-12-12T23:34:07.8904236Z bce3c7bfc4b0: Pull complete
+2026-12-12T23:34:07.9001722Z 4f4fb700ef54: Pull complete
+2026-12-12T23:34:15.0047750Z 530dfe0cbdde: Pull complete
+2026-12-12T23:34:15.0506572Z f24973985cdd: Pull complete
+2026-12-12T23:34:15.0549518Z Digest: sha256:c99ea4ab0881e1d95af5601c2cd42ef4dac15eefdf6597532c59d9631068818a
+2026-12-12T23:34:15.0559502Z Status: Downloaded newer image for motoserver/moto:5.1.18
+2026-12-12T23:34:15.0568085Z docker.io/motoserver/moto:5.1.18
+2026-12-12T23:34:15.0588447Z ##[command]/usr/bin/docker create --name b9a87881408b435ca2773449159ed349_motoservermoto5118_e7e8dc --label 4b54ac --network github_network_b6028dcf1d4a4b27b66028e7773c87ec --network-alias moto -p 5000:5000  -e GITHUB_ACTIONS=true -e CI=true motoserver/moto:5.1.18
+2026-12-12T23:34:15.0862132Z 1d8e0803a2094b738e043e17b7ff054a39baf36f75dee1e851c3078887ef0b83
+2026-12-12T23:34:15.0879518Z ##[command]/usr/bin/docker start 1d8e0803a2094b738e043e17b7ff054a39baf36f75dee1e851c3078887ef0b83
+2026-12-12T23:34:15.2266000Z 1d8e0803a2094b738e043e17b7ff054a39baf36f75dee1e851c3078887ef0b83
+2026-12-12T23:34:15.2295120Z ##[command]/usr/bin/docker ps --all --filter id=1d8e0803a2094b738e043e17b7ff054a39baf36f75dee1e851c3078887ef0b83 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-12T23:34:15.2439605Z 1d8e0803a2094b738e043e17b7ff054a39baf36f75dee1e851c3078887ef0b83 Up Less than a second
+2026-12-12T23:34:15.2458115Z ##[command]/usr/bin/docker port 1d8e0803a2094b738e043e17b7ff054a39baf36f75dee1e851c3078887ef0b83
+2026-12-12T23:34:15.2609337Z 5000/tcp -> 0.0.0.0:5000
+2026-12-12T23:34:15.2609717Z 5000/tcp -> [::]:5000
+2026-12-12T23:34:15.2625228Z ##[endgroup]
+2026-12-12T23:34:15.2636821Z ##[group]Waiting for all services to be ready
+2026-12-12T23:34:15.2650623Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 9fb23476177d30e29efca943bf3b4e3e2845c58f8e2e9bfd04f10d7c7fbec326
+2026-12-12T23:34:15.2804459Z healthy
+2026-12-12T23:34:15.2836963Z mysql service is healthy.
+2026-12-12T23:34:15.2839046Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 23b71a8ea03ecb5052949e3f7baa1d8bf430935b4f1cbf4190e142223d3b82f9
+2026-12-12T23:34:15.2992606Z healthy
+2026-12-12T23:34:15.3014946Z postgres service is healthy.
+2026-12-12T23:34:15.3016301Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" 1d8e0803a2094b738e043e17b7ff054a39baf36f75dee1e851c3078887ef0b83
+2026-12-12T23:34:15.3187549Z moto service is healthy.
+2026-12-12T23:34:15.3188076Z ##[endgroup]
+2026-12-12T23:34:15.3478473Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-12T23:34:15.3479397Z with:
+2026-12-12T23:34:15.3479607Z   fetch-depth: 0
+2026-12-12T23:34:15.3479839Z   persist-credentials: false
+2026-12-12T23:34:15.3480108Z   repository: pandas-dev/pandas
+2026-12-12T23:34:15.3482725Z   token: ***
+2026-12-12T23:34:15.3482937Z   ssh-strict: true
+2026-12-12T23:34:15.3483151Z   ssh-user: git
+2026-12-12T23:34:15.3483351Z   clean: true
+2026-12-12T23:34:15.3483565Z   sparse-checkout-cone-mode: true
+2026-12-12T23:34:15.3483824Z   fetch-tags: false
+2026-12-12T23:34:15.3484044Z   show-progress: true
+2026-12-12T23:34:15.3484254Z   lfs: false
+2026-12-12T23:34:15.3484441Z   submodules: false
+2026-12-12T23:34:15.3484652Z   set-safe-directory: true
+2026-12-12T23:34:15.3484900Z   allow-unsafe-pr-checkout: false
+2026-12-12T23:34:15.3485495Z env:
+2026-12-12T23:34:15.3485715Z   LANG: C.UTF-8
+2026-12-12T23:34:15.3485911Z   LC_ALL: 
+2026-12-12T23:34:15.3486097Z ##[endgroup]
+2026-12-12T23:34:15.6794888Z Syncing repository: pandas-dev/pandas
+2026-12-12T23:34:15.6796280Z ##[group]Getting Git version info
+2026-12-12T23:34:15.6796827Z Working directory is '/home/runner/work/pandas/pandas'
+2026-12-12T23:34:15.6797730Z [command]/usr/bin/git version
+2026-12-12T23:34:15.6916232Z git version 2.56.1
+2026-12-12T23:34:15.6941069Z ##[endgroup]
+2026-12-12T23:34:15.6951158Z Temporarily overriding HOME='/home/runner/work/_temp/fc5909b2-7629-4a19-812a-f4707b211193' before making global git config changes
+2026-12-12T23:34:15.6952533Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T23:34:15.6957631Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pandas/pandas
+2026-12-12T23:34:15.7012118Z Deleting the contents of '/home/runner/work/pandas/pandas'
+2026-12-12T23:34:15.7016262Z ##[group]Determining repository object format
+2026-12-12T23:34:15.7017869Z ##[endgroup]
+2026-12-12T23:34:15.7018797Z ##[group]Initializing the repository
+2026-12-12T23:34:15.7023369Z [command]/usr/bin/git init /home/runner/work/pandas/pandas
+2026-12-12T23:34:15.7206661Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-12T23:34:15.7207954Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-12T23:34:15.7209157Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-12T23:34:15.7209893Z hint: call:
+2026-12-12T23:34:15.7210269Z hint:
+2026-12-12T23:34:15.7210771Z hint: 	git config --global init.defaultBranch <name>
+2026-12-12T23:34:15.7211390Z hint:
+2026-12-12T23:34:15.7211949Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-12T23:34:15.7212823Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-12T23:34:15.7213573Z hint:
+2026-12-12T23:34:15.7214297Z hint: 	git branch -m <name>
+2026-12-12T23:34:15.7214732Z hint:
+2026-12-12T23:34:15.7215348Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-12T23:34:15.7219733Z Initialized empty Git repository in /home/runner/work/pandas/pandas/.git/
+2026-12-12T23:34:15.7229727Z [command]/usr/bin/git remote add origin https://github.com/pandas-dev/pandas
+2026-12-12T23:34:15.7290194Z ##[endgroup]
+2026-12-12T23:34:15.7290897Z ##[group]Disabling automatic garbage collection
+2026-12-12T23:34:15.7294926Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-12T23:34:15.7329517Z ##[endgroup]
+2026-12-12T23:34:15.7330227Z ##[group]Setting up auth
+2026-12-12T23:34:15.7330918Z Removing SSH command configuration
+2026-12-12T23:34:15.7337409Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T23:34:15.7377703Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T23:34:15.7814635Z Removing HTTP extra header
+2026-12-12T23:34:15.7820806Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T23:34:15.7856473Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T23:34:15.8101567Z Removing includeIf entries pointing to credentials config files
+2026-12-12T23:34:15.8107245Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T23:34:15.8147129Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T23:34:15.8436836Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-ba193e4b-8f1a-461f-aadf-05b7da856134.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-12T23:34:15.8450743Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pandas/pandas/.git.path /home/runner/work/_temp/git-credentials-ba193e4b-8f1a-461f-aadf-05b7da856134.config
+2026-12-12T23:34:15.8485274Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/pandas/pandas/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-ba193e4b-8f1a-461f-aadf-05b7da856134.config
+2026-12-12T23:34:15.8520180Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-ba193e4b-8f1a-461f-aadf-05b7da856134.config
+2026-12-12T23:34:15.8553772Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-ba193e4b-8f1a-461f-aadf-05b7da856134.config
+2026-12-12T23:34:15.8585074Z ##[endgroup]
+2026-12-12T23:34:15.8585976Z ##[group]Fetching the repository
+2026-12-12T23:34:15.8591250Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+2026-12-12T23:34:42.2840395Z From https://github.com/pandas-dev/pandas
+2026-12-12T23:34:42.2841128Z  * [new branch]            0.19.x            -> origin/0.19.x
+2026-12-12T23:34:42.2841921Z  * [new branch]            0.20.x            -> origin/0.20.x
+2026-12-12T23:34:42.2842642Z  * [new branch]            0.21.x            -> origin/0.21.x
+2026-12-12T23:34:42.2843360Z  * [new branch]            0.22.x            -> origin/0.22.x
+2026-12-12T23:34:42.2843983Z  * [new branch]            0.23.x            -> origin/0.23.x
+2026-12-12T23:34:42.2844596Z  * [new branch]            0.24.x            -> origin/0.24.x
+2026-12-12T23:34:42.2845182Z  * [new branch]            0.25.x            -> origin/0.25.x
+2026-12-12T23:34:42.2845597Z  * [new branch]            1.0.x             -> origin/1.0.x
+2026-12-12T23:34:42.2846239Z  * [new branch]            1.1.x             -> origin/1.1.x
+2026-12-12T23:34:42.2847141Z  * [new branch]            1.2.x             -> origin/1.2.x
+2026-12-12T23:34:42.2847737Z  * [new branch]            1.3.x             -> origin/1.3.x
+2026-12-12T23:34:42.2848276Z  * [new branch]            1.4.x             -> origin/1.4.x
+2026-12-12T23:34:42.2849046Z  * [new branch]            1.5.x             -> origin/1.5.x
+2026-12-12T23:34:42.2849568Z  * [new branch]            2.0.x             -> origin/2.0.x
+2026-12-12T23:34:42.2850217Z  * [new branch]            2.1.x             -> origin/2.1.x
+2026-12-12T23:34:42.2850967Z  * [new branch]            2.2.x             -> origin/2.2.x
+2026-12-12T23:34:42.2851618Z  * [new branch]            2.3.x             -> origin/2.3.x
+2026-12-12T23:34:42.2852190Z  * [new branch]            3.0.x             -> origin/3.0.x
+2026-12-12T23:34:42.2852596Z  * [new branch]            3.1.x             -> origin/3.1.x
+2026-12-12T23:34:42.2852958Z  * [new branch]            main              -> origin/main
+2026-12-12T23:34:42.2853366Z  * [new tag]               0.3.0             -> 0.3.0
+2026-12-12T23:34:42.2853702Z  * [new tag]               debian/0.4.0-1    -> debian/0.4.0-1
+2026-12-12T23:34:42.2854294Z  * [new tag]               debian/0.4.1-1    -> debian/0.4.1-1
+2026-12-12T23:34:42.2854669Z  * [new tag]               debian/0.4.3-1    -> debian/0.4.3-1
+2026-12-12T23:34:42.2855089Z  * [new tag]               debian/0.5.0+git7-gcf32be2-1 -> debian/0.5.0+git7-gcf32be2-1
+2026-12-12T23:34:42.2855699Z  * [new tag]               debian/0.6.1-1    -> debian/0.6.1-1
+2026-12-12T23:34:42.2856299Z  * [new tag]               debian/0.7.0-1    -> debian/0.7.0-1
+2026-12-12T23:34:42.2856943Z  * [new tag]               debian/0.7.1+git1-ga2e86c2-1 -> debian/0.7.1+git1-ga2e86c2-1
+2026-12-12T23:34:42.2857622Z  * [new tag]               debian/0.7.3-1    -> debian/0.7.3-1
+2026-12-12T23:34:42.2858220Z  * [new tag]               debian/0.8.0-1    -> debian/0.8.0-1
+2026-12-12T23:34:42.2858979Z  * [new tag]               debian/0.8.0-2    -> debian/0.8.0-2
+2026-12-12T23:34:42.2859711Z  * [new tag]               debian/0.8.0_b2+git68-g7240b87-1 -> debian/0.8.0_b2+git68-g7240b87-1
+2026-12-12T23:34:42.2860491Z  * [new tag]               debian/0.8.0_b2-1 -> debian/0.8.0_b2-1
+2026-12-12T23:34:42.2861283Z  * [new tag]               debian/0.8.0_rc2+git26-g76c6351-1 -> debian/0.8.0_rc2+git26-g76c6351-1
+2026-12-12T23:34:42.2862077Z  * [new tag]               debian/0.8.1-1    -> debian/0.8.1-1
+2026-12-12T23:34:42.2862672Z  * [new tag]               v0.10.0           -> v0.10.0
+2026-12-12T23:34:42.2863244Z  * [new tag]               v0.10.0b1         -> v0.10.0b1
+2026-12-12T23:34:42.2863819Z  * [new tag]               v0.10.1           -> v0.10.1
+2026-12-12T23:34:42.2864390Z  * [new tag]               v0.11.0           -> v0.11.0
+2026-12-12T23:34:42.2864950Z  * [new tag]               v0.11.0rc1        -> v0.11.0rc1
+2026-12-12T23:34:42.2865501Z  * [new tag]               v0.12.0           -> v0.12.0
+2026-12-12T23:34:42.2866110Z  * [new tag]               v0.12.0rc1        -> v0.12.0rc1
+2026-12-12T23:34:42.2866724Z  * [new tag]               v0.13.0           -> v0.13.0
+2026-12-12T23:34:42.2867324Z  * [new tag]               v0.13.0_ahl1      -> v0.13.0_ahl1
+2026-12-12T23:34:42.2867929Z  * [new tag]               v0.13.0_ahl2      -> v0.13.0_ahl2
+2026-12-12T23:34:42.2868524Z  * [new tag]               v0.13.0rc1        -> v0.13.0rc1
+2026-12-12T23:34:42.2869320Z  * [new tag]               v0.13.1           -> v0.13.1
+2026-12-12T23:34:42.2869902Z  * [new tag]               v0.14.0           -> v0.14.0
+2026-12-12T23:34:42.2870517Z  * [new tag]               v0.14.0rc1        -> v0.14.0rc1
+2026-12-12T23:34:42.2871127Z  * [new tag]               v0.14.1           -> v0.14.1
+2026-12-12T23:34:42.2871695Z  * [new tag]               v0.15.0           -> v0.15.0
+2026-12-12T23:34:42.2872260Z  * [new tag]               v0.15.0rc1        -> v0.15.0rc1
+2026-12-12T23:34:42.2872822Z  * [new tag]               v0.15.1           -> v0.15.1
+2026-12-12T23:34:42.2873376Z  * [new tag]               v0.15.2           -> v0.15.2
+2026-12-12T23:34:42.2874508Z  * [new tag]               v0.15.2pre        -> v0.15.2pre
+2026-12-12T23:34:42.2875119Z  * [new tag]               v0.15pre          -> v0.15pre
+2026-12-12T23:34:42.2875687Z  * [new tag]               v0.16.0           -> v0.16.0
+2026-12-12T23:34:42.2876249Z  * [new tag]               v0.16.0rc1        -> v0.16.0rc1
+2026-12-12T23:34:42.2876814Z  * [new tag]               v0.16.1           -> v0.16.1
+2026-12-12T23:34:42.2877370Z  * [new tag]               v0.16.2           -> v0.16.2
+2026-12-12T23:34:42.2877932Z  * [new tag]               v0.16.3           -> v0.16.3
+2026-12-12T23:34:42.2878468Z  * [new tag]               v0.17.0           -> v0.17.0
+2026-12-12T23:34:42.2879283Z  * [new tag]               v0.17.0rc1        -> v0.17.0rc1
+2026-12-12T23:34:42.2879891Z  * [new tag]               v0.17.0rc2        -> v0.17.0rc2
+2026-12-12T23:34:42.2880516Z  * [new tag]               v0.17.1           -> v0.17.1
+2026-12-12T23:34:42.2881100Z  * [new tag]               v0.18.0           -> v0.18.0
+2026-12-12T23:34:42.2881709Z  * [new tag]               v0.18.0rc1        -> v0.18.0rc1
+2026-12-12T23:34:42.2882524Z  * [new tag]               v0.18.0rc2        -> v0.18.0rc2
+2026-12-12T23:34:42.2883105Z  * [new tag]               v0.18.1           -> v0.18.1
+2026-12-12T23:34:42.2883656Z  * [new tag]               v0.19.0           -> v0.19.0
+2026-12-12T23:34:42.2884218Z  * [new tag]               v0.19.0rc1        -> v0.19.0rc1
+2026-12-12T23:34:42.2884788Z  * [new tag]               v0.19.1           -> v0.19.1
+2026-12-12T23:34:42.2885337Z  * [new tag]               v0.19.2           -> v0.19.2
+2026-12-12T23:34:42.2885889Z  * [new tag]               v0.20.0           -> v0.20.0
+2026-12-12T23:34:42.2886448Z  * [new tag]               v0.20.0rc1        -> v0.20.0rc1
+2026-12-12T23:34:42.2887037Z  * [new tag]               v0.20.0rc2        -> v0.20.0rc2
+2026-12-12T23:34:42.2887604Z  * [new tag]               v0.20.1           -> v0.20.1
+2026-12-12T23:34:42.2888182Z  * [new tag]               v0.20.2           -> v0.20.2
+2026-12-12T23:34:42.2888963Z  * [new tag]               v0.20.3           -> v0.20.3
+2026-12-12T23:34:42.2889527Z  * [new tag]               v0.21.0           -> v0.21.0
+2026-12-12T23:34:42.2890091Z  * [new tag]               v0.21.0.dev       -> v0.21.0.dev
+2026-12-12T23:34:42.2890707Z  * [new tag]               v0.21.0rc1        -> v0.21.0rc1
+2026-12-12T23:34:42.2891275Z  * [new tag]               v0.21.1           -> v0.21.1
+2026-12-12T23:34:42.2891827Z  * [new tag]               v0.22.0           -> v0.22.0
+2026-12-12T23:34:42.2892401Z  * [new tag]               v0.22.0.dev0      -> v0.22.0.dev0
+2026-12-12T23:34:42.2892980Z  * [new tag]               v0.23.0           -> v0.23.0
+2026-12-12T23:34:42.2893554Z  * [new tag]               v0.23.0.dev0      -> v0.23.0.dev0
+2026-12-12T23:34:42.2894129Z  * [new tag]               v0.23.0rc1        -> v0.23.0rc1
+2026-12-12T23:34:42.2895002Z  * [new tag]               v0.23.0rc2        -> v0.23.0rc2
+2026-12-12T23:34:42.2895623Z  * [new tag]               v0.23.1           -> v0.23.1
+2026-12-12T23:34:42.2896214Z  * [new tag]               v0.23.2           -> v0.23.2
+2026-12-12T23:34:42.2896784Z  * [new tag]               v0.23.3           -> v0.23.3
+2026-12-12T23:34:42.2897367Z  * [new tag]               v0.23.4           -> v0.23.4
+2026-12-12T23:34:42.2897922Z  * [new tag]               v0.24.0           -> v0.24.0
+2026-12-12T23:34:42.2898542Z  * [new tag]               v0.24.0.dev0      -> v0.24.0.dev0
+2026-12-12T23:34:42.2899400Z  * [new tag]               v0.24.0rc1        -> v0.24.0rc1
+2026-12-12T23:34:42.2900009Z  * [new tag]               v0.24.1           -> v0.24.1
+2026-12-12T23:34:42.2900608Z  * [new tag]               v0.24.2           -> v0.24.2
+2026-12-12T23:34:42.2901393Z  * [new tag]               v0.25.0           -> v0.25.0
+2026-12-12T23:34:42.2901989Z  * [new tag]               v0.25.0.dev0      -> v0.25.0.dev0
+2026-12-12T23:34:42.2902616Z  * [new tag]               v0.25.0rc0        -> v0.25.0rc0
+2026-12-12T23:34:42.2903509Z  * [new tag]               v0.25.1           -> v0.25.1
+2026-12-12T23:34:42.2904081Z  * [new tag]               v0.25.2           -> v0.25.2
+2026-12-12T23:34:42.2904671Z  * [new tag]               v0.25.3           -> v0.25.3
+2026-12-12T23:34:42.2905255Z  * [new tag]               v0.26.0.dev0      -> v0.26.0.dev0
+2026-12-12T23:34:42.2905848Z  * [new tag]               v0.4.0            -> v0.4.0
+2026-12-12T23:34:42.2906594Z  * [new tag]               v0.4.1            -> v0.4.1
+2026-12-12T23:34:42.2907160Z  * [new tag]               v0.4.2            -> v0.4.2
+2026-12-12T23:34:42.2907734Z  * [new tag]               v0.4.3            -> v0.4.3
+2026-12-12T23:34:42.2908299Z  * [new tag]               v0.5.0            -> v0.5.0
+2026-12-12T23:34:42.2909055Z  * [new tag]               v0.6.0            -> v0.6.0
+2026-12-12T23:34:42.2909608Z  * [new tag]               v0.6.1            -> v0.6.1
+2026-12-12T23:34:42.2910148Z  * [new tag]               v0.7.0            -> v0.7.0
+2026-12-12T23:34:42.2910732Z  * [new tag]               v0.7.0rc1         -> v0.7.0rc1
+2026-12-12T23:34:42.2911303Z  * [new tag]               v0.7.1            -> v0.7.1
+2026-12-12T23:34:42.2912102Z  * [new tag]               v0.7.2            -> v0.7.2
+2026-12-12T23:34:42.2912690Z  * [new tag]               v0.7.3            -> v0.7.3
+2026-12-12T23:34:42.2913239Z  * [new tag]               v0.8.0            -> v0.8.0
+2026-12-12T23:34:42.2913795Z  * [new tag]               v0.8.0b1          -> v0.8.0b1
+2026-12-12T23:34:42.2914365Z  * [new tag]               v0.8.0b2          -> v0.8.0b2
+2026-12-12T23:34:42.2914952Z  * [new tag]               v0.8.0rc1         -> v0.8.0rc1
+2026-12-12T23:34:42.2915528Z  * [new tag]               v0.8.0rc2         -> v0.8.0rc2
+2026-12-12T23:34:42.2916095Z  * [new tag]               v0.8.1            -> v0.8.1
+2026-12-12T23:34:42.2916732Z  * [new tag]               v0.9.0            -> v0.9.0
+2026-12-12T23:34:42.2917296Z  * [new tag]               v0.9.0rc1         -> v0.9.0rc1
+2026-12-12T23:34:42.2917886Z  * [new tag]               v0.9.0rc2         -> v0.9.0rc2
+2026-12-12T23:34:42.2918451Z  * [new tag]               v0.9.1            -> v0.9.1
+2026-12-12T23:34:42.2919211Z  * [new tag]               v0.9.1rc1         -> v0.9.1rc1
+2026-12-12T23:34:42.2919784Z  * [new tag]               v1.0.0            -> v1.0.0
+2026-12-12T23:34:42.2920366Z  * [new tag]               v1.0.0rc0         -> v1.0.0rc0
+2026-12-12T23:34:42.2920985Z  * [new tag]               v1.0.1            -> v1.0.1
+2026-12-12T23:34:42.2921528Z  * [new tag]               v1.0.2            -> v1.0.2
+2026-12-12T23:34:42.2922098Z  * [new tag]               v1.0.3            -> v1.0.3
+2026-12-12T23:34:42.2922652Z  * [new tag]               v1.0.4            -> v1.0.4
+2026-12-12T23:34:42.2923217Z  * [new tag]               v1.0.5            -> v1.0.5
+2026-12-12T23:34:42.2923768Z  * [new tag]               v1.1.0            -> v1.1.0
+2026-12-12T23:34:42.2924340Z  * [new tag]               v1.1.0.dev0       -> v1.1.0.dev0
+2026-12-12T23:34:42.2924936Z  * [new tag]               v1.1.0rc0         -> v1.1.0rc0
+2026-12-12T23:34:42.2925550Z  * [new tag]               v1.1.1            -> v1.1.1
+2026-12-12T23:34:42.2926129Z  * [new tag]               v1.1.2            -> v1.1.2
+2026-12-12T23:34:42.2926716Z  * [new tag]               v1.1.3            -> v1.1.3
+2026-12-12T23:34:42.2927299Z  * [new tag]               v1.1.4            -> v1.1.4
+2026-12-12T23:34:42.2927871Z  * [new tag]               v1.1.5            -> v1.1.5
+2026-12-12T23:34:42.2928516Z  * [new tag]               v1.2.0            -> v1.2.0
+2026-12-12T23:34:42.2929321Z  * [new tag]               v1.2.0.dev0       -> v1.2.0.dev0
+2026-12-12T23:34:42.2929924Z  * [new tag]               v1.2.0rc0         -> v1.2.0rc0
+2026-12-12T23:34:42.2930502Z  * [new tag]               v1.2.1            -> v1.2.1
+2026-12-12T23:34:42.2931070Z  * [new tag]               v1.2.2            -> v1.2.2
+2026-12-12T23:34:42.2931621Z  * [new tag]               v1.2.3            -> v1.2.3
+2026-12-12T23:34:42.2932446Z  * [new tag]               v1.2.4            -> v1.2.4
+2026-12-12T23:34:42.2932998Z  * [new tag]               v1.2.5            -> v1.2.5
+2026-12-12T23:34:42.2933549Z  * [new tag]               v1.3.0            -> v1.3.0
+2026-12-12T23:34:42.2934122Z  * [new tag]               v1.3.0.dev0       -> v1.3.0.dev0
+2026-12-12T23:34:42.2934724Z  * [new tag]               v1.3.0rc0         -> v1.3.0rc0
+2026-12-12T23:34:42.2935319Z  * [new tag]               v1.3.0rc1         -> v1.3.0rc1
+2026-12-12T23:34:42.2935899Z  * [new tag]               v1.3.1            -> v1.3.1
+2026-12-12T23:34:42.2936459Z  * [new tag]               v1.3.2            -> v1.3.2
+2026-12-12T23:34:42.2937016Z  * [new tag]               v1.3.3            -> v1.3.3
+2026-12-12T23:34:42.2937560Z  * [new tag]               v1.3.4            -> v1.3.4
+2026-12-12T23:34:42.2938149Z  * [new tag]               v1.3.5            -> v1.3.5
+2026-12-12T23:34:42.2938998Z  * [new tag]               v1.4.0            -> v1.4.0
+2026-12-12T23:34:42.2939426Z  * [new tag]               v1.4.0.dev0       -> v1.4.0.dev0
+2026-12-12T23:34:42.2939757Z  * [new tag]               v1.4.0rc0         -> v1.4.0rc0
+2026-12-12T23:34:42.2940472Z  * [new tag]               v1.4.1            -> v1.4.1
+2026-12-12T23:34:42.2941099Z  * [new tag]               v1.4.2            -> v1.4.2
+2026-12-12T23:34:42.2941679Z  * [new tag]               v1.4.3            -> v1.4.3
+2026-12-12T23:34:42.2942092Z  * [new tag]               v1.4.4            -> v1.4.4
+2026-12-12T23:34:42.2942399Z  * [new tag]               v1.5.0            -> v1.5.0
+2026-12-12T23:34:42.2942718Z  * [new tag]               v1.5.0.dev0       -> v1.5.0.dev0
+2026-12-12T23:34:42.2943050Z  * [new tag]               v1.5.0rc0         -> v1.5.0rc0
+2026-12-12T23:34:42.2943367Z  * [new tag]               v1.5.1            -> v1.5.1
+2026-12-12T23:34:42.2943671Z  * [new tag]               v1.5.2            -> v1.5.2
+2026-12-12T23:34:42.2943966Z  * [new tag]               v1.5.3            -> v1.5.3
+2026-12-12T23:34:42.2944287Z  * [new tag]               v1.6.0.dev0       -> v1.6.0.dev0
+2026-12-12T23:34:42.2944605Z  * [new tag]               v2.0.0            -> v2.0.0
+2026-12-12T23:34:42.2944914Z  * [new tag]               v2.0.0.dev0       -> v2.0.0.dev0
+2026-12-12T23:34:42.2945237Z  * [new tag]               v2.0.0rc0         -> v2.0.0rc0
+2026-12-12T23:34:42.2945563Z  * [new tag]               v2.0.0rc1         -> v2.0.0rc1
+2026-12-12T23:34:42.2945885Z  * [new tag]               v2.0.1            -> v2.0.1
+2026-12-12T23:34:42.2946330Z  * [new tag]               v2.0.2            -> v2.0.2
+2026-12-12T23:34:42.2946876Z  * [new tag]               v2.0.3            -> v2.0.3
+2026-12-12T23:34:42.2947396Z  * [new tag]               v2.1.0            -> v2.1.0
+2026-12-12T23:34:42.2947947Z  * [new tag]               v2.1.0.dev0       -> v2.1.0.dev0
+2026-12-12T23:34:42.2948509Z  * [new tag]               v2.1.0rc0         -> v2.1.0rc0
+2026-12-12T23:34:42.2949251Z  * [new tag]               v2.1.1            -> v2.1.1
+2026-12-12T23:34:42.2949782Z  * [new tag]               v2.1.2            -> v2.1.2
+2026-12-12T23:34:42.2950302Z  * [new tag]               v2.1.3            -> v2.1.3
+2026-12-12T23:34:42.2950745Z  * [new tag]               v2.1.4            -> v2.1.4
+2026-12-12T23:34:42.2951291Z  * [new tag]               v2.2.0            -> v2.2.0
+2026-12-12T23:34:42.2951829Z  * [new tag]               v2.2.0.dev0       -> v2.2.0.dev0
+2026-12-12T23:34:42.2952387Z  * [new tag]               v2.2.0dev0        -> v2.2.0dev0
+2026-12-12T23:34:42.2952941Z  * [new tag]               v2.2.0rc0         -> v2.2.0rc0
+2026-12-12T23:34:42.2953506Z  * [new tag]               v2.2.1            -> v2.2.1
+2026-12-12T23:34:42.2954030Z  * [new tag]               v2.2.2            -> v2.2.2
+2026-12-12T23:34:42.2954548Z  * [new tag]               v2.2.3            -> v2.2.3
+2026-12-12T23:34:42.2955064Z  * [new tag]               v2.3.0            -> v2.3.0
+2026-12-12T23:34:42.2955607Z  * [new tag]               v2.3.0.dev0       -> v2.3.0.dev0
+2026-12-12T23:34:42.2956588Z  * [new tag]               v2.3.1            -> v2.3.1
+2026-12-12T23:34:42.2957112Z  * [new tag]               v2.3.2            -> v2.3.2
+2026-12-12T23:34:42.2957651Z  * [new tag]               v2.3.3            -> v2.3.3
+2026-12-12T23:34:42.2958079Z  * [new tag]               v3.0.0            -> v3.0.0
+2026-12-12T23:34:42.2958398Z  * [new tag]               v3.0.0.dev0       -> v3.0.0.dev0
+2026-12-12T23:34:42.2959017Z  * [new tag]               v3.0.0rc0         -> v3.0.0rc0
+2026-12-12T23:34:42.2959350Z  * [new tag]               v3.0.0rc1         -> v3.0.0rc1
+2026-12-12T23:34:42.2959665Z  * [new tag]               v3.0.0rc2         -> v3.0.0rc2
+2026-12-12T23:34:42.2959997Z  * [new tag]               v3.0.1            -> v3.0.1
+2026-12-12T23:34:42.2960311Z  * [new tag]               v3.0.2            -> v3.0.2
+2026-12-12T23:34:42.2960617Z  * [new tag]               v3.0.3            -> v3.0.3
+2026-12-12T23:34:42.2960922Z  * [new tag]               v3.0.4            -> v3.0.4
+2026-12-12T23:34:42.2961225Z  * [new tag]               v3.0.5            -> v3.0.5
+2026-12-12T23:34:42.2961519Z  * [new tag]               v3.0.6            -> v3.0.6
+2026-12-12T23:34:42.2961968Z  * [new tag]               v3.1.0            -> v3.1.0
+2026-12-12T23:34:42.2962290Z  * [new tag]               v3.1.0.dev0       -> v3.1.0.dev0
+2026-12-12T23:34:42.2962626Z  * [new tag]               v3.1.0rc0         -> v3.1.0rc0
+2026-12-12T23:34:42.2962936Z  * [new tag]               v3.1.1            -> v3.1.1
+2026-12-12T23:34:42.2963232Z  * [new tag]               v3.1.2            -> v3.1.2
+2026-12-12T23:34:42.2963543Z  * [new tag]               v3.2.0.dev0       -> v3.2.0.dev0
+2026-12-12T23:34:42.2965127Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-12T23:34:42.2965455Z   origin/main
+2026-12-12T23:34:42.2966022Z [command]/usr/bin/git rev-parse refs/remotes/origin/main
+2026-12-12T23:34:42.2966366Z 586a39b1e82ed541ae14e6f00ef493cd2e71fab8
+2026-12-12T23:34:42.2967070Z ##[endgroup]
+2026-12-12T23:34:42.2967445Z ##[group]Determining the checkout info
+2026-12-12T23:34:42.2967843Z ##[endgroup]
+2026-12-12T23:34:42.2968070Z [command]/usr/bin/git sparse-checkout disable
+2026-12-12T23:34:42.3023913Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-12T23:34:42.3056010Z ##[group]Checking out the ref
+2026-12-12T23:34:42.3060198Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-12T23:34:42.6432847Z Switched to a new branch 'main'
+2026-12-12T23:34:42.6437908Z branch 'main' set up to track 'origin/main'.
+2026-12-12T23:34:42.6482173Z ##[endgroup]
+2026-12-12T23:34:42.6553772Z [command]/usr/bin/git log -1 --format=%H
+2026-12-12T23:34:42.6581426Z 586a39b1e82ed541ae14e6f00ef493cd2e71fab8
+2026-12-12T23:34:42.6590935Z ##[group]Removing auth
+2026-12-12T23:34:42.6591402Z Removing SSH command configuration
+2026-12-12T23:34:42.6594632Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T23:34:42.6628852Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T23:34:42.6861573Z Removing HTTP extra header
+2026-12-12T23:34:42.6865881Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T23:34:42.6898505Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T23:34:42.7130106Z Removing includeIf entries pointing to credentials config files
+2026-12-12T23:34:42.7139870Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T23:34:42.7175587Z includeif.gitdir:/home/runner/work/pandas/pandas/.git.path
+2026-12-12T23:34:42.7176113Z includeif.gitdir:/home/runner/work/pandas/pandas/.git/worktrees/*.path
+2026-12-12T23:34:42.7176897Z includeif.gitdir:/github/workspace/.git.path
+2026-12-12T23:34:42.7177280Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-12T23:34:42.7186026Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pandas/pandas/.git.path
+2026-12-12T23:34:42.7211364Z /home/runner/work/_temp/git-credentials-ba193e4b-8f1a-461f-aadf-05b7da856134.config
+2026-12-12T23:34:42.7222224Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pandas/pandas/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-ba193e4b\-8f1a\-461f\-aadf\-05b7da856134\.config
+2026-12-12T23:34:42.7263396Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/pandas/pandas/.git/worktrees/*.path
+2026-12-12T23:34:42.7288889Z /home/runner/work/_temp/git-credentials-ba193e4b-8f1a-461f-aadf-05b7da856134.config
+2026-12-12T23:34:42.7299790Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/pandas/pandas/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-ba193e4b\-8f1a\-461f\-aadf\-05b7da856134\.config
+2026-12-12T23:34:42.7337781Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-12T23:34:42.7368180Z /github/runner_temp/git-credentials-ba193e4b-8f1a-461f-aadf-05b7da856134.config
+2026-12-12T23:34:42.7375984Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-ba193e4b\-8f1a\-461f\-aadf\-05b7da856134\.config
+2026-12-12T23:34:42.7409916Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-12T23:34:42.7433133Z /github/runner_temp/git-credentials-ba193e4b-8f1a-461f-aadf-05b7da856134.config
+2026-12-12T23:34:42.7442594Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-ba193e4b\-8f1a\-461f\-aadf\-05b7da856134\.config
+2026-12-12T23:34:42.7476409Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T23:34:42.7708293Z Removing credentials config '/home/runner/work/_temp/git-credentials-ba193e4b-8f1a-461f-aadf-05b7da856134.config'
+2026-12-12T23:34:42.7715540Z ##[endgroup]
+2026-12-12T23:34:42.7973482Z Prepare all required actions
+2026-12-12T23:34:42.7974035Z Getting action download info
+2026-12-12T23:34:42.9432937Z Download action repository 'prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e' (SHA:9936258fee697aff89b3fed6ca1f80a382ef694e)
+2026-12-12T23:34:43.0998246Z ##[group]Run ./.github/actions/setup-pixi
+2026-12-12T23:34:43.0998547Z with:
+2026-12-12T23:34:43.0999066Z   environment: pyarrow-nightly
+2026-12-12T23:34:43.0999346Z   run-install: true
+2026-12-12T23:34:43.0999576Z   pixi-version: v0.86.0
+2026-12-12T23:34:43.0999805Z env:
+2026-12-12T23:34:43.0999987Z   LANG: C.UTF-8
+2026-12-12T23:34:43.1000183Z   LC_ALL: 
+2026-12-12T23:34:43.1000369Z ##[endgroup]
+2026-12-12T23:34:43.1079959Z ##[start-action display=Install pyarrow-nightly;id=__self.__prefix-dev_setup-pixi]
+2026-12-12T23:34:43.1179168Z ##[group]Run prefix-dev/setup-pixi@9936258fee697aff89b3fed6ca1f80a382ef694e
+2026-12-12T23:34:43.1179573Z with:
+2026-12-12T23:34:43.1179786Z   pixi-version: v0.86.0
+2026-12-12T23:34:43.1180062Z   log-level: vv
+2026-12-12T23:34:43.1180283Z   manifest-path: pixi.toml
+2026-12-12T23:34:43.1180525Z   run-install: false
+2026-12-12T23:34:43.1180734Z   cache: false
+2026-12-12T23:34:43.1180932Z   cache-write: true
+2026-12-12T23:34:43.1181141Z env:
+2026-12-12T23:34:43.1181321Z   LANG: C.UTF-8
+2026-12-12T23:34:43.1181512Z   LC_ALL: 
+2026-12-12T23:34:43.1181696Z ##[endgroup]
+2026-12-12T23:34:43.2702863Z ##[group]Downloading Pixi
+2026-12-12T23:34:44.0191204Z Pixi installed to /home/runner/.pixi/bin/pixi
+2026-12-12T23:34:44.0192660Z ##[endgroup]
+2026-12-12T23:34:44.0198471Z ##[group]pixi info
+2026-12-12T23:34:44.0215330Z [command]/home/runner/.pixi/bin/pixi info --manifest-path /home/runner/work/pandas/pandas/pixi.toml --color always -vv
+2026-12-12T23:34:44.0329541Z [34mDEBUG[0m [2mpixi_config[0m[2m:[0m Loading config from /etc/rattler/config.toml
+2026-12-12T23:34:44.0330740Z [34mDEBUG[0m [2mpixi_config[0m[2m:[0m Loading config from /etc/pixi/config.toml
+2026-12-12T23:34:44.0331489Z [34mDEBUG[0m [2mpixi_config[0m[2m:[0m Loading config from /home/runner/.config/rattler/config.toml
+2026-12-12T23:34:44.0332187Z [34mDEBUG[0m [2mpixi_config[0m[2m:[0m Loading config from /home/runner/.config/pixi/config.toml
+2026-12-12T23:34:44.0332843Z [34mDEBUG[0m [2mpixi_config[0m[2m:[0m Loading config from /home/runner/.pixi/config.toml
+2026-12-12T23:34:44.0333717Z [34mDEBUG[0m [2mpixi_config[0m[2m:[0m Loading config from /home/runner/work/pandas/pandas/.pixi/config.toml
+2026-12-12T23:34:44.0417521Z [34mDEBUG[0m [2mpixi_utils::reqwest[0m[2m:[0m instantiating reqwest Client took 78.086µs
+2026-12-12T23:34:44.1746193Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/default/conda-meta/pixi"
+2026-12-12T23:34:44.3627039Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/default/conda-meta/pixi"
+2026-12-12T23:34:44.3629456Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Required virtual packages of environment '[35mdefault[0m': __glibc >=2.17,<3.0.a0, __unix
+2026-12-12T23:34:44.3631746Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Generic system virtual packages for env: '[35mdefault[0m' : [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=zen2]
+2026-12-12T23:34:44.3634026Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/default/conda-meta/pixi"
+2026-12-12T23:34:44.3636104Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/py312/conda-meta/pixi"
+2026-12-12T23:34:44.3638218Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/py312/conda-meta/pixi"
+2026-12-12T23:34:44.3641694Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Required virtual packages of environment '[35mpy312[0m': __glibc >=2.17,<3.0.a0, __glibc >=2.28,<3.0.a0, __glibc >=2.17,<3.0.a0, __unix, __glibc >=2.28
+2026-12-12T23:34:44.3644454Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Generic system virtual packages for env: '[35mpy312[0m' : [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=zen2]
+2026-12-12T23:34:44.3646816Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/py312/conda-meta/pixi"
+2026-12-12T23:34:44.3649060Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/py313/conda-meta/pixi"
+2026-12-12T23:34:44.3651057Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/py313/conda-meta/pixi"
+2026-12-12T23:34:44.3653510Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Required virtual packages of environment '[35mpy313[0m': __glibc >=2.17,<3.0.a0, __glibc >=2.28,<3.0.a0, __glibc >=2.17,<3.0.a0, __unix, __glibc >=2.28
+2026-12-12T23:34:44.3656066Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Generic system virtual packages for env: '[35mpy313[0m' : [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=zen2]
+2026-12-12T23:34:44.3658229Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/py313/conda-meta/pixi"
+2026-12-12T23:34:44.3660450Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/py314/conda-meta/pixi"
+2026-12-12T23:34:44.3662806Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/py314/conda-meta/pixi"
+2026-12-12T23:34:44.3665200Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Required virtual packages of environment '[35mpy314[0m': __glibc >=2.17,<3.0.a0, __glibc >=2.28,<3.0.a0, __glibc >=2.17,<3.0.a0, __unix, __glibc >=2.28
+2026-12-12T23:34:44.3667703Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Generic system virtual packages for env: '[35mpy314[0m' : [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=zen2]
+2026-12-12T23:34:44.3670081Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/py314/conda-meta/pixi"
+2026-12-12T23:34:44.3672073Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/py315/conda-meta/pixi"
+2026-12-12T23:34:44.3674039Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/py315/conda-meta/pixi"
+2026-12-12T23:34:44.3676406Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Required virtual packages of environment '[35mpy315[0m': __glibc >=2.17,<3.0.a0, __glibc >=2.28,<3.0.a0, __glibc >=2.17,<3.0.a0, __unix, __glibc >=2.28
+2026-12-12T23:34:44.3679246Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Generic system virtual packages for env: '[35mpy315[0m' : [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=zen2]
+2026-12-12T23:34:44.3681580Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/py315/conda-meta/pixi"
+2026-12-12T23:34:44.3683681Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/no-pyarrow/conda-meta/pixi"
+2026-12-12T23:34:44.3685905Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/no-pyarrow/conda-meta/pixi"
+2026-12-12T23:34:44.3688319Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Required virtual packages of environment '[35mno-pyarrow[0m': __glibc >=2.17,<3.0.a0, __glibc >=2.28,<3.0.a0, __glibc >=2.17,<3.0.a0, __unix, __glibc >=2.28
+2026-12-12T23:34:44.3691364Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Generic system virtual packages for env: '[35mno-pyarrow[0m' : [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=zen2]
+2026-12-12T23:34:44.3693718Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/no-pyarrow/conda-meta/pixi"
+2026-12-12T23:34:44.3695905Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/minimum-versions/conda-meta/pixi"
+2026-12-12T23:34:44.3698186Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/minimum-versions/conda-meta/pixi"
+2026-12-12T23:34:44.3700852Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Required virtual packages of environment '[35mminimum-versions[0m': __glibc >=2.17,<3.0.a0, __unix, __linux, __unix, __glibc >=2.28
+2026-12-12T23:34:44.3703463Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Generic system virtual packages for env: '[35mminimum-versions[0m' : [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=zen2]
+2026-12-12T23:34:44.3705946Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/minimum-versions/conda-meta/pixi"
+2026-12-12T23:34:44.3708368Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/py314-freethreading/conda-meta/pixi"
+2026-12-12T23:34:44.3710743Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/py314-freethreading/conda-meta/pixi"
+2026-12-12T23:34:44.3713125Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Required virtual packages of environment '[35mpy314-freethreading[0m': __glibc >=2.17,<3.0.a0, __unix, __glibc >=2.28
+2026-12-12T23:34:44.3715673Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Generic system virtual packages for env: '[35mpy314-freethreading[0m' : [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=zen2]
+2026-12-12T23:34:44.3718008Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/py314-freethreading/conda-meta/pixi"
+2026-12-12T23:34:44.3720392Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/numpy-nightly/conda-meta/pixi"
+2026-12-12T23:34:44.3722524Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/numpy-nightly/conda-meta/pixi"
+2026-12-12T23:34:44.3724733Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Required virtual packages of environment '[35mnumpy-nightly[0m': __glibc >=2.17,<3.0.a0, __unix, __glibc >=2.28
+2026-12-12T23:34:44.3727168Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Generic system virtual packages for env: '[35mnumpy-nightly[0m' : [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=zen2]
+2026-12-12T23:34:44.3729954Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Wheel: numpy-2.6.0.dev0-cp315-cp315-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl matches the system
+2026-12-12T23:34:44.3732191Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/numpy-nightly/conda-meta/pixi"
+2026-12-12T23:34:44.3734497Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/pyarrow-nightly/conda-meta/pixi"
+2026-12-12T23:34:44.3736741Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/pyarrow-nightly/conda-meta/pixi"
+2026-12-12T23:34:44.3739386Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Required virtual packages of environment '[35mpyarrow-nightly[0m': __glibc >=2.17,<3.0.a0, __unix, __glibc >=2.28
+2026-12-12T23:34:44.3741923Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Generic system virtual packages for env: '[35mpyarrow-nightly[0m' : [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=zen2]
+2026-12-12T23:34:44.3744177Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Wheel: pyarrow-27.0.0.dev212-cp315-cp315-manylinux_2_28_x86_64.whl matches the system
+2026-12-12T23:34:44.3746234Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/pyarrow-nightly/conda-meta/pixi"
+2026-12-12T23:34:44.3748350Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/downstream/conda-meta/pixi"
+2026-12-12T23:34:44.3750574Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/downstream/conda-meta/pixi"
+2026-12-12T23:34:44.3752960Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Required virtual packages of environment '[35mdownstream[0m': __glibc >=2.17,<3.0.a0, __glibc >=2.28,<3.0.a0, __glibc >=2.17,<3.0.a0, __unix, __glibc >=2.28
+2026-12-12T23:34:44.3755807Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Generic system virtual packages for env: '[35mdownstream[0m' : [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=zen2]
+2026-12-12T23:34:44.3758028Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/downstream/conda-meta/pixi"
+2026-12-12T23:34:44.3760150Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/asv/conda-meta/pixi"
+2026-12-12T23:34:44.3762066Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/asv/conda-meta/pixi"
+2026-12-12T23:34:44.3764323Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Required virtual packages of environment '[35masv[0m': __glibc >=2.17,<3.0.a0, __glibc >=2.28,<3.0.a0, __glibc >=2.17,<3.0.a0, __unix, __glibc >=2.28
+2026-12-12T23:34:44.3766730Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Generic system virtual packages for env: '[35masv[0m' : [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=zen2]
+2026-12-12T23:34:44.3768954Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/asv/conda-meta/pixi"
+2026-12-12T23:34:44.3771016Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/doctests/conda-meta/pixi"
+2026-12-12T23:34:44.3773059Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/doctests/conda-meta/pixi"
+2026-12-12T23:34:44.3775318Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Required virtual packages of environment '[35mdoctests[0m': __glibc >=2.17,<3.0.a0, __glibc >=2.28,<3.0.a0, __glibc >=2.17,<3.0.a0, __unix, __glibc >=2.28
+2026-12-12T23:34:44.3778030Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Generic system virtual packages for env: '[35mdoctests[0m' : [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=zen2]
+2026-12-12T23:34:44.3780464Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/doctests/conda-meta/pixi"
+2026-12-12T23:34:44.3782060Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/typing/conda-meta/pixi"
+2026-12-12T23:34:44.3784153Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/typing/conda-meta/pixi"
+2026-12-12T23:34:44.3786626Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Required virtual packages of environment '[35mtyping[0m': __glibc >=2.17,<3.0.a0, __glibc >=2.28,<3.0.a0, __glibc >=2.17,<3.0.a0, __unix, __glibc >=2.28
+2026-12-12T23:34:44.3789359Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Generic system virtual packages for env: '[35mtyping[0m' : [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=zen2]
+2026-12-12T23:34:44.3791550Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/typing/conda-meta/pixi"
+2026-12-12T23:34:44.3793501Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/docs/conda-meta/pixi"
+2026-12-12T23:34:44.3795470Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/docs/conda-meta/pixi"
+2026-12-12T23:34:44.3797902Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Required virtual packages of environment '[35mdocs[0m': __glibc >=2.17,<3.0.a0, __glibc >=2.28,<3.0.a0, __glibc >=2.17,<3.0.a0, __unix, __linux, __unix, __glibc >=2.28
+2026-12-12T23:34:44.3800439Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Generic system virtual packages for env: '[35mdocs[0m' : [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=zen2]
+2026-12-12T23:34:44.3801636Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/docs/conda-meta/pixi"
+2026-12-12T23:34:44.3803342Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/mingw/conda-meta/pixi"
+2026-12-12T23:34:44.3805621Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/mingw/conda-meta/pixi"
+2026-12-12T23:34:44.3807948Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/mingw/conda-meta/pixi"
+2026-12-12T23:34:44.3810899Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/sanitizers/conda-meta/pixi"
+2026-12-12T23:34:44.3812836Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/sanitizers/conda-meta/pixi"
+2026-12-12T23:34:44.3814682Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Required virtual packages of environment '[35msanitizers[0m': __glibc >=2.17,<3.0.a0, __glibc >=2.28,<3.0.a0, __glibc >=2.17,<3.0.a0, __unix, __glibc >=2.28
+2026-12-12T23:34:44.3816218Z [34mDEBUG[0m [2mpixi_core::lock_file::virtual_packages[0m[2m:[0m Generic system virtual packages for env: '[35msanitizers[0m' : [__unix=0=0, __linux=7.0.0=0, __glibc=2.39=0, __archspec=1=zen2]
+2026-12-12T23:34:44.3817500Z [34mDEBUG[0m [2mpixi_core::environment[0m[2m:[0m Environment file not yet found at: "/home/runner/work/pandas/pandas/.pixi/envs/sanitizers/conda-meta/pixi"
+2026-12-12T23:34:44.3818408Z [34mDEBUG[0m [2mpixi_config[0m[2m:[0m Loading config from /etc/rattler/config.toml
+2026-12-12T23:34:44.3819553Z [34mDEBUG[0m [2mpixi_config[0m[2m:[0m Loading config from /etc/pixi/config.toml
+2026-12-12T23:34:44.3820299Z [34mDEBUG[0m [2mpixi_config[0m[2m:[0m Loading config from /home/runner/.config/rattler/config.toml
+2026-12-12T23:34:44.3821036Z [34mDEBUG[0m [2mpixi_config[0m[2m:[0m Loading config from /home/runner/.config/pixi/config.toml
+2026-12-12T23:34:44.3821748Z [34mDEBUG[0m [2mpixi_config[0m[2m:[0m Loading config from /home/runner/.pixi/config.toml
+2026-12-12T23:34:44.3822208Z [36m[1mSystem
+2026-12-12T23:34:44.3822427Z ------------[0m
+2026-12-12T23:34:44.3822731Z [1m       Pixi version[0m: [32m0.86.0[0m
+2026-12-12T23:34:44.3823068Z [1m        TLS backend[0m: rustls
+2026-12-12T23:34:44.3823394Z [1m           Platform[0m: linux-64
+2026-12-12T23:34:44.3823702Z [1m   Virtual packages[0m: __unix=0=0
+2026-12-12T23:34:44.3823967Z                    : __linux=7.0.0=0
+2026-12-12T23:34:44.3824243Z                    : __glibc=2.39=0
+2026-12-12T23:34:44.3824493Z                    : __archspec=1=zen2
+2026-12-12T23:34:44.3824907Z [1m          Cache dir[0m: /home/runner/.cache/rattler/cache
+2026-12-12T23:34:44.3825434Z [1m       Auth storage[0m: /home/runner/.rattler/credentials.json
+2026-12-12T23:34:44.3825853Z [1m   Config locations[0m: No config files found
+2026-12-12T23:34:44.3826066Z 
+2026-12-12T23:34:44.3826191Z [36m[1mGlobal
+2026-12-12T23:34:44.3826411Z ------------[0m
+2026-12-12T23:34:44.3826682Z [1m            Bin dir[0m: /home/runner/.pixi/bin
+2026-12-12T23:34:44.3827050Z [1m    Environment dir[0m: /home/runner/.pixi/envs
+2026-12-12T23:34:44.3827497Z [1m       Manifest dir[0m: /home/runner/.pixi/manifests/pixi-global.toml
+2026-12-12T23:34:44.3827922Z [1m     TLS root certs[0m: webpki (default)
+2026-12-12T23:34:44.3828250Z 
+2026-12-12T23:34:44.3828387Z [36m[1mWorkspace
+2026-12-12T23:34:44.3828868Z ------------[0m
+2026-12-12T23:34:44.3829125Z [1m               Name[0m: pandas
+2026-12-12T23:34:44.3829504Z [1m      Manifest file[0m: /home/runner/work/pandas/pandas/pixi.toml
+2026-12-12T23:34:44.3829922Z [1m       Last updated[0m: 12-12-2026 23:34:42
+2026-12-12T23:34:44.3830294Z [1m     TLS root certs[0m: webpki (default)
+2026-12-12T23:34:44.3830490Z 
+2026-12-12T23:34:44.3830610Z [36m[1mEnvironments
+2026-12-12T23:34:44.3830840Z ------------[0m
+2026-12-12T23:34:44.3831113Z [1m        Environment[0m: [35m[1mdefault[0m
+2026-12-12T23:34:44.3831480Z [1m           Features[0m: [36mdefault[0m
+2026-12-12T23:34:44.3831799Z [1m           Channels[0m: conda-forge
+2026-12-12T23:34:44.3832192Z [1m   Dependency count[0m: 7
+2026-12-12T23:34:44.3832738Z [1m       Dependencies[0m: versioneer, cython, meson, meson-python, pip, pkg-config, python-dateutil
+2026-12-12T23:34:44.3833578Z [1m   Target platforms[0m: osx-arm64-macos-13-3 (macos=13.3), linux-64, linux-aarch64, win-64, osx-64-macos-13-3 (macos=13.3)
+2026-12-12T23:34:44.3834189Z [1m  Selected platform[0m: linux-64
+2026-12-12T23:34:44.3834498Z [1m   Selection source[0m: host match
+2026-12-12T23:34:44.3834897Z [1m   Minimum platform[0m: [2mavailable after `pixi install`[0m
+2026-12-12T23:34:44.3835422Z [1m    Prefix location[0m: /home/runner/work/pandas/pandas/.pixi/envs/default
+2026-12-12T23:34:44.3837195Z [1m              Tasks[0m: [34mci-test-pandas[0m, [34mci-test-website[0m, [34mci-test-single-page-doc[0m, [34mci-build-documentation[0m, [34mci-scripts-tests[0m, [34mci-doctests[0m, [34mci-typing[0m, [34mci-asv[0m, [34mci-build-interactive_terminal[0m, [34muninstall-pandas[0m, [34mci-test-nbconvert-doc-notebooks[0m, [34mbuild-pandas[0m, [34mci-check-import[0m
+2026-12-12T23:34:44.3838479Z 
+2026-12-12T23:34:44.3838824Z [1m        Environment[0m: [35m[1mpy312[0m
+2026-12-12T23:34:44.3839881Z [1m           Features[0m: [36mpy312[0m, [36mtest-base[0m, [36mtest-clipboard[0m, [36mtest-network[0m, [36moptional-dependencies[0m, [36moptional-dependencies-no-py315[0m, [36mdefault-compiler[0m, [36mdefault[0m
+2026-12-12T23:34:44.3840779Z [1m           Channels[0m: conda-forge
+2026-12-12T23:34:44.3841224Z [1m   Dependency count[0m: 54
+2026-12-12T23:34:44.3843721Z [1m       Dependencies[0m: numpy, pyarrow, python, pytest, pytest-xdist, pytest-cov, ipython, pytest-qt, pyqt, qtpy, pytest-localserver, boto3, botocore, adbc-driver-postgresql, adbc-driver-sqlite, beautifulsoup4, blosc, bottleneck, fsspec, html5lib, gcsfs, jinja2, lxml, matplotlib, numba, numexpr, odfpy, openpyxl, psycopg2, pymysql, pyreadstat, pytables, python-calamine, pytz, pyxlsb, s3fs, scipy, sqlalchemy, tabulate, xarray, xlrd, xlsxwriter, zstandard, fastparquet, pyiceberg, c-compiler, cxx-compiler, versioneer, cython, meson, meson-python, pip, pkg-config, python-dateutil
+2026-12-12T23:34:44.3846242Z [1m   Target platforms[0m: linux-aarch64, osx-arm64-macos-13-3 (macos=13.3), win-64, osx-64-macos-13-3 (macos=13.3), linux-64
+2026-12-12T23:34:44.3846837Z [1m  Selected platform[0m: linux-64
+2026-12-12T23:34:44.3847144Z [1m   Selection source[0m: host match
+2026-12-12T23:34:44.3847544Z [1m   Minimum platform[0m: [2mavailable after `pixi install`[0m
+2026-12-12T23:34:44.3848059Z [1m    Prefix location[0m: /home/runner/work/pandas/pandas/.pixi/envs/py312
+2026-12-12T23:34:44.3850683Z [1m              Tasks[0m: [34mci-test-pandas[0m, [34mci-test-website[0m, [34mci-test-single-page-doc[0m, [34mci-build-documentation[0m, [34mci-scripts-tests[0m, [34mci-doctests[0m, [34mci-typing[0m, [34mci-asv[0m, [34mci-build-interactive_terminal[0m, [34muninstall-pandas[0m, [34mci-test-nbconvert-doc-notebooks[0m, [34mbuild-pandas[0m, [34mci-check-import[0m
+2026-12-12T23:34:44.3853471Z 
+2026-12-12T23:34:44.3853802Z [1m        Environment[0m: [35m[1mpy313[0m
+2026-12-12T23:34:44.3855743Z [1m           Features[0m: [36mpy313[0m, [36mtest-base[0m, [36mtest-clipboard[0m, [36mtest-network[0m, [36moptional-dependencies[0m, [36moptional-dependencies-no-py315[0m, [36mdefault-compiler[0m, [36mdefault[0m
+2026-12-12T23:34:44.3858062Z [1m           Channels[0m: conda-forge
+2026-12-12T23:34:44.3858452Z [1m   Dependency count[0m: 54
+2026-12-12T23:34:44.3861177Z [1m       Dependencies[0m: numpy, pyarrow, python, pytest, pytest-xdist, pytest-cov, ipython, pytest-qt, pyqt, qtpy, pytest-localserver, boto3, botocore, adbc-driver-postgresql, adbc-driver-sqlite, beautifulsoup4, blosc, bottleneck, fsspec, html5lib, gcsfs, jinja2, lxml, matplotlib, numba, numexpr, odfpy, openpyxl, psycopg2, pymysql, pyreadstat, pytables, python-calamine, pytz, pyxlsb, s3fs, scipy, sqlalchemy, tabulate, xarray, xlrd, xlsxwriter, zstandard, fastparquet, pyiceberg, c-compiler, cxx-compiler, versioneer, cython, meson, meson-python, pip, pkg-config, python-dateutil
+2026-12-12T23:34:44.3863629Z [1m   Target platforms[0m: linux-aarch64, osx-64-macos-13-3 (macos=13.3), linux-64, osx-arm64-macos-13-3 (macos=13.3), win-64
+2026-12-12T23:34:44.3864226Z [1m  Selected platform[0m: linux-64
+2026-12-12T23:34:44.3864530Z [1m   Selection source[0m: host match
+2026-12-12T23:34:44.3864925Z [1m   Minimum platform[0m: [2mavailable after `pixi install`[0m
+2026-12-12T23:34:44.3865441Z [1m    Prefix location[0m: /home/runner/work/pandas/pandas/.pixi/envs/py313
+2026-12-12T23:34:44.3867124Z [1m              Tasks[0m: [34mci-test-pandas[0m, [34mci-test-website[0m, [34mci-test-single-page-doc[0m, [34mci-build-documentation[0m, [34mci-scripts-tests[0m, [34mci-doctests[0m, [34mci-typing[0m, [34mci-asv[0m, [34mci-build-interactive_terminal[0m, [34muninstall-pandas[0m, [34mci-test-nbconvert-doc-notebooks[0m, [34mbuild-pandas[0m, [34mci-check-import[0m
+2026-12-12T23:34:44.3868425Z 
+2026-12-12T23:34:44.3868766Z [1m        Environment[0m: [35m[1mpy314[0m
+2026-12-12T23:34:44.3869806Z [1m           Features[0m: [36mpy314[0m, [36mtest-base[0m, [36mtest-clipboard[0m, [36mtest-network[0m, [36moptional-dependencies[0m, [36moptional-dependencies-no-py315[0m, [36mdefault-compiler[0m, [36mdefault[0m
+2026-12-12T23:34:44.3870694Z [1m           Channels[0m: conda-forge
+2026-12-12T23:34:44.3871289Z [1m   Dependency count[0m: 54
+2026-12-12T23:34:44.3873771Z [1m       Dependencies[0m: numpy, pyarrow, python, pytest, pytest-xdist, pytest-cov, ipython, pytest-qt, pyqt, qtpy, pytest-localserver, boto3, botocore, adbc-driver-postgresql, adbc-driver-sqlite, beautifulsoup4, blosc, bottleneck, fsspec, html5lib, gcsfs, jinja2, lxml, matplotlib, numba, numexpr, odfpy, openpyxl, psycopg2, pymysql, pyreadstat, pytables, python-calamine, pytz, pyxlsb, s3fs, scipy, sqlalchemy, tabulate, xarray, xlrd, xlsxwriter, zstandard, fastparquet, pyiceberg, c-compiler, cxx-compiler, versioneer, cython, meson, meson-python, pip, pkg-config, python-dateutil
+2026-12-12T23:34:44.3876707Z [1m   Target platforms[0m: linux-64, osx-64-macos-13-3 (macos=13.3), win-64, osx-arm64-macos-13-3 (macos=13.3), linux-aarch64
+2026-12-12T23:34:44.3877329Z [1m  Selected platform[0m: linux-64
+2026-12-12T23:34:44.3877658Z [1m   Selection source[0m: host match
+2026-12-12T23:34:44.3878054Z [1m   Minimum platform[0m: [2mavailable after `pixi install`[0m
+2026-12-12T23:34:44.3878767Z [1m    Prefix location[0m: /home/runner/work/pandas/pandas/.pixi/envs/py314
+2026-12-12T23:34:44.3881057Z [1m              Tasks[0m: [34mci-test-pandas[0m, [34mci-test-website[0m, [34mci-test-single-page-doc[0m, [34mci-build-documentation[0m, [34mci-scripts-tests[0m, [34mci-doctests[0m, [34mci-typing[0m, [34mci-asv[0m, [34mci-build-interactive_terminal[0m, [34muninstall-pandas[0m, [34mci-test-nbconvert-doc-notebooks[0m, [34mbuild-pandas[0m, [34mci-check-import[0m
+2026-12-12T23:34:44.3883347Z 
+2026-12-12T23:34:44.3883670Z [1m        Environment[0m: [35m[1mpy315[0m
+2026-12-12T23:34:44.3885252Z [1m           Features[0m: [36mpy315[0m, [36mnumpy[0m, [36mtest-base[0m, [36mtest-network[0m, [36mpyarrow[0m, [36moptional-dependencies[0m, [36mdefault-compiler[0m, [36mdefault[0m
+2026-12-12T23:34:44.3886852Z [1m           Channels[0m: conda-forge
+2026-12-12T23:34:44.3887493Z [1m   Dependency count[0m: 49
+2026-12-12T23:34:44.3890692Z [1m       Dependencies[0m: python, numpy, pytest, pytest-xdist, pytest-cov, ipython, pytest-localserver, boto3, botocore, pyarrow, adbc-driver-postgresql, adbc-driver-sqlite, beautifulsoup4, blosc, bottleneck, fsspec, html5lib, gcsfs, jinja2, lxml, matplotlib, numba, numexpr, odfpy, openpyxl, psycopg2, pymysql, pyreadstat, pytables, python-calamine, pytz, pyxlsb, s3fs, scipy, sqlalchemy, tabulate, xarray, xlrd, xlsxwriter, zstandard, c-compiler, cxx-compiler, versioneer, cython, meson, meson-python, pip, pkg-config, python-dateutil
+2026-12-12T23:34:44.3893080Z [1m   Target platforms[0m: linux-64, osx-arm64-macos-13-3 (macos=13.3), win-64, linux-aarch64, osx-64-macos-13-3 (macos=13.3)
+2026-12-12T23:34:44.3893692Z [1m  Selected platform[0m: linux-64
+2026-12-12T23:34:44.3894010Z [1m   Selection source[0m: host match
+2026-12-12T23:34:44.3894412Z [1m   Minimum platform[0m: [2mavailable after `pixi install`[0m
+2026-12-12T23:34:44.3894947Z [1m    Prefix location[0m: /home/runner/work/pandas/pandas/.pixi/envs/py315
+2026-12-12T23:34:44.3896666Z [1m              Tasks[0m: [34mci-test-pandas[0m, [34mci-test-website[0m, [34mci-test-single-page-doc[0m, [34mci-build-documentation[0m, [34mci-scripts-tests[0m, [34mci-doctests[0m, [34mci-typing[0m, [34mci-asv[0m, [34mci-build-interactive_terminal[0m, [34muninstall-pandas[0m, [34mci-test-nbconvert-doc-notebooks[0m, [34mbuild-pandas[0m, [34mci-check-import[0m
+2026-12-12T23:34:44.3897935Z 
+2026-12-12T23:34:44.3898097Z [1m        Environment[0m: [35m[1mno-pyarrow[0m
+2026-12-12T23:34:44.3899490Z [1m           Features[0m: [36mpy314[0m, [36mnumpy[0m, [36mtest-base[0m, [36mtest-clipboard[0m, [36mtest-network[0m, [36moptional-dependencies[0m, [36moptional-dependencies-no-py315[0m, [36mdefault-compiler[0m, [36mdefault[0m
+2026-12-12T23:34:44.3900478Z [1m           Channels[0m: conda-forge
+2026-12-12T23:34:44.3900791Z [1m   Dependency count[0m: 53
+2026-12-12T23:34:44.3903341Z [1m       Dependencies[0m: python, numpy, pytest, pytest-xdist, pytest-cov, ipython, pytest-qt, pyqt, qtpy, pytest-localserver, boto3, botocore, adbc-driver-postgresql, adbc-driver-sqlite, beautifulsoup4, blosc, bottleneck, fsspec, html5lib, gcsfs, jinja2, lxml, matplotlib, numba, numexpr, odfpy, openpyxl, psycopg2, pymysql, pyreadstat, pytables, python-calamine, pytz, pyxlsb, s3fs, scipy, sqlalchemy, tabulate, xarray, xlrd, xlsxwriter, zstandard, fastparquet, pyiceberg, c-compiler, cxx-compiler, versioneer, cython, meson, meson-python, pip, pkg-config, python-dateutil
+2026-12-12T23:34:44.3905790Z [1m   Target platforms[0m: osx-64-macos-13-3 (macos=13.3), linux-aarch64, osx-arm64-macos-13-3 (macos=13.3), linux-64, win-64
+2026-12-12T23:34:44.3906385Z [1m  Selected platform[0m: linux-64
+2026-12-12T23:34:44.3906697Z [1m   Selection source[0m: host match
+2026-12-12T23:34:44.3907091Z [1m   Minimum platform[0m: [2mavailable after `pixi install`[0m
+2026-12-12T23:34:44.3907622Z [1m    Prefix location[0m: /home/runner/work/pandas/pandas/.pixi/envs/no-pyarrow
+2026-12-12T23:34:44.3909592Z [1m              Tasks[0m: [34mci-test-pandas[0m, [34mci-test-website[0m, [34mci-test-single-page-doc[0m, [34mci-build-documentation[0m, [34mci-scripts-tests[0m, [34mci-doctests[0m, [34mci-typing[0m, [34mci-asv[0m, [34mci-build-interactive_terminal[0m, [34muninstall-pandas[0m, [34mci-test-nbconvert-doc-notebooks[0m, [34mbuild-pandas[0m, [34mci-check-import[0m
+2026-12-12T23:34:44.3910873Z 
+2026-12-12T23:34:44.3911068Z [1m        Environment[0m: [35m[1mminimum-versions[0m
+2026-12-12T23:34:44.3912208Z [1m           Features[0m: [36mpy312[0m, [36mnumpy[0m, [36mtest-base[0m, [36mtest-clipboard[0m, [36mtest-network[0m, [36mpyarrow[0m, [36moptional-dependencies[0m, [36moptional-dependencies-no-py315[0m, [36mdefault-compiler[0m, [36mdefault[0m
+2026-12-12T23:34:44.3913331Z [1m           Channels[0m: conda-forge
+2026-12-12T23:34:44.3913646Z [1m   Dependency count[0m: 54
+2026-12-12T23:34:44.3916057Z [1m       Dependencies[0m: python, numpy, pytest, pytest-xdist, pytest-cov, ipython, pytest-qt, pyqt, qtpy, pytest-localserver, boto3, botocore, pyarrow, adbc-driver-postgresql, adbc-driver-sqlite, beautifulsoup4, blosc, bottleneck, fsspec, html5lib, gcsfs, jinja2, lxml, matplotlib, numba, numexpr, odfpy, openpyxl, psycopg2, pymysql, pyreadstat, pytables, python-calamine, pytz, pyxlsb, s3fs, scipy, sqlalchemy, tabulate, xarray, xlrd, xlsxwriter, zstandard, fastparquet, pyiceberg, c-compiler, cxx-compiler, versioneer, cython, meson, meson-python, pip, pkg-config, python-dateutil
+2026-12-12T23:34:44.3918539Z [1m   Target platforms[0m: linux-aarch64, win-64, linux-64, osx-arm64-macos-13-3 (macos=13.3), osx-64-macos-13-3 (macos=13.3)
+2026-12-12T23:34:44.3919376Z [1m  Selected platform[0m: linux-64
+2026-12-12T23:34:44.3919683Z [1m   Selection source[0m: host match
+2026-12-12T23:34:44.3920068Z [1m   Minimum platform[0m: [2mavailable after `pixi install`[0m
+2026-12-12T23:34:44.3920627Z [1m    Prefix location[0m: /home/runner/work/pandas/pandas/.pixi/envs/minimum-versions
+2026-12-12T23:34:44.3922376Z [1m              Tasks[0m: [34mci-test-pandas[0m, [34mci-test-website[0m, [34mci-test-single-page-doc[0m, [34mci-build-documentation[0m, [34mci-scripts-tests[0m, [34mci-doctests[0m, [34mci-typing[0m, [34mci-asv[0m, [34mci-build-interactive_terminal[0m, [34muninstall-pandas[0m, [34mci-test-nbconvert-doc-notebooks[0m, [34mbuild-pandas[0m, [34mci-check-import[0m
+2026-12-12T23:34:44.3923655Z 
+2026-12-12T23:34:44.3923848Z [1m        Environment[0m: [35m[1mpy314-freethreading[0m
+2026-12-12T23:34:44.3924413Z [1m           Features[0m: [36mnumpy[0m, [36mtest-base[0m, [36mdefault-compiler[0m, [36mdefault[0m
+2026-12-12T23:34:44.3924908Z [1m           Channels[0m: conda-forge
+2026-12-12T23:34:44.3925210Z [1m   Dependency count[0m: 15
+2026-12-12T23:34:44.3926231Z [1m       Dependencies[0m: python-freethreading, numpy, pytest, pytest-xdist, pytest-cov, ipython, c-compiler, cxx-compiler, versioneer, cython, meson, meson-python, pip, pkg-config, python-dateutil
+2026-12-12T23:34:44.3927391Z [1m   Target platforms[0m: win-64, osx-arm64-macos-13-3 (macos=13.3), linux-64, linux-aarch64, osx-64-macos-13-3 (macos=13.3)
+2026-12-12T23:34:44.3927967Z [1m  Selected platform[0m: linux-64
+2026-12-12T23:34:44.3928269Z [1m   Selection source[0m: host match
+2026-12-12T23:34:44.3928847Z [1m   Minimum platform[0m: [2mavailable after `pixi install`[0m
+2026-12-12T23:34:44.3929421Z [1m    Prefix location[0m: /home/runner/work/pandas/pandas/.pixi/envs/py314-freethreading
+2026-12-12T23:34:44.3931190Z [1m              Tasks[0m: [34mci-test-pandas[0m, [34mci-test-website[0m, [34mci-test-single-page-doc[0m, [34mci-build-documentation[0m, [34mci-scripts-tests[0m, [34mci-doctests[0m, [34mci-typing[0m, [34mci-asv[0m, [34mci-build-interactive_terminal[0m, [34muninstall-pandas[0m, [34mci-test-nbconvert-doc-notebooks[0m, [34mbuild-pandas[0m, [34mci-check-import[0m
+2026-12-12T23:34:44.3932507Z 
+2026-12-12T23:34:44.3932688Z [1m        Environment[0m: [35m[1mnumpy-nightly[0m
+2026-12-12T23:34:44.3933301Z [1m           Features[0m: [36mpy315[0m, [36mtest-base[0m, [36mpyarrow[0m, [36mdefault-compiler[0m, [36mdefault[0m
+2026-12-12T23:34:44.3933839Z [1m           Channels[0m: conda-forge
+2026-12-12T23:34:44.3934139Z [1m   Dependency count[0m: 15
+2026-12-12T23:34:44.3934983Z [1m       Dependencies[0m: python, pytest, pytest-xdist, pytest-cov, ipython, pyarrow, c-compiler, cxx-compiler, versioneer, cython, meson, meson-python, pip, pkg-config, python-dateutil
+2026-12-12T23:34:44.3935777Z [1m  PyPI Dependencies[0m: numpy
+2026-12-12T23:34:44.3936386Z [1m   Target platforms[0m: linux-64, osx-arm64-macos-13-3 (macos=13.3), osx-64-macos-13-3 (macos=13.3), win-64, linux-aarch64
+2026-12-12T23:34:44.3937094Z [1m  Selected platform[0m: linux-64
+2026-12-12T23:34:44.3937448Z [1m   Selection source[0m: host match
+2026-12-12T23:34:44.3937846Z [1m   Minimum platform[0m: [2mavailable after `pixi install`[0m
+2026-12-12T23:34:44.3938383Z [1m    Prefix location[0m: /home/runner/work/pandas/pandas/.pixi/envs/numpy-nightly
+2026-12-12T23:34:44.3940395Z [1m              Tasks[0m: [34mci-test-pandas[0m, [34mci-test-website[0m, [34mci-test-single-page-doc[0m, [34mci-build-documentation[0m, [34mci-scripts-tests[0m, [34mci-doctests[0m, [34mci-typing[0m, [34mci-asv[0m, [34mci-build-interactive_terminal[0m, [34muninstall-pandas[0m, [34mci-test-nbconvert-doc-notebooks[0m, [34mbuild-pandas[0m, [34mci-check-import[0m
+2026-12-12T23:34:44.3941681Z 
+2026-12-12T23:34:44.3941864Z [1m        Environment[0m: [35m[1mpyarrow-nightly[0m
+2026-12-12T23:34:44.3942466Z [1m           Features[0m: [36mpy315[0m, [36mnumpy[0m, [36mtest-base[0m, [36mdefault-compiler[0m, [36mdefault[0m
+2026-12-12T23:34:44.3943000Z [1m           Channels[0m: conda-forge
+2026-12-12T23:34:44.3943300Z [1m   Dependency count[0m: 15
+2026-12-12T23:34:44.3944138Z [1m       Dependencies[0m: python, numpy, pytest, pytest-xdist, pytest-cov, ipython, c-compiler, cxx-compiler, versioneer, cython, meson, meson-python, pip, pkg-config, python-dateutil
+2026-12-12T23:34:44.3944934Z [1m  PyPI Dependencies[0m: pyarrow
+2026-12-12T23:34:44.3945541Z [1m   Target platforms[0m: osx-arm64-macos-13-3 (macos=13.3), win-64, osx-64-macos-13-3 (macos=13.3), linux-aarch64, linux-64
+2026-12-12T23:34:44.3946110Z [1m  Selected platform[0m: linux-64
+2026-12-12T23:34:44.3946414Z [1m   Selection source[0m: host match
+2026-12-12T23:34:44.3946800Z [1m   Minimum platform[0m: [2mavailable after `pixi install`[0m
+2026-12-12T23:34:44.3947346Z [1m    Prefix location[0m: /home/runner/work/pandas/pandas/.pixi/envs/pyarrow-nightly
+2026-12-12T23:34:44.3949573Z [1m              Tasks[0m: [34mci-test-pandas[0m, [34mci-test-website[0m, [34mci-test-single-page-doc[0m, [34mci-build-documentation[0m, [34mci-scripts-tests[0m, [34mci-doctests[0m, [34mci-typing[0m, [34mci-asv[0m, [34mci-build-interactive_terminal[0m, [34muninstall-pandas[0m, [34mci-test-nbconvert-doc-notebooks[0m, [34mbuild-pandas[0m, [34mci-check-import[0m
+2026-12-12T23:34:44.3950871Z 
+2026-12-12T23:34:44.3951052Z [1m        Environment[0m: [35m[1mdownstream[0m
+2026-12-12T23:34:44.3951638Z [1m           Features[0m: [36mpy315[0m, [36mnumpy[0m, [36mtest-base[0m, [36mdefault-compiler[0m, [36mdefault[0m
+2026-12-12T23:34:44.3952166Z [1m           Channels[0m: conda-forge
+2026-12-12T23:34:44.3952466Z [1m   Dependency count[0m: 23
+2026-12-12T23:34:44.3953625Z [1m       Dependencies[0m: cftime, dask, seaborn, scikit-learn, statsmodels, pandas-datareader, pyyaml, xarray, python, numpy, pytest, pytest-xdist, pytest-cov, ipython, c-compiler, cxx-compiler, versioneer, cython, meson, meson-python, pip, pkg-config, python-dateutil
+2026-12-12T23:34:44.3955006Z [1m   Target platforms[0m: osx-arm64-macos-13-3 (macos=13.3), linux-64, osx-64-macos-13-3 (macos=13.3), linux-aarch64, win-64
+2026-12-12T23:34:44.3955579Z [1m  Selected platform[0m: linux-64
+2026-12-12T23:34:44.3955899Z [1m   Selection source[0m: host match
+2026-12-12T23:34:44.3956287Z [1m   Minimum platform[0m: [2mavailable after `pixi install`[0m
+2026-12-12T23:34:44.3956807Z [1m    Prefix location[0m: /home/runner/work/pandas/pandas/.pixi/envs/downstream
+2026-12-12T23:34:44.3958516Z [1m              Tasks[0m: [34mci-test-pandas[0m, [34mci-test-website[0m, [34mci-test-single-page-doc[0m, [34mci-build-documentation[0m, [34mci-scripts-tests[0m, [34mci-doctests[0m, [34mci-typing[0m, [34mci-asv[0m, [34mci-build-interactive_terminal[0m, [34muninstall-pandas[0m, [34mci-test-nbconvert-doc-notebooks[0m, [34mbuild-pandas[0m, [34mci-check-import[0m
+2026-12-12T23:34:44.3960415Z 
+2026-12-12T23:34:44.3960600Z [1m        Environment[0m: [35m[1masv[0m
+2026-12-12T23:34:44.3961316Z [1m           Features[0m: [36mpy315[0m, [36mnumpy[0m, [36mpyarrow[0m, [36moptional-dependencies[0m, [36mdefault-compiler[0m, [36mdefault[0m
+2026-12-12T23:34:44.3961955Z [1m           Channels[0m: conda-forge
+2026-12-12T23:34:44.3962259Z [1m   Dependency count[0m: 44
+2026-12-12T23:34:44.3964224Z [1m       Dependencies[0m: asv, py-rattler, python, numpy, pyarrow, adbc-driver-postgresql, adbc-driver-sqlite, beautifulsoup4, blosc, bottleneck, fsspec, html5lib, gcsfs, jinja2, lxml, matplotlib, numba, numexpr, odfpy, openpyxl, psycopg2, pymysql, pyreadstat, pytables, python-calamine, pytz, pyxlsb, s3fs, scipy, sqlalchemy, tabulate, xarray, xlrd, xlsxwriter, zstandard, c-compiler, cxx-compiler, versioneer, cython, meson, meson-python, pip, pkg-config, python-dateutil
+2026-12-12T23:34:44.3966334Z [1m   Target platforms[0m: osx-64-macos-13-3 (macos=13.3), win-64, osx-arm64-macos-13-3 (macos=13.3), linux-64, linux-aarch64
+2026-12-12T23:34:44.3966998Z [1m  Selected platform[0m: linux-64
+2026-12-12T23:34:44.3967337Z [1m   Selection source[0m: host match
+2026-12-12T23:34:44.3967731Z [1m   Minimum platform[0m: [2mavailable after `pixi install`[0m
+2026-12-12T23:34:44.3968245Z [1m    Prefix location[0m: /home/runner/work/pandas/pandas/.pixi/envs/asv
+2026-12-12T23:34:44.3970169Z [1m              Tasks[0m: [34mci-test-pandas[0m, [34mci-test-website[0m, [34mci-test-single-page-doc[0m, [34mci-build-documentation[0m, [34mci-scripts-tests[0m, [34mci-doctests[0m, [34mci-typing[0m, [34mci-asv[0m, [34mci-build-interactive_terminal[0m, [34muninstall-pandas[0m, [34mci-test-nbconvert-doc-notebooks[0m, [34mbuild-pandas[0m, [34mci-check-import[0m
+2026-12-12T23:34:44.3972524Z 
+2026-12-12T23:34:44.3972857Z [1m        Environment[0m: [35m[1mdoctests[0m
+2026-12-12T23:34:44.3974308Z [1m           Features[0m: [36mpy315[0m, [36mnumpy[0m, [36mtest-base[0m, [36mpyarrow[0m, [36moptional-dependencies[0m, [36mdefault-compiler[0m, [36mdefault[0m
+2026-12-12T23:34:44.3975630Z [1m           Channels[0m: conda-forge
+2026-12-12T23:34:44.3976186Z [1m   Dependency count[0m: 50
+2026-12-12T23:34:44.3979847Z [1m       Dependencies[0m: pytest-cython, natsort, tokenize-rt, pyyaml, python, numpy, pytest, pytest-xdist, pytest-cov, ipython, pyarrow, adbc-driver-postgresql, adbc-driver-sqlite, beautifulsoup4, blosc, bottleneck, fsspec, html5lib, gcsfs, jinja2, lxml, matplotlib, numba, numexpr, odfpy, openpyxl, psycopg2, pymysql, pyreadstat, pytables, python-calamine, pytz, pyxlsb, s3fs, scipy, sqlalchemy, tabulate, xarray, xlrd, xlsxwriter, zstandard, c-compiler, cxx-compiler, versioneer, cython, meson, meson-python, pip, pkg-config, python-dateutil
+2026-12-12T23:34:44.3982258Z [1m   Target platforms[0m: linux-64, win-64, linux-aarch64, osx-arm64-macos-13-3 (macos=13.3), osx-64-macos-13-3 (macos=13.3)
+2026-12-12T23:34:44.3982863Z [1m  Selected platform[0m: linux-64
+2026-12-12T23:34:44.3983185Z [1m   Selection source[0m: host match
+2026-12-12T23:34:44.3983579Z [1m   Minimum platform[0m: [2mavailable after `pixi install`[0m
+2026-12-12T23:34:44.3984103Z [1m    Prefix location[0m: /home/runner/work/pandas/pandas/.pixi/envs/doctests
+2026-12-12T23:34:44.3985819Z [1m              Tasks[0m: [34mci-test-pandas[0m, [34mci-test-website[0m, [34mci-test-single-page-doc[0m, [34mci-build-documentation[0m, [34mci-scripts-tests[0m, [34mci-doctests[0m, [34mci-typing[0m, [34mci-asv[0m, [34mci-build-interactive_terminal[0m, [34muninstall-pandas[0m, [34mci-test-nbconvert-doc-notebooks[0m, [34mbuild-pandas[0m, [34mci-check-import[0m
+2026-12-12T23:34:44.3987081Z 
+2026-12-12T23:34:44.3987236Z [1m        Environment[0m: [35m[1mtyping[0m
+2026-12-12T23:34:44.3988104Z [1m           Features[0m: [36mpy313[0m, [36mnumpy[0m, [36mtest-base[0m, [36moptional-dependencies[0m, [36moptional-dependencies-no-py315[0m, [36mdefault-compiler[0m, [36mdefault[0m
+2026-12-12T23:34:44.3989341Z [1m           Channels[0m: conda-forge
+2026-12-12T23:34:44.3989660Z [1m   Dependency count[0m: 55
+2026-12-12T23:34:44.3992258Z [1m       Dependencies[0m: pyarrow, pre-commit, ipython, mypy, scipy-stubs, types-python-dateutil, types-PyMySQL, types-pytz, types-PyYAML, python, numpy, pytest, pytest-xdist, pytest-cov, adbc-driver-postgresql, adbc-driver-sqlite, beautifulsoup4, blosc, bottleneck, fsspec, html5lib, gcsfs, jinja2, lxml, matplotlib, numba, numexpr, odfpy, openpyxl, psycopg2, pymysql, pyreadstat, pytables, python-calamine, pytz, pyxlsb, s3fs, scipy, sqlalchemy, tabulate, xarray, xlrd, xlsxwriter, zstandard, fastparquet, pyiceberg, c-compiler, cxx-compiler, versioneer, cython, meson, meson-python, pip, pkg-config, python-dateutil
+2026-12-12T23:34:44.3995007Z [1m   Target platforms[0m: linux-64, linux-aarch64, osx-64-macos-13-3 (macos=13.3), win-64, osx-arm64-macos-13-3 (macos=13.3)
+2026-12-12T23:34:44.3995959Z [1m  Selected platform[0m: linux-64
+2026-12-12T23:34:44.3996517Z [1m   Selection source[0m: host match
+2026-12-12T23:34:44.3997278Z [1m   Minimum platform[0m: [2mavailable after `pixi install`[0m
+2026-12-12T23:34:44.3998236Z [1m    Prefix location[0m: /home/runner/work/pandas/pandas/.pixi/envs/typing
+2026-12-12T23:34:44.4001587Z [1m              Tasks[0m: [34mci-test-pandas[0m, [34mci-test-website[0m, [34mci-test-single-page-doc[0m, [34mci-build-documentation[0m, [34mci-scripts-tests[0m, [34mci-doctests[0m, [34mci-typing[0m, [34mci-asv[0m, [34mci-build-interactive_terminal[0m, [34muninstall-pandas[0m, [34mci-test-nbconvert-doc-notebooks[0m, [34mbuild-pandas[0m, [34mci-check-import[0m
+2026-12-12T23:34:44.4003788Z 
+2026-12-12T23:34:44.4004013Z [1m        Environment[0m: [35m[1mdocs[0m
+2026-12-12T23:34:44.4004737Z [1m           Features[0m: [36mpy315[0m, [36mnumpy[0m, [36mpyarrow[0m, [36moptional-dependencies[0m, [36mdefault-compiler[0m, [36mdefault[0m
+2026-12-12T23:34:44.4005373Z [1m           Channels[0m: conda-forge
+2026-12-12T23:34:44.4005695Z [1m   Dependency count[0m: 66
+2026-12-12T23:34:44.4009272Z [1m       Dependencies[0m: gitpython, ipykernel, ipywidgets, nbconvert, nbformat, nbsphinx, numpydoc, pandoc, seaborn, setuptools, sphinx, sphinx-design, sphinx-copybutton, pydata-sphinx-theme, feedparser, jinja2, jupyterlite-core, jupyterlite-pyodide-kernel, myst-parser, packaging, pygments, pytest, pyyaml, requests, sphinxext-rediraffe, python, numpy, pyarrow, adbc-driver-postgresql, adbc-driver-sqlite, beautifulsoup4, blosc, bottleneck, fsspec, html5lib, gcsfs, lxml, matplotlib, numba, numexpr, odfpy, openpyxl, psycopg2, pymysql, pyreadstat, pytables, python-calamine, pytz, pyxlsb, s3fs, scipy, sqlalchemy, tabulate, xarray, xlrd, xlsxwriter, zstandard, c-compiler, cxx-compiler, versioneer, cython, meson, meson-python, pip, pkg-config, python-dateutil
+2026-12-12T23:34:44.4012412Z [1m   Target platforms[0m: osx-64-macos-13-3 (macos=13.3), osx-arm64-macos-13-3 (macos=13.3), linux-64, linux-aarch64, win-64
+2026-12-12T23:34:44.4013005Z [1m  Selected platform[0m: linux-64
+2026-12-12T23:34:44.4013319Z [1m   Selection source[0m: host match
+2026-12-12T23:34:44.4013720Z [1m   Minimum platform[0m: [2mavailable after `pixi install`[0m
+2026-12-12T23:34:44.4014235Z [1m    Prefix location[0m: /home/runner/work/pandas/pandas/.pixi/envs/docs
+2026-12-12T23:34:44.4015945Z [1m              Tasks[0m: [34mci-test-pandas[0m, [34mci-test-website[0m, [34mci-test-single-page-doc[0m, [34mci-build-documentation[0m, [34mci-scripts-tests[0m, [34mci-doctests[0m, [34mci-typing[0m, [34mci-asv[0m, [34mci-build-interactive_terminal[0m, [34muninstall-pandas[0m, [34mci-test-nbconvert-doc-notebooks[0m, [34mbuild-pandas[0m, [34mci-check-import[0m
+2026-12-12T23:34:44.4017215Z 
+2026-12-12T23:34:44.4017363Z [1m        Environment[0m: [35m[1mmingw[0m
+2026-12-12T23:34:44.4018118Z [1m           Features[0m: [36mpy315[0m, [36mnumpy[0m, [36mtest-base[0m, [36mtest-network[0m, [36mpyarrow[0m, [36moptional-dependencies[0m, [36mdefault[0m
+2026-12-12T23:34:44.4019213Z [1m           Channels[0m: conda-forge
+2026-12-12T23:34:44.4019528Z [1m   Dependency count[0m: 54
+2026-12-12T23:34:44.4022259Z [1m       Dependencies[0m: gcc, gxx, libwinpthread, m2w64-sysroot_win-64, mingw-w64-ucrt-x86_64-crt-git, mingw-w64-ucrt-x86_64-headers-git, mingw-w64-ucrt-x86_64-winpthreads-git, python, numpy, pytest, pytest-xdist, pytest-cov, ipython, pytest-localserver, boto3, botocore, pyarrow, adbc-driver-postgresql, adbc-driver-sqlite, beautifulsoup4, blosc, bottleneck, fsspec, html5lib, gcsfs, jinja2, lxml, matplotlib, numba, numexpr, odfpy, openpyxl, psycopg2, pymysql, pyreadstat, pytables, python-calamine, pytz, pyxlsb, s3fs, scipy, sqlalchemy, tabulate, xarray, xlrd, xlsxwriter, zstandard, versioneer, cython, meson, meson-python, pip, pkg-config, python-dateutil
+2026-12-12T23:34:44.4024656Z [1m   Target platforms[0m: win-64
+2026-12-12T23:34:44.4025038Z [1m   Minimum platform[0m: [2mavailable after `pixi install`[0m
+2026-12-12T23:34:44.4025556Z [1m    Prefix location[0m: /home/runner/work/pandas/pandas/.pixi/envs/mingw
+2026-12-12T23:34:44.4027242Z [1m              Tasks[0m: [34mci-test-pandas[0m, [34mci-test-website[0m, [34mci-test-single-page-doc[0m, [34mci-build-documentation[0m, [34mci-scripts-tests[0m, [34mci-doctests[0m, [34mci-typing[0m, [34mci-asv[0m, [34mci-build-interactive_terminal[0m, [34muninstall-pandas[0m, [34mci-test-nbconvert-doc-notebooks[0m, [34mbuild-pandas[0m, [34mci-check-import[0m
+2026-12-12T23:34:44.4028505Z 
+2026-12-12T23:34:44.4028894Z [1m        Environment[0m: [35m[1msanitizers[0m
+2026-12-12T23:34:44.4029585Z [1m           Features[0m: [36mpy315[0m, [36mnumpy[0m, [36mtest-base[0m, [36mpyarrow[0m, [36moptional-dependencies[0m, [36mdefault[0m
+2026-12-12T23:34:44.4030183Z [1m           Channels[0m: conda-forge
+2026-12-12T23:34:44.4030495Z [1m   Dependency count[0m: 47
+2026-12-12T23:34:44.4032707Z [1m       Dependencies[0m: clang, clangxx, compiler-rt, python, numpy, pytest, pytest-xdist, pytest-cov, ipython, pyarrow, adbc-driver-postgresql, adbc-driver-sqlite, beautifulsoup4, blosc, bottleneck, fsspec, html5lib, gcsfs, jinja2, lxml, matplotlib, numba, numexpr, odfpy, openpyxl, psycopg2, pymysql, pyreadstat, pytables, python-calamine, pytz, pyxlsb, s3fs, scipy, sqlalchemy, tabulate, xarray, xlrd, xlsxwriter, zstandard, versioneer, cython, meson, meson-python, pip, pkg-config, python-dateutil
+2026-12-12T23:34:44.4034582Z [1m   Target platforms[0m: linux-64
+2026-12-12T23:34:44.4034891Z [1m  Selected platform[0m: linux-64
+2026-12-12T23:34:44.4035192Z [1m   Selection source[0m: host match
+2026-12-12T23:34:44.4035581Z [1m   Minimum platform[0m: [2mavailable after `pixi install`[0m
+2026-12-12T23:34:44.4036116Z [1m    Prefix location[0m: /home/runner/work/pandas/pandas/.pixi/envs/sanitizers
+2026-12-12T23:34:44.4037865Z [1m              Tasks[0m: [34mci-test-pandas[0m, [34mci-test-website[0m, [34mci-test-single-page-doc[0m, [34mci-build-documentation[0m, [34mci-scripts-tests[0m, [34mci-doctests[0m, [34mci-typing[0m, [34mci-asv[0m, [34mci-build-interactive_terminal[0m, [34muninstall-pandas[0m, [34mci-test-nbconvert-doc-notebooks[0m, [34mbuild-pandas[0m, [34mci-check-import[0m
+2026-12-12T23:34:44.4039333Z 
+2026-12-12T23:34:44.4039343Z 
+2026-12-12T23:34:44.4039700Z ##[endgroup]
+2026-12-12T23:34:44.4055024Z ##[end-action id=__self.__prefix-dev_setup-pixi;outcome=success;conclusion=success;duration_ms=1297]
+2026-12-12T23:34:44.4057524Z ##[start-action display=Install PyArrow Nightly;id=__self.__run]
+2026-12-12T23:34:44.4091034Z ##[group]Run pixi update -e pyarrow-nightly pyarrow
+2026-12-12T23:34:44.4091475Z [36;1mpixi update -e pyarrow-nightly pyarrow[0m
+2026-12-12T23:34:44.4091843Z [36;1mpixi install -e pyarrow-nightly[0m
+2026-12-12T23:34:44.4135393Z shell: /usr/bin/bash -euox pipefail {0}
+2026-12-12T23:34:44.4135700Z env:
+2026-12-12T23:34:44.4135893Z   LANG: C.UTF-8
+2026-12-12T23:34:44.4136102Z   LC_ALL: 
+2026-12-12T23:34:44.4136463Z ##[endgroup]
+2026-12-12T23:34:44.4220085Z + pixi update -e pyarrow-nightly pyarrow
+2026-12-12T23:34:47.0421667Z Error:   × failed to solve the pypi requirements of environment 'pyarrow-nightly' for platform 'osx-64-macos-13-3'
+2026-12-12T23:34:47.0423004Z   ├─▶ failed to resolve pypi dependencies
+2026-12-12T23:34:47.0423536Z   ╰─▶ Because all of:
+2026-12-12T23:34:47.0423908Z           pyarrow<=27.0.0.dev220
+2026-12-12T23:34:47.0424317Z           pyarrow>=27.0.0.dev236
+2026-12-12T23:34:47.0425446Z        have no wheels with a matching platform tag (e.g., `[36mmacosx_13_0_x86_64[39m`) and only the following versions of pyarrow are available:
+2026-12-12T23:34:47.0426426Z           pyarrow<=27.0.0.dev220
+2026-12-12T23:34:47.0426819Z           pyarrow==27.0.0.dev227
+2026-12-12T23:34:47.0427212Z           pyarrow>=27.0.0.dev236
+2026-12-12T23:34:47.0427618Z       we can conclude that all of:
+2026-12-12T23:34:47.0428036Z           pyarrow<27.0.0.dev227
+2026-12-12T23:34:47.0428434Z           pyarrow>27.0.0.dev227
+2026-12-12T23:34:47.0429023Z        cannot be used.
+2026-12-12T23:34:47.0430407Z       And because pyarrow==27.0.0.dev227 has no wheels with a matching Python ABI tag (e.g., `[36mcp315[39m`) and you require pyarrow, we can conclude that your requirements are unsatisfiable.
+2026-12-12T23:34:47.0431517Z 
+2026-12-12T23:34:47.0527754Z ##[error]Process completed with exit code 1.
+2026-12-12T23:34:47.0535887Z ##[end-action id=__self.__run;outcome=failure;conclusion=failure;duration_ms=2647]
+2026-12-12T23:34:47.0678472Z Post job cleanup.
+2026-12-12T23:34:47.0683225Z ##[start-action display=Install pyarrow-nightly;id=__15ffbed1-bfdc-49e9-ace1-821210ef7e5d.__prefix-dev_setup-pixi]
+2026-12-12T23:34:47.0742466Z Post job cleanup.
+2026-12-12T23:34:47.1715632Z ##[end-action id=__15ffbed1-bfdc-49e9-ace1-821210ef7e5d.__prefix-dev_setup-pixi;outcome=success;conclusion=success;duration_ms=103]
+2026-12-12T23:34:47.1783463Z Post job cleanup.
+2026-12-12T23:34:47.2646457Z [command]/usr/bin/git version
+2026-12-12T23:34:47.2691795Z git version 2.56.1
+2026-12-12T23:34:47.2762558Z Temporarily overriding HOME='/home/runner/work/_temp/bbe4541c-3d47-463d-9990-4d2a6ce37727' before making global git config changes
+2026-12-12T23:34:47.2764227Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-12T23:34:47.2767585Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/pandas/pandas
+2026-12-12T23:34:47.2803117Z Removing SSH command configuration
+2026-12-12T23:34:47.2810131Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-12T23:34:47.2850845Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-12T23:34:47.3110434Z Removing HTTP extra header
+2026-12-12T23:34:47.3117163Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-12T23:34:47.3161881Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-12T23:34:47.3420821Z Removing includeIf entries pointing to credentials config files
+2026-12-12T23:34:47.3431433Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-12T23:34:47.3471887Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-12T23:34:47.3877619Z Print service container logs: 91ac3a98bb224b3cb71b94a53c2653f5_mysql9_926aeb
+2026-12-12T23:34:47.3883871Z ##[command]/usr/bin/docker logs --details 9fb23476177d30e29efca943bf3b4e3e2845c58f8e2e9bfd04f10d7c7fbec326
+2026-12-12T23:34:47.4029259Z  2026-12-12T23:33:58.493037Z 0 [System] [MY-015017] [Server] MySQL Server Initialization - start.
+2026-12-12T23:34:47.4030308Z  2026-12-12 23:33:58+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 9.7.4.1-1.el9 started.
+2026-12-12T23:34:47.4031451Z  2026-12-12 23:33:58+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+2026-12-12T23:34:47.4032109Z  2026-12-12 23:33:58+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 9.7.4.1-1.el9 started.
+2026-12-12T23:34:47.4032724Z  2026-12-12 23:33:58+00:00 [Note] [Entrypoint]: Initializing database files
+2026-12-12T23:34:47.4033223Z  2026-12-12 23:34:01+00:00 [Note] [Entrypoint]: Database files initialized
+2026-12-12T23:34:47.4034009Z  2026-12-12T23:33:58.495013Z 0 [System] [MY-013169] [Server] /usr/sbin/mysqld (mysqld 9.7.4) initializing of server in progress as process 80
+2026-12-12T23:34:47.4034696Z  2026-12-12 23:34:01+00:00 [Note] [Entrypoint]: Starting temporary server
+2026-12-12T23:34:47.4035328Z  2026-12-12T23:33:58.495017Z 0 [System] [MY-015150] [Server] Server version with update: '9.7.4.1'
+2026-12-12T23:34:47.4035836Z  2026-12-12 23:34:02+00:00 [Note] [Entrypoint]: Temporary server started.
+2026-12-12T23:34:47.4036421Z  2026-12-12T23:33:58.501981Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-12T23:34:47.4036930Z  '/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'
+2026-12-12T23:34:47.4037430Z  2026-12-12T23:33:58.705149Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-12T23:34:47.4037944Z  2026-12-12 23:34:03+00:00 [Note] [Entrypoint]: Creating database pandas
+2026-12-12T23:34:47.4038442Z  
+2026-12-12T23:34:47.4039087Z  2026-12-12 23:34:03+00:00 [Note] [Entrypoint]: Stopping temporary server
+2026-12-12T23:34:47.4039861Z  2026-12-12 23:34:05+00:00 [Note] [Entrypoint]: Temporary server stopped
+2026-12-12T23:34:47.4040435Z  
+2026-12-12T23:34:47.4040837Z  2026-12-12 23:34:05+00:00 [Note] [Entrypoint]: MySQL init process done. Ready for start up.
+2026-12-12T23:34:47.4041235Z  
+2026-12-12T23:34:47.4041871Z  2026-12-12T23:33:59.657982Z 6 [Warning] [MY-010453] [Server] root@localhost is created with an empty password ! Please consider switching off the --initialize-insecure option.
+2026-12-12T23:34:47.4042734Z  2026-12-12T23:34:01.386345Z 0 [System] [MY-015018] [Server] MySQL Server Initialization - end.
+2026-12-12T23:34:47.4043280Z  2026-12-12T23:34:01.431948Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-12-12T23:34:47.4043887Z  2026-12-12T23:34:01.690479Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 9.7.4) starting as process 117
+2026-12-12T23:34:47.4044541Z  2026-12-12T23:34:01.690487Z 0 [System] [MY-015150] [Server] Server version with update: '9.7.4.1'
+2026-12-12T23:34:47.4045144Z  2026-12-12T23:34:01.690504Z 0 [System] [MY-015603] [Server] MySQL Server has access to 4 logical CPUs.
+2026-12-12T23:34:47.4045836Z  2026-12-12T23:34:01.690514Z 0 [System] [MY-015603] [Server] MySQL Server has access to 16760320000 bytes of physical memory.
+2026-12-12T23:34:47.4046502Z  2026-12-12T23:34:01.715890Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-12T23:34:47.4047066Z  2026-12-12T23:34:01.921028Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-12T23:34:47.4047645Z  2026-12-12T23:34:02.235028Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-12-12T23:34:47.4048472Z  2026-12-12T23:34:02.235116Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-12-12T23:34:47.4050998Z  2026-12-12T23:34:02.237409Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-12-12T23:34:47.4052911Z  2026-12-12T23:34:02.261825Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Socket: /var/run/mysqld/mysqlx.sock
+2026-12-12T23:34:47.4054678Z  2026-12-12T23:34:02.261894Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '9.7.4'  socket: '/var/run/mysqld/mysqld.sock'  port: 0  MySQL Community Server - GPL.
+2026-12-12T23:34:47.4056608Z  2026-12-12T23:34:03.931587Z 12 [System] [MY-013172] [Server] Received SHUTDOWN from user root. Shutting down mysqld (Version: 9.7.4).
+2026-12-12T23:34:47.4058089Z  2026-12-12T23:34:04.982448Z 0 [System] [MY-010910] [Server] /usr/sbin/mysqld: Shutdown complete (mysqld 9.7.4)  MySQL Community Server - GPL.
+2026-12-12T23:34:47.4059430Z  2026-12-12T23:34:04.982465Z 0 [System] [MY-015016] [Server] MySQL Server - end.
+2026-12-12T23:34:47.4060257Z  2026-12-12T23:34:05.959524Z 0 [System] [MY-015015] [Server] MySQL Server - start.
+2026-12-12T23:34:47.4061273Z  2026-12-12T23:34:06.227986Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 9.7.4) starting as process 1
+2026-12-12T23:34:47.4062383Z  2026-12-12T23:34:06.227995Z 0 [System] [MY-015150] [Server] Server version with update: '9.7.4.1'
+2026-12-12T23:34:47.4063428Z  2026-12-12T23:34:06.228007Z 0 [System] [MY-015603] [Server] MySQL Server has access to 4 logical CPUs.
+2026-12-12T23:34:47.4064616Z  2026-12-12T23:34:06.228018Z 0 [System] [MY-015603] [Server] MySQL Server has access to 16760320000 bytes of physical memory.
+2026-12-12T23:34:47.4065767Z  2026-12-12T23:34:06.234946Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-12T23:34:47.4066973Z  2026-12-12T23:34:06.426601Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-12T23:34:47.4067955Z  2026-12-12T23:34:06.694346Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-12-12T23:34:47.4069032Z  2026-12-12T23:34:06.694388Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-12-12T23:34:47.4070256Z  2026-12-12T23:34:06.696521Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-12-12T23:34:47.4071442Z  2026-12-12T23:34:06.722260Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+2026-12-12T23:34:47.4072574Z  2026-12-12T23:34:06.722331Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '9.7.4'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+2026-12-12T23:34:47.4078908Z Stop and remove container: 91ac3a98bb224b3cb71b94a53c2653f5_mysql9_926aeb
+2026-12-12T23:34:47.4083837Z ##[command]/usr/bin/docker rm --force 9fb23476177d30e29efca943bf3b4e3e2845c58f8e2e9bfd04f10d7c7fbec326
+2026-12-12T23:34:47.8053863Z 9fb23476177d30e29efca943bf3b4e3e2845c58f8e2e9bfd04f10d7c7fbec326
+2026-12-12T23:34:47.8077819Z Print service container logs: 4abb65f689ab429c828bf18c5857359c_postgres18_cbb940
+2026-12-12T23:34:47.8079368Z ##[command]/usr/bin/docker logs --details 23b71a8ea03ecb5052949e3f7baa1d8bf430935b4f1cbf4190e142223d3b82f9
+2026-12-12T23:34:47.8225131Z  initdb: warning: enabling "trust" authentication for local connections
+2026-12-12T23:34:47.8225997Z  The files belonging to this database system will be owned by user "postgres".
+2026-12-12T23:34:47.8227133Z  initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+2026-12-12T23:34:47.8228986Z  2026-12-12 23:34:06.023 UTC [1] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-12T23:34:47.8229920Z  2026-12-12 23:34:06.023 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+2026-12-12T23:34:47.8230700Z  2026-12-12 23:34:06.023 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+2026-12-12T23:34:47.8231243Z  2026-12-12 23:34:06.024 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-12T23:34:47.8231824Z  2026-12-12 23:34:06.029 UTC [75] LOG:  database system was shut down at 2026-12-12 23:34:05 UTC
+2026-12-12T23:34:47.8232344Z  2026-12-12 23:34:06.033 UTC [1] LOG:  database system is ready to accept connections
+2026-12-12T23:34:47.8232900Z  This user must also own the server process.
+2026-12-12T23:34:47.8233179Z  
+2026-12-12T23:34:47.8233467Z  The database cluster will be initialized with locale "en_US.utf8".
+2026-12-12T23:34:47.8233914Z  The default database encoding has accordingly been set to "UTF8".
+2026-12-12T23:34:47.8234353Z  The default text search configuration will be set to "english".
+2026-12-12T23:34:47.8234678Z  
+2026-12-12T23:34:47.8235101Z  Data page checksums are enabled.
+2026-12-12T23:34:47.8235345Z  
+2026-12-12T23:34:47.8235660Z  fixing permissions on existing directory /var/lib/postgresql/18/docker ... ok
+2026-12-12T23:34:47.8236074Z  creating subdirectories ... ok
+2026-12-12T23:34:47.8236388Z  selecting dynamic shared memory implementation ... posix
+2026-12-12T23:34:47.8236748Z  selecting default "max_connections" ... 100
+2026-12-12T23:34:47.8237058Z  selecting default "shared_buffers" ... 128MB
+2026-12-12T23:34:47.8237353Z  selecting default time zone ... Etc/UTC
+2026-12-12T23:34:47.8237680Z  creating configuration files ... ok
+2026-12-12T23:34:47.8237961Z  running bootstrap script ... ok
+2026-12-12T23:34:47.8238258Z  performing post-bootstrap initialization ... ok
+2026-12-12T23:34:47.8238750Z  syncing data to disk ... ok
+2026-12-12T23:34:47.8239000Z  
+2026-12-12T23:34:47.8239167Z  
+2026-12-12T23:34:47.8239403Z  Success. You can now start the database server using:
+2026-12-12T23:34:47.8239702Z  
+2026-12-12T23:34:47.8239947Z      pg_ctl -D /var/lib/postgresql/18/docker -l logfile start
+2026-12-12T23:34:47.8240255Z  
+2026-12-12T23:34:47.8240898Z  waiting for server to start....2026-12-12 23:34:05.663 UTC [53] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-12T23:34:47.8242361Z  2026-12-12 23:34:05.664 UTC [53] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+2026-12-12T23:34:47.8243252Z  2026-12-12 23:34:05.671 UTC [59] LOG:  database system was shut down at 2026-12-12 23:34:05 UTC
+2026-12-12T23:34:47.8243799Z  2026-12-12 23:34:05.675 UTC [53] LOG:  database system is ready to accept connections
+2026-12-12T23:34:47.8244190Z   done
+2026-12-12T23:34:47.8244380Z  server started
+2026-12-12T23:34:47.8244583Z  CREATE DATABASE
+2026-12-12T23:34:47.8244774Z  
+2026-12-12T23:34:47.8244947Z  
+2026-12-12T23:34:47.8245269Z  /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+2026-12-12T23:34:47.8245666Z  
+2026-12-12T23:34:47.8245919Z  2026-12-12 23:34:05.893 UTC [53] LOG:  received fast shutdown request
+2026-12-12T23:34:47.8246449Z  waiting for server to shut down....2026-12-12 23:34:05.894 UTC [53] LOG:  aborting any active transactions
+2026-12-12T23:34:47.8247147Z  2026-12-12 23:34:05.897 UTC [53] LOG:  background worker "logical replication launcher" (PID 62) exited with exit code 1
+2026-12-12T23:34:47.8247686Z  2026-12-12 23:34:05.898 UTC [57] LOG:  shutting down
+2026-12-12T23:34:47.8248074Z  2026-12-12 23:34:05.898 UTC [57] LOG:  checkpoint starting: shutdown immediate
+2026-12-12T23:34:47.8249544Z  2026-12-12 23:34:05.916 UTC [57] LOG:  checkpoint complete: wrote 952 buffers (5.8%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 0 recycled; write=0.016 s, sync=0.002 s, total=0.019 s; sync files=303, longest=0.001 s, average=0.001 s; distance=4428 kB, estimate=4428 kB; lsn=0/1BC6EA8, redo lsn=0/1BC6EA8
+2026-12-12T23:34:47.8250710Z  2026-12-12 23:34:05.931 UTC [53] LOG:  database system is shut down
+2026-12-12T23:34:47.8251042Z   done
+2026-12-12T23:34:47.8251227Z  server stopped
+2026-12-12T23:34:47.8251421Z  
+2026-12-12T23:34:47.8251847Z  PostgreSQL init process complete; ready for start up.
+2026-12-12T23:34:47.8252159Z  
+2026-12-12T23:34:47.8253023Z Stop and remove container: 4abb65f689ab429c828bf18c5857359c_postgres18_cbb940
+2026-12-12T23:34:47.8253763Z ##[command]/usr/bin/docker rm --force 23b71a8ea03ecb5052949e3f7baa1d8bf430935b4f1cbf4190e142223d3b82f9
+2026-12-12T23:34:47.9476202Z 23b71a8ea03ecb5052949e3f7baa1d8bf430935b4f1cbf4190e142223d3b82f9
+2026-12-12T23:34:47.9495120Z Print service container logs: b9a87881408b435ca2773449159ed349_motoservermoto5118_e7e8dc
+2026-12-12T23:34:47.9495856Z ##[command]/usr/bin/docker logs --details 1d8e0803a2094b738e043e17b7ff054a39baf36f75dee1e851c3078887ef0b83
+2026-12-12T23:34:47.9633478Z  [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+2026-12-12T23:34:47.9634255Z   * Running on all addresses (0.0.0.0)
+2026-12-12T23:34:47.9634580Z   * Running on http://127.0.0.1:5000
+2026-12-12T23:34:47.9634886Z   * Running on http://172.18.0.4:5000
+2026-12-12T23:34:47.9635338Z  [33mPress CTRL+C to quit[0m
+2026-12-12T23:34:47.9651701Z Stop and remove container: b9a87881408b435ca2773449159ed349_motoservermoto5118_e7e8dc
+2026-12-12T23:34:47.9652407Z ##[command]/usr/bin/docker rm --force 1d8e0803a2094b738e043e17b7ff054a39baf36f75dee1e851c3078887ef0b83
+2026-12-12T23:34:48.0908276Z 1d8e0803a2094b738e043e17b7ff054a39baf36f75dee1e851c3078887ef0b83
+2026-12-12T23:34:48.0934914Z Remove container network: github_network_b6028dcf1d4a4b27b66028e7773c87ec
+2026-12-12T23:34:48.0940014Z ##[command]/usr/bin/docker network rm github_network_b6028dcf1d4a4b27b66028e7773c87ec
+2026-12-12T23:34:48.1757811Z github_network_b6028dcf1d4a4b27b66028e7773c87ec
+2026-12-12T23:34:48.1833803Z Cleaning up orphan processes

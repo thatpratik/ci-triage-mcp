@@ -1,0 +1,328 @@
+{
+  "url": "https://api.github.com/repos/pandas-dev/pandas/compare/2e66d5fbe77f10d936f9e4b720cfd59f3fda3277...6d25c4a258430e7ba216380313dabcd839413e73",
+  "html_url": "https://github.com/pandas-dev/pandas/compare/2e66d5fbe77f10d936f9e4b720cfd59f3fda3277...6d25c4a258430e7ba216380313dabcd839413e73",
+  "permalink_url": "https://github.com/pandas-dev/pandas/compare/pandas-dev:2e66d5f...pandas-dev:6d25c4a",
+  "diff_url": "https://github.com/pandas-dev/pandas/compare/2e66d5fbe77f10d936f9e4b720cfd59f3fda3277...6d25c4a258430e7ba216380313dabcd839413e73.diff",
+  "patch_url": "https://github.com/pandas-dev/pandas/compare/2e66d5fbe77f10d936f9e4b720cfd59f3fda3277...6d25c4a258430e7ba216380313dabcd839413e73.patch",
+  "base_commit": {
+    "sha": "2e66d5fbe77f10d936f9e4b720cfd59f3fda3277",
+    "commit": {
+      "author": {
+        "name": "jbrockmendel",
+        "date": "2026-12-11T05:48:19Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "date": "2026-12-11T05:48:19Z"
+      },
+      "message": "ERR: consistent messages for invalid setitem values (GH#60218) (#72152)\n\nCo-authored-by: Claude Opus 5.5 <<email>>",
+      "tree": {
+        "sha": "9dc267f13a069cd1558b88565a3c4343a61ffa70",
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/9dc267f13a069cd1558b88565a3c4343a61ffa70"
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/2e66d5fbe77f10d936f9e4b720cfd59f3fda3277",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrG46jCRC1aQ7uu5UhlAAAQS4QAFc+MeZSqPy9TWU6SADdq8an\neBNf0EK4ib33sWDKVtAz2MzSuUHJfjziv6oOyymXigBrfA/9P5vskxXwF4PGRFIj\nE+IVw2efzf9X3sIOgwhg97Lb2auCHez5ooMTUCIry8+z/iLLt2ZrbG75t0trixuI\nR/q/1nt0x8WzDV2/ZgFIMlVBZpmCN0Rgae9LikSazfSDyrJRrCksxpUQCu3aPoF/\nJq3pWYIxlgeVieJUiy2qFlOHE3RsxjQjRjp1KQhEitDxIwzt+YMDgJhs5C2hGitk\nwIqIiQlcNoFQR1sIJZaQs4QM5tibvLtsTIX7uJZuwu2TC07I4fcWtPKhGZnYimcT\ntH0YLu51un0tlE17GOQOu9ICLcjtmQZvhNk2vHATtKw2HxN0f5QQh67EzhYcpa2n\nDMWHHpWGx4oHDfN8n3RUuQjTHPP1nQiMz/g92Ca/BoIZ0HYHRILBoB9lyxLG6YZl\n/ZECBnS19sAx5OjMAAXDVp8N9dkwhEZz0ho3HlTzNM+cLsGa8+KzRxxVlQfVJzu0\n+zgRVnwN9dd13QD+h7QCIxbtb11H/UAg3OdDs4Vkml76e9NZLK60TML+WNL/lNZC\ndYGgKJtRfY1o2sb8EK4RBzp6YCyB0bHM3MgAX+VERp0i7k/xKQ3R0DKV8DnlxdHX\nEukIqV7qazWoQybGwEGT\n=xgbK\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 9dc267f13a069cd1558b88565a3c4343a61ffa70\nparent d7b202d71a724d88e09a0c7feb0b46ac44ddebcc\nauthor jbrockmendel <<email>> 1796968099 -0800\ncommitter GitHub <<email>> 1796968099 -0800\n\nERR: consistent messages for invalid setitem values (GH#60218) (#72152)\n\nCo-authored-by: Claude Opus 5.5 <<email>>",
+        "verified_at": "2026-12-11T05:48:20Z"
+      }
+    },
+    "url": "https://api.github.com/repos/pandas-dev/pandas/commits/2e66d5fbe77f10d936f9e4b720cfd59f3fda3277",
+    "html_url": "https://github.com/pandas-dev/pandas/commit/2e66d5fbe77f10d936f9e4b720cfd59f3fda3277",
+    "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/2e66d5fbe77f10d936f9e4b720cfd59f3fda3277/comments",
+    "author": {
+      "login": "jbrockmendel",
+      "id": 8078968,
+      "url": "https://api.github.com/users/jbrockmendel",
+      "html_url": "https://github.com/jbrockmendel",
+      "followers_url": "https://api.github.com/users/jbrockmendel/followers",
+      "following_url": "https://api.github.com/users/jbrockmendel/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jbrockmendel/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jbrockmendel/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jbrockmendel/subscriptions",
+      "organizations_url": "https://api.github.com/users/jbrockmendel/orgs",
+      "repos_url": "https://api.github.com/users/jbrockmendel/repos",
+      "events_url": "https://api.github.com/users/jbrockmendel/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jbrockmendel/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "d7b202d71a724d88e09a0c7feb0b46ac44ddebcc",
+        "url": "https://api.github.com/repos/pandas-dev/pandas/commits/d7b202d71a724d88e09a0c7feb0b46ac44ddebcc",
+        "html_url": "https://github.com/pandas-dev/pandas/commit/d7b202d71a724d88e09a0c7feb0b46ac44ddebcc"
+      }
+    ]
+  },
+  "merge_base_commit": {
+    "sha": "2e66d5fbe77f10d936f9e4b720cfd59f3fda3277",
+    "commit": {
+      "author": {
+        "name": "jbrockmendel",
+        "date": "2026-12-11T05:48:19Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "date": "2026-12-11T05:48:19Z"
+      },
+      "message": "ERR: consistent messages for invalid setitem values (GH#60218) (#72152)\n\nCo-authored-by: Claude Opus 5.5 <<email>>",
+      "tree": {
+        "sha": "9dc267f13a069cd1558b88565a3c4343a61ffa70",
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/9dc267f13a069cd1558b88565a3c4343a61ffa70"
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/2e66d5fbe77f10d936f9e4b720cfd59f3fda3277",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrG46jCRC1aQ7uu5UhlAAAQS4QAFc+MeZSqPy9TWU6SADdq8an\neBNf0EK4ib33sWDKVtAz2MzSuUHJfjziv6oOyymXigBrfA/9P5vskxXwF4PGRFIj\nE+IVw2efzf9X3sIOgwhg97Lb2auCHez5ooMTUCIry8+z/iLLt2ZrbG75t0trixuI\nR/q/1nt0x8WzDV2/ZgFIMlVBZpmCN0Rgae9LikSazfSDyrJRrCksxpUQCu3aPoF/\nJq3pWYIxlgeVieJUiy2qFlOHE3RsxjQjRjp1KQhEitDxIwzt+YMDgJhs5C2hGitk\nwIqIiQlcNoFQR1sIJZaQs4QM5tibvLtsTIX7uJZuwu2TC07I4fcWtPKhGZnYimcT\ntH0YLu51un0tlE17GOQOu9ICLcjtmQZvhNk2vHATtKw2HxN0f5QQh67EzhYcpa2n\nDMWHHpWGx4oHDfN8n3RUuQjTHPP1nQiMz/g92Ca/BoIZ0HYHRILBoB9lyxLG6YZl\n/ZECBnS19sAx5OjMAAXDVp8N9dkwhEZz0ho3HlTzNM+cLsGa8+KzRxxVlQfVJzu0\n+zgRVnwN9dd13QD+h7QCIxbtb11H/UAg3OdDs4Vkml76e9NZLK60TML+WNL/lNZC\ndYGgKJtRfY1o2sb8EK4RBzp6YCyB0bHM3MgAX+VERp0i7k/xKQ3R0DKV8DnlxdHX\nEukIqV7qazWoQybGwEGT\n=xgbK\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree 9dc267f13a069cd1558b88565a3c4343a61ffa70\nparent d7b202d71a724d88e09a0c7feb0b46ac44ddebcc\nauthor jbrockmendel <<email>> 1796968099 -0800\ncommitter GitHub <<email>> 1796968099 -0800\n\nERR: consistent messages for invalid setitem values (GH#60218) (#72152)\n\nCo-authored-by: Claude Opus 5.5 <<email>>",
+        "verified_at": "2026-12-11T05:48:20Z"
+      }
+    },
+    "url": "https://api.github.com/repos/pandas-dev/pandas/commits/2e66d5fbe77f10d936f9e4b720cfd59f3fda3277",
+    "html_url": "https://github.com/pandas-dev/pandas/commit/2e66d5fbe77f10d936f9e4b720cfd59f3fda3277",
+    "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/2e66d5fbe77f10d936f9e4b720cfd59f3fda3277/comments",
+    "author": {
+      "login": "jbrockmendel",
+      "id": 8078968,
+      "url": "https://api.github.com/users/jbrockmendel",
+      "html_url": "https://github.com/jbrockmendel",
+      "followers_url": "https://api.github.com/users/jbrockmendel/followers",
+      "following_url": "https://api.github.com/users/jbrockmendel/following{/other_user}",
+      "gists_url": "https://api.github.com/users/jbrockmendel/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/jbrockmendel/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/jbrockmendel/subscriptions",
+      "organizations_url": "https://api.github.com/users/jbrockmendel/orgs",
+      "repos_url": "https://api.github.com/users/jbrockmendel/repos",
+      "events_url": "https://api.github.com/users/jbrockmendel/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/jbrockmendel/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "d7b202d71a724d88e09a0c7feb0b46ac44ddebcc",
+        "url": "https://api.github.com/repos/pandas-dev/pandas/commits/d7b202d71a724d88e09a0c7feb0b46ac44ddebcc",
+        "html_url": "https://github.com/pandas-dev/pandas/commit/d7b202d71a724d88e09a0c7feb0b46ac44ddebcc"
+      }
+    ]
+  },
+  "status": "ahead",
+  "ahead_by": 1,
+  "behind_by": 0,
+  "total_commits": 1,
+  "commits": [
+    {
+      "sha": "6d25c4a258430e7ba216380313dabcd839413e73",
+      "commit": {
+        "author": {
+          "name": "Aidan Feldman",
+          "date": "2026-12-11T18:23:15Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "date": "2026-12-11T18:23:15Z"
+        },
+        "message": "CHORE/DOC: Use Rediraffe for redirects (#72938)\n\nCo-authored-by: Copilot <<email>>",
+        "tree": {
+          "sha": "6aee1c68bb834c74fdb1751812787dd0c6f9d78f",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/6aee1c68bb834c74fdb1751812787dd0c6f9d78f"
+        },
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/6d25c4a258430e7ba216380313dabcd839413e73",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHD+TCRC1aQ7uu5UhlAAA7WMQAAaY/ZLI9ZU/HYYpG9hRtDXK\nKWTqUxP2iVJ+KasNPXZL5IJ/4Dq+u6QdtWFRnSVBN7wdHskZsuTzDNatqPFM4YeS\nlNzeTs/+ByoCfYi39FZDARlkAwBTYHBIwqdwzIXB/O0bITumfw6BU0JkJDCBCLtD\n3N7IUIMxW1dphnRrg6e0irFUAJJv4/XoyYoo+bO/qj7rdWyvClmFBcGR8JlfynJp\nDOHmpDPCdVpKYpHT1nIMEshgEoJyTkRMgPWKOM+n6LHd5BhUwtiZthGgMk1Ue+r0\nD9SfilntLNlQ08rKKrszO1NmaQqJMPzizlmvMfAF46InT+oiQqdMlcQBRPclGtoa\npYKHziuAIylyLINlKr4ejW4DYPg9Zu7Mqefp82Mw90Rpp3ygvPW/E8sZyPEEOfnQ\ntc6i1g9MxlnjsoC/u4A3Zljxwxz1n2lzxQfRBF6YQuWNIh3nyzP8dL+0fBGILSFY\neaVyPcJq4k4MthX9llkU0yUyGxMDVCprTdpZDZ0eu37c/Q3IsToNRmcIWO1XpJL7\nZ01R8dKoiPEF6Z6/5HbmOzaOznrKlo5kl7YlaFgEdMmvS7UsvIPYUxCWCWrI1q8I\nKniY4wbOM98sBSdJGMrgmILsT+zvdLgDOoIpuLusxE8YhIaF62Lytpvu1Z8cik+Q\nl0TxUQ+BOprAQWhFR/Zy\n=NdZU\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 6aee1c68bb834c74fdb1751812787dd0c6f9d78f\nparent 2e66d5fbe77f10d936f9e4b720cfd59f3fda3277\nauthor Aidan Feldman <<email>> 1797013395 -0500\ncommitter GitHub <<email>> 1797013395 -0800\n\nCHORE/DOC: Use Rediraffe for redirects (#72938)\n\nCo-authored-by: Copilot <<email>>",
+          "verified_at": "2026-12-11T18:23:15Z"
+        }
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/commits/6d25c4a258430e7ba216380313dabcd839413e73",
+      "html_url": "https://github.com/pandas-dev/pandas/commit/6d25c4a258430e7ba216380313dabcd839413e73",
+      "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/6d25c4a258430e7ba216380313dabcd839413e73/comments",
+      "author": {
+        "login": "afeld",
+        "id": 86842,
+        "url": "https://api.github.com/users/afeld",
+        "html_url": "https://github.com/afeld",
+        "followers_url": "https://api.github.com/users/afeld/followers",
+        "following_url": "https://api.github.com/users/afeld/following{/other_user}",
+        "gists_url": "https://api.github.com/users/afeld/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/afeld/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/afeld/subscriptions",
+        "organizations_url": "https://api.github.com/users/afeld/orgs",
+        "repos_url": "https://api.github.com/users/afeld/repos",
+        "events_url": "https://api.github.com/users/afeld/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/afeld/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "2e66d5fbe77f10d936f9e4b720cfd59f3fda3277",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/commits/2e66d5fbe77f10d936f9e4b720cfd59f3fda3277",
+          "html_url": "https://github.com/pandas-dev/pandas/commit/2e66d5fbe77f10d936f9e4b720cfd59f3fda3277"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "sha": "74bd7f6abd62e750084d343a0a8443fdd400f0f3",
+      "filename": "doc/make.py",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 79,
+      "changes": 79,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/6d25c4a258430e7ba216380313dabcd839413e73/doc%2Fmake.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/6d25c4a258430e7ba216380313dabcd839413e73/doc%2Fmake.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/doc%2Fmake.py?ref=6d25c4a258430e7ba216380313dabcd839413e73",
+      "patch": "@@ -13,7 +13,6 @@\n \"\"\"\n \n import argparse\n-import csv\n import importlib\n import json\n import os\n@@ -22,13 +21,9 @@\n import sys\n import webbrowser\n \n-import docutils\n-import docutils.parsers.rst\n-\n DOC_PATH = os.path.dirname(os.path.abspath(__file__))\n SOURCE_PATH = os.path.join(DOC_PATH, \"source\")\n BUILD_PATH = os.path.join(DOC_PATH, \"build\")\n-REDIRECTS_FILE = os.path.join(DOC_PATH, \"redirects.csv\")\n # Files published at the root of https://pandas.pydata.org/, outside the docs\n ROOT_PATH = os.path.join(DOC_PATH, \"root\")\n \n@@ -165,79 +160,6 @@ def _open_browser(self, single_doc_html) -> None:\n         url = os.path.join(\"file://\", DOC_PATH, \"build\", \"html\", single_doc_html)\n         webbrowser.open(url, new=2)\n \n-    def _get_page_title(self, page):\n-        \"\"\"\n-        Open the rst file `page` and extract its title.\n-        \"\"\"\n-        fname = os.path.join(SOURCE_PATH, f\"{page}.rst\")\n-        doc = docutils.utils.new_document(\n-            \"<doc>\",\n-            docutils.frontend.get_default_settings(docutils.parsers.rst.Parser),\n-        )\n-        with open(fname, encoding=\"utf-8\") as f:\n-            data = f.read()\n-\n-        parser = docutils.parsers.rst.Parser()\n-        # do not generate any warning when parsing the rst\n-        with open(os.devnull, \"a\", encoding=\"utf-8\") as f:\n-            doc.reporter.stream = f\n-            parser.parse(data, doc)\n-\n-        section = next(\n-            node for node in doc.children if isinstance(node, docutils.nodes.section)\n-        )\n-        title = next(\n-            node for node in section.children if isinstance(node, docutils.nodes.title)\n-        )\n-\n-        return title.astext()\n-\n-    def _add_redirects(self) -> None:\n-        \"\"\"\n-        Create in the build directory an html file with a redirect,\n-        for every row in REDIRECTS_FILE.\n-        \"\"\"\n-        html_path = os.path.join(BUILD_PATH, \"html\")\n-        # some redirects are to files in the generated folder, so ensure this exists\n-        os.makedirs(os.path.join(html_path, \"generated\"), exist_ok=True)\n-\n-        with open(REDIRECTS_FILE, encoding=\"utf-8\") as mapping_fd:\n-            reader = csv.reader(mapping_fd)\n-            for row in reader:\n-                if not row or row[0].strip().startswith(\"#\"):\n-                    continue\n-\n-                path = os.path.join(html_path, *row[0].split(\"/\")) + \".html\"\n-\n-                if not self.include_api and (\n-                    os.path.join(html_path, \"reference\") in path\n-                    or os.path.join(html_path, \"generated\") in path\n-                ):\n-                    continue\n-\n-                try:\n-                    title = self._get_page_title(row[1])\n-                except Exception:\n-                    # the file can be an ipynb and not an rst, or docutils\n-                    # may not be able to read the rst because it has some\n-                    # sphinx specific stuff\n-                    title = \"this page\"\n-\n-                with open(path, \"w\", encoding=\"utf-8\") as moved_page_fd:\n-                    html = f\"\"\"\\\n-<html>\n-    <head>\n-        <meta http-equiv=\"refresh\" content=\"0;URL={row[1]}.html\"/>\n-    </head>\n-    <body>\n-        <p>\n-            The page has been moved to <a href=\"{row[1]}.html\">{title}</a>\n-        </p>\n-    </body>\n-<html>\"\"\"\n-\n-                    moved_page_fd.write(html)\n-\n     @staticmethod\n     def _build_site_root() -> None:\n         \"\"\"Create the files published at the root of https://pandas.pydata.org/.\"\"\"\n@@ -320,7 +242,6 @@ def html(self):\n                 if not self.no_browser:\n                     self._open_browser(self.single_doc_html)\n             else:\n-                self._add_redirects()\n                 if not self.whatsnew:\n                     self._build_site_root()\n                 if self.whatsnew and not self.no_browser:"
+    },
+    {
+      "sha": "7ec2444375049a85ec58d64de6e647acb5649855",
+      "filename": "doc/redirects.csv",
+      "status": "removed",
+      "additions": 0,
+      "deletions": 2183,
+      "changes": 2183,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/2e66d5fbe77f10d936f9e4b720cfd59f3fda3277/doc%2Fredirects.csv",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/2e66d5fbe77f10d936f9e4b720cfd59f3fda3277/doc%2Fredirects.csv",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/doc%2Fredirects.csv?ref=2e66d5fbe77f10d936f9e4b720cfd59f3fda3277"
+    },
+    {
+      "sha": "3c09127cc352b255b0790849426d227574da2526",
+      "filename": "doc/redirects.txt",
+      "status": "added",
+      "additions": 2317,
+      "deletions": 0,
+      "changes": 2317,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/6d25c4a258430e7ba216380313dabcd839413e73/doc%2Fredirects.txt",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/6d25c4a258430e7ba216380313dabcd839413e73/doc%2Fredirects.txt",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/doc%2Fredirects.txt?ref=6d25c4a258430e7ba216380313dabcd839413e73"
+    },
+    {
+      "sha": "cad63cc0e95afab717a3bad9de435e78ddc2d516",
+      "filename": "doc/source/conf.py",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 0,
+      "changes": 3,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/6d25c4a258430e7ba216380313dabcd839413e73/doc%2Fsource%2Fconf.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/6d25c4a258430e7ba216380313dabcd839413e73/doc%2Fsource%2Fconf.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/doc%2Fsource%2Fconf.py?ref=6d25c4a258430e7ba216380313dabcd839413e73",
+      "patch": "@@ -196,6 +196,9 @@ def _pandas_validate(obj_name, validator_cls=None, **validator_kwargs):\n if pattern:\n     # Sphinx uses \"/\"-separated docnames, see GH#26574\n     pattern = pattern.replace(os.sep, \"/\")\n+if pattern is None:\n+    extensions.append(\"sphinxext.rediraffe\")\n+    rediraffe_redirects = \"../redirects.txt\"\n single_doc = pattern is not None and pattern not in (\"-api\", \"whatsnew\")\n include_api = pattern is None or pattern == \"whatsnew\"\n # The website pages fetch data from GitHub and blog feeds, so they are only built"
+    },
+    {
+      "sha": "0e194e501b76212515d40c1025f59f94f5775aff",
+      "filename": "environment.yml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/6d25c4a258430e7ba216380313dabcd839413e73/environment.yml",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/6d25c4a258430e7ba216380313dabcd839413e73/environment.yml",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/environment.yml?ref=6d25c4a258430e7ba216380313dabcd839413e73",
+      "patch": "@@ -91,6 +91,7 @@ dependencies:\n   - sphinx\n   - sphinx-design>=0.8.0\n   - sphinx-copybutton\n+  - sphinxext-rediraffe\n \n   # static typing\n   - scipy-stubs"
+    },
+    {
+      "sha": "b9c5f212a56d955f823289e3de5dfdbc8aa04be4",
+      "filename": "pixi.lock",
+      "status": "modified",
+      "additions": 17,
+      "deletions": 0,
+      "changes": 17,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/6d25c4a258430e7ba216380313dabcd839413e73/pixi.lock",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/6d25c4a258430e7ba216380313dabcd839413e73/pixi.lock",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pixi.lock?ref=6d25c4a258430e7ba216380313dabcd839413e73",
+      "patch": "@@ -2143,6 +2143,7 @@ environments:\n       - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxcontrib-jsmath-2.0.0-pyh5ded981_0.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxcontrib-qthelp-2.0.0-pyhd8ed1ab_1.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxcontrib-serializinghtml-2.0.0-pyhd8ed1ab_0.conda\n+      - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxext-rediraffe-0.3.0-pyhcf101f3_0.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/stack_data-0.6.3-pyhd8ed1ab_1.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/sysroot_linux-64-2.28-h4ee821c_9.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/tabulate-0.10.0-pyhcf101f3_0.conda\n@@ -2554,6 +2555,7 @@ environments:\n       - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxcontrib-jsmath-2.0.0-pyh5ded981_0.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxcontrib-qthelp-2.0.0-pyhd8ed1ab_1.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxcontrib-serializinghtml-2.0.0-pyhd8ed1ab_0.conda\n+      - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxext-rediraffe-0.3.0-pyhcf101f3_0.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/stack_data-0.6.3-pyhd8ed1ab_1.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/sysroot_linux-aarch64-2.28-h585391f_9.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/tabulate-0.10.0-pyhcf101f3_0.conda\n@@ -2728,6 +2730,7 @@ environments:\n       - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxcontrib-jsmath-2.0.0-pyh5ded981_0.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxcontrib-qthelp-2.0.0-pyhd8ed1ab_1.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxcontrib-serializinghtml-2.0.0-pyhd8ed1ab_0.conda\n+      - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxext-rediraffe-0.3.0-pyhcf101f3_0.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/stack_data-0.6.3-pyhd8ed1ab_1.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/tabulate-0.10.0-pyhcf101f3_0.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/tinycss2-1.4.0-pyhd8ed1ab_0.conda\n@@ -3107,6 +3110,7 @@ environments:\n       - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxcontrib-jsmath-2.0.0-pyh5ded981_0.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxcontrib-qthelp-2.0.0-pyhd8ed1ab_1.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxcontrib-serializinghtml-2.0.0-pyhd8ed1ab_0.conda\n+      - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxext-rediraffe-0.3.0-pyhcf101f3_0.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/stack_data-0.6.3-pyhd8ed1ab_1.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/tabulate-0.10.0-pyhcf101f3_0.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/tinycss2-1.4.0-pyhd8ed1ab_0.conda\n@@ -3480,6 +3484,7 @@ environments:\n       - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxcontrib-jsmath-2.0.0-pyh5ded981_0.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxcontrib-qthelp-2.0.0-pyhd8ed1ab_1.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxcontrib-serializinghtml-2.0.0-pyhd8ed1ab_0.conda\n+      - conda: https://conda.anaconda.org/conda-forge/noarch/sphinxext-rediraffe-0.3.0-pyhcf101f3_0.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/stack_data-0.6.3-pyhd8ed1ab_1.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/tabulate-0.10.0-pyhcf101f3_0.conda\n       - conda: https://conda.anaconda.org/conda-forge/noarch/tinycss2-1.4.0-pyhd8ed1ab_0.conda\n@@ -47890,6 +47895,18 @@ packages:\n   run_exports: {}\n   size: 30640\n   timestamp: 1781260357443\n+- conda: https://conda.anaconda.org/conda-forge/noarch/sphinxext-rediraffe-0.3.0-pyhcf101f3_0.conda\n+  sha256: e49060b75d53e8267677aee98f94b189352a4788054e25616d94b5c9c357d46c\n+  md5: 2ac922fd138b8a52b471ec305dd81212\n+  depends:\n+  - python >=3.10\n+  - sphinx >=6.0\n+  - python\n+  license: MIT\n+  license_family: MIT\n+  run_exports: {}\n+  size: 14989\n+  timestamp: 1759152036011\n - conda: https://conda.anaconda.org/conda-forge/noarch/stack_data-0.6.3-pyhd8ed1ab_1.conda\n   sha256: 570da295d421661af487f1595045760526964f41471021056e993e73089e9c41\n   md5: b1b505328da7a6b246787df4b5a49fbc"
+    },
+    {
+      "sha": "0e867061fb2f119f5262282ca5cdd73d0405a510",
+      "filename": "pixi.toml",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/6d25c4a258430e7ba216380313dabcd839413e73/pixi.toml",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/6d25c4a258430e7ba216380313dabcd839413e73/pixi.toml",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pixi.toml?ref=6d25c4a258430e7ba216380313dabcd839413e73",
+      "patch": "@@ -198,6 +198,7 @@ pygments = \"*\" # Code highlighting\n pytest = \"*\"\n pyyaml = \"*\"\n requests = \"*\"\n+sphinxext-rediraffe = \"*\"\n \n [environments.mingw]\n features = [\"py315\", \"numpy\", \"test-base\", \"test-network\", \"pyarrow\", \"optional-dependencies\"]"
+    },
+    {
+      "sha": "996e84fec14cf51f1a40c3c6675e35796cdf13c8",
+      "filename": "requirements-dev.txt",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/6d25c4a258430e7ba216380313dabcd839413e73/requirements-dev.txt",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/6d25c4a258430e7ba216380313dabcd839413e73/requirements-dev.txt",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/requirements-dev.txt?ref=6d25c4a258430e7ba216380313dabcd839413e73",
+      "patch": "@@ -65,6 +65,7 @@ pytest-cython>=0.4.0\n sphinx\n sphinx-design>=0.8.0\n sphinx-copybutton\n+sphinxext-rediraffe\n scipy-stubs\n types-python-dateutil\n types-pymysql"
+    }
+  ]
+}

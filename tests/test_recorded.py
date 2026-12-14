@@ -40,3 +40,21 @@ async def test_recorded_run_replays_to_the_same_report(case_dir: Path) -> None:
             result = await client.call_tool("triage_run", {"repo": case["repo"], "run_id": case["run_id"]})
     assert unmatched == []
     assert result.structured_content == expected
+
+
+def test_scrub_removes_emails_and_tokens() -> None:
+    from ci_triage_mcp.recording import scrub
+
+    data = {"email": "a@b.co", "body": "Co-authored-by: X <x.y+z@mail.example.org> ghp_abcdefghijklmnop1234", "n": 1}
+    assert scrub(data) == {"body": "Co-authored-by: X <<email>> <redacted-token>", "n": 1}
+
+
+@pytest.mark.parametrize("case_dir", CASES, ids=[p.name for p in CASES])
+def test_recordings_hold_no_emails_or_tokens(case_dir: Path) -> None:
+    from ci_triage_mcp.recording import EMAIL, SECRET
+
+    for file in case_dir.iterdir():
+        text = file.read_text(encoding="utf-8")
+        assert not EMAIL.search(text), f"{file.name}: {EMAIL.search(text).group(0)}"
+        assert not SECRET.search(text), file.name
+        assert "sig=" not in text, file.name

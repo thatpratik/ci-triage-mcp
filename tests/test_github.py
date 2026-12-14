@@ -30,10 +30,10 @@ async def test_short_rate_limit_is_retried_once() -> None:
     client = GitHubClient(Settings(github_token="t", max_rate_limit_wait_s=10), sleep=fake_sleep)
     with respx.mock() as router:
         route = router.get(f"{API}/repos/{REPO}/actions/runs").mock(
-            side_effect=[httpx.Response(429, headers={"retry-after": "2"}), httpx.Response(200, json=load("runs_failure.json"))]
+            side_effect=[httpx.Response(429, headers={"retry-after": "2"}), httpx.Response(200, json=load("pandas_runs_failure.json"))]
         )
         runs = await client.list_runs(REPO)
-    assert len(runs) == 2
+    assert len(runs) == 3
     assert route.call_count == 2
     assert waits == [2]
 

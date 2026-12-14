@@ -1,0 +1,90 @@
+{
+  "GET /repos/pandas-dev/pandas/actions/jobs/150846485647/logs": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain"
+    },
+    "file": "00.log"
+  },
+  "GET /repos/pandas-dev/pandas/actions/runs/49040804978": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4926",
+      "x-ratelimit-reset": "1797291176"
+    },
+    "file": "01.json"
+  },
+  "GET /repos/pandas-dev/pandas/actions/runs/49040804978/jobs?filter=latest&page=1&per_page=100": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4928",
+      "x-ratelimit-reset": "1797291176"
+    },
+    "file": "02.json"
+  },
+  "GET /repos/pandas-dev/pandas/actions/workflows/54497638/runs?branch=main&per_page=20&status=success": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4925",
+      "x-ratelimit-reset": "1797291176"
+    },
+    "file": "03.json"
+  },
+  "GET /repos/pandas-dev/pandas/commits/14e47413cab9a8d3bcbbb98a88f9e12b4762e446/pulls": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4964",
+      "x-ratelimit-reset": "1797291450"
+    },
+    "file": "04.json"
+  },
+  "GET /repos/pandas-dev/pandas/commits/586a39b1e82ed541ae14e6f00ef493cd2e71fab8/pulls": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4963",
+      "x-ratelimit-reset": "1797291450"
+    },
+    "file": "05.json"
+  },
+  "GET /repos/pandas-dev/pandas/commits/c1382919764a756b7910725a4f24b6c6ac8ca202/pulls": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4962",
+      "x-ratelimit-reset": "1797291450"
+    },
+    "file": "06.json"
+  },
+  "GET /repos/pandas-dev/pandas/compare/ab75e0ff1c43cd30040971d6f7eed496a527f837...586a39b1e82ed541ae14e6f00ef493cd2e71fab8?per_page=100": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4965",
+      "x-ratelimit-reset": "1797291450"
+    },
+    "file": "07.json"
+  },
+  "GET /search/issues?per_page=5&q=repo%3Apandas-dev%2Fpandas+solve+pypi+requirements+environment+is%3Aissue": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "25",
+      "x-ratelimit-reset": "1797288135"
+    },
+    "file": "08.json"
+  },
+  "GET /search/issues?per_page=5&q=repo%3Apandas-dev%2Fpandas+solve+pypi+requirements+environment+is%3Apull-request": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "24",
+      "x-ratelimit-reset": "1797288135"
+    },
+    "file": "09.json"
+  }
+}

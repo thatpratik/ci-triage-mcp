@@ -1,0 +1,90 @@
+{
+  "GET /repos/pandas-dev/pandas/actions/jobs/151925689591/logs": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain"
+    },
+    "file": "00.log"
+  },
+  "GET /repos/pandas-dev/pandas/actions/runs/49365992276": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4931",
+      "x-ratelimit-reset": "1797291176"
+    },
+    "file": "01.json"
+  },
+  "GET /repos/pandas-dev/pandas/actions/runs/49365992276/jobs?filter=latest&page=1&per_page=100": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4933",
+      "x-ratelimit-reset": "1797291176"
+    },
+    "file": "02.json"
+  },
+  "GET /repos/pandas-dev/pandas/actions/workflows/54497638/runs?branch=main&per_page=20&status=success": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4930",
+      "x-ratelimit-reset": "1797291176"
+    },
+    "file": "03.json"
+  },
+  "GET /repos/pandas-dev/pandas/commits/c025f65a99fd410460f946079b0f457f84c793ed/pulls": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4966",
+      "x-ratelimit-reset": "1797291450"
+    },
+    "file": "04.json"
+  },
+  "GET /repos/pandas-dev/pandas/compare/ff15da46f9a53438d22011abf12ced1e0f808338...c025f65a99fd410460f946079b0f457f84c793ed?per_page=100": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4967",
+      "x-ratelimit-reset": "1797291450"
+    },
+    "file": "05.json"
+  },
+  "GET /search/issues?per_page=5&q=repo%3Apandas-dev%2Fpandas+subproject+dragonbox+buildable+is%3Aissue": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "28",
+      "x-ratelimit-reset": "1797288135"
+    },
+    "file": "06.json"
+  },
+  "GET /search/issues?per_page=5&q=repo%3Apandas-dev%2Fpandas+subproject+dragonbox+buildable+is%3Apull-request": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "29",
+      "x-ratelimit-reset": "1797288135"
+    },
+    "file": "07.json"
+  },
+  "GET /search/issues?per_page=5&q=repo%3Apandas-dev%2Fpandas+subproject+dragonbox+is%3Aissue": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "27",
+      "x-ratelimit-reset": "1797288135"
+    },
+    "file": "08.json"
+  },
+  "GET /search/issues?per_page=5&q=repo%3Apandas-dev%2Fpandas+subproject+dragonbox+is%3Apull-request": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "26",
+      "x-ratelimit-reset": "1797288135"
+    },
+    "file": "09.json"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "GET /repos/pandas-dev/pandas/actions/jobs/150200977525/logs": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain"
+    },
+    "file": "00.log"
+  },
+  "GET /repos/pandas-dev/pandas/actions/runs/48846705540": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4921",
+      "x-ratelimit-reset": "1797291176"
+    },
+    "file": "01.json"
+  },
+  "GET /repos/pandas-dev/pandas/actions/runs/48846705540/jobs?filter=latest&page=1&per_page=100": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4923",
+      "x-ratelimit-reset": "1797291176"
+    },
+    "file": "02.json"
+  },
+  "GET /repos/pandas-dev/pandas/actions/workflows/17032045/runs?branch=main&per_page=20&status=success": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4920",
+      "x-ratelimit-reset": "1797291176"
+    },
+    "file": "03.json"
+  },
+  "GET /repos/pandas-dev/pandas/commits/6d25c4a258430e7ba216380313dabcd839413e73/pulls": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4960",
+      "x-ratelimit-reset": "1797291450"
+    },
+    "file": "04.json"
+  },
+  "GET /repos/pandas-dev/pandas/compare/2e66d5fbe77f10d936f9e4b720cfd59f3fda3277...6d25c4a258430e7ba216380313dabcd839413e73?per_page=100": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4961",
+      "x-ratelimit-reset": "1797291450"
+    },
+    "file": "05.json"
+  },
+  "GET /search/issues?per_page=5&q=repo%3Apandas-dev%2Fpandas+sphinx+extensionerror+handler+function+is%3Aissue": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "23",
+      "x-ratelimit-reset": "1797288135"
+    },
+    "file": "06.json"
+  },
+  "GET /search/issues?per_page=5&q=repo%3Apandas-dev%2Fpandas+sphinx+extensionerror+handler+function+is%3Apull-request": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "22",
+      "x-ratelimit-reset": "1797288135"
+    },
+    "file": "07.json"
+  }
+}

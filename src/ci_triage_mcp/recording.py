@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlencode
@@ -10,6 +11,12 @@ import httpx
 KEPT_HEADERS = ("content-type", "retry-after", "x-ratelimit-remaining", "x-ratelimit-reset")
 DROPPED_KEYS = frozenset({"email", "node_id", "gravatar_id", "avatar_url"})
 MAX_LOG_LINES = 3000
+EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+(?:\.[A-Za-z0-9\-]+)*\.[A-Za-z]{2,}")
+SECRET = re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr|github_pat|ctm)_[A-Za-z0-9_]{10,}")
+
+
+def scrub_text(text: str) -> str:
+    return SECRET.sub("<redacted-token>", EMAIL.sub("<email>", text))
 
 
 def request_key(request: httpx.Request) -> str:
@@ -23,6 +30,8 @@ def scrub(value: Any) -> Any:
         return {k: scrub(v) for k, v in value.items() if k not in DROPPED_KEYS}
     if isinstance(value, list):
         return [scrub(v) for v in value]
+    if isinstance(value, str):
+        return scrub_text(value)
     return value
 
 
@@ -55,7 +64,7 @@ class RecordingTransport(httpx.AsyncBaseTransport):
         content_type = response.headers.get("content-type", "")
         if "json" in content_type:
             return {"status": response.status_code, "headers": headers, "json": scrub(json.loads(body or b"null"))}
-        text = body.decode("utf-8", errors="replace")
+        text = scrub_text(body.decode("utf-8", errors="replace"))
         lines = text.splitlines()
         if len(lines) > MAX_LOG_LINES:
             text = "\n".join(lines[-MAX_LOG_LINES:]) + "\n"

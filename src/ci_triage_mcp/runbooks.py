@@ -16,6 +16,12 @@ STOPWORDS = frozenset(
 )
 
 
+GENERIC = frozenset(
+    "error errors failed failure fail exception raise process completed exit run runs warning".split()
+)
+MIN_SCORE = 2.0
+
+
 def tokenize(text: str) -> list[str]:
     return [t for t in TOKEN.findall(text.lower()) if t not in STOPWORDS]
 
@@ -88,8 +94,10 @@ class RunbookIndex:
         df = self.doc_freq.get(term, 0)
         return math.log(1 + (n - df + 0.5) / (df + 0.5))
 
-    def search(self, query: str, limit: int = 3, max_quote_chars: int = 1200) -> list[RunbookHit]:
-        terms = tokenize(query)
+    def search(
+        self, query: str, limit: int = 3, max_quote_chars: int = 1200, min_score: float = MIN_SCORE
+    ) -> list[RunbookHit]:
+        terms = [t for t in tokenize(query) if t not in GENERIC] or tokenize(query)
         if not terms or not self.sections:
             return []
         scored: list[tuple[float, Section]] = []
@@ -103,7 +111,7 @@ class RunbookIndex:
                     continue
                 norm = tf * (self.k1 + 1) / (tf + self.k1 * (1 - self.b + self.b * length / (self.avg_len or 1)))
                 score += self._idf(term) * norm
-            if score > 0:
+            if score >= min_score:
                 scored.append((score, section))
         scored.sort(key=lambda item: item[0], reverse=True)
         hits: list[RunbookHit] = []
