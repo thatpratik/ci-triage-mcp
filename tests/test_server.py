@@ -141,10 +141,13 @@ async def test_repo_outside_allow_list_is_refused_without_calling_github(setting
 
 async def test_no_earlier_success_is_reported(settings: Settings, github_api: respx.MockRouter) -> None:
     github_api["good_runs"].respond(json={"total_count": 0, "workflow_runs": []})
+    github_api.get(f"{API}/repos/{REPO}").respond(json={"default_branch": "main"})
     out = await call(settings, "find_suspect_changes", {"repo": REPO, "run_id": RUN_ID})
     assert out["commits"] == [] and out["failing_sha"] == expected()["run"]["head_sha"]
     assert reasons(out) == {("github_actions", "not_found")}
-    assert github_api["good_runs"].calls.last.request.url.path.endswith(f"/workflows/{WORKFLOW_ID}/runs")
+    sent = github_api["good_runs"].calls.last.request
+    assert sent.url.path.endswith(f"/workflows/{WORKFLOW_ID}/runs")
+    assert sent.url.params["created"] == f"<{expected()['run']['created_at']}"
 
 
 async def test_search_issues_strips_qualifier_syntax(settings: Settings) -> None:
@@ -200,3 +203,34 @@ async def test_large_matrix_run_is_summarised_by_step_and_signature(settings: Se
     assert groups[0] == ("Test (not single_cpu)", 16, "AssertionError: DataFrame are different")
     assert ("Create virtual environment with Pixi", 2) in [(g[0], g[1]) for g in groups]
     assert ("github_actions", "partial") in reasons(out)
+
+
+
+async def test_branch_failure_falls_back_to_default_branch_baseline(settings: Settings) -> None:
+    import dataclasses
+
+    from .conftest import RECORDED, mount_case
+
+    case = RECORDED / "thatpratik__ai-helpdesk__49418971999"
+    s = dataclasses.replace(settings, allowed_repos=frozenset({"thatpratik/ai-helpdesk"}))
+    with respx.mock(assert_all_called=False) as router:
+        mount_case(router, case)
+        out = await call(s, "triage_run", {"repo": "thatpratik/ai-helpdesk", "run_id": 49418971999})
+    assert out["run"]["branch"] == "demo/ci-red-parse-category"
+    assert out["baseline_branch"] == "main"
+    assert [c["title"] for c in out["suspect_commits"]] == ["Simplify category parsing"]
+    assert out["error_signature"] == "parseCategory accepts a known category with whitespace and case noise"
+    assert out["unavailable"] == []
+
+
+async def test_green_run_triage_reports_nothing_missing(settings: Settings) -> None:
+    import dataclasses
+
+    from .conftest import RECORDED, mount_case
+
+    s = dataclasses.replace(settings, allowed_repos=frozenset({"thatpratik/ai-helpdesk"}))
+    with respx.mock(assert_all_called=False) as router:
+        mount_case(router, RECORDED / "thatpratik__ai-helpdesk__49418423824")
+        out = await call(s, "triage_run", {"repo": "thatpratik/ai-helpdesk", "run_id": 49418423824})
+    assert out["run"]["conclusion"] == "success"
+    assert out["failed_job_count"] == 0 and out["unavailable"] == []

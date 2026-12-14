@@ -1,0 +1,246 @@
+{
+  "url": "https://api.github.com/repos/thatpratik/ai-helpdesk/compare/cc065fb886a03f8be483fe5d5487e6b26c8a183a...68aea032732cacd52f6562ab2891214b641a48ca",
+  "html_url": "https://github.com/thatpratik/ai-helpdesk/compare/cc065fb886a03f8be483fe5d5487e6b26c8a183a...68aea032732cacd52f6562ab2891214b641a48ca",
+  "permalink_url": "https://github.com/thatpratik/ai-helpdesk/compare/thatpratik:cc065fb...thatpratik:68aea03",
+  "diff_url": "https://github.com/thatpratik/ai-helpdesk/compare/cc065fb886a03f8be483fe5d5487e6b26c8a183a...68aea032732cacd52f6562ab2891214b641a48ca.diff",
+  "patch_url": "https://github.com/thatpratik/ai-helpdesk/compare/cc065fb886a03f8be483fe5d5487e6b26c8a183a...68aea032732cacd52f6562ab2891214b641a48ca.patch",
+  "base_commit": {
+    "sha": "cc065fb886a03f8be483fe5d5487e6b26c8a183a",
+    "commit": {
+      "author": {
+        "name": "Pratik Sharma",
+        "date": "2026-12-14T22:32:45Z"
+      },
+      "committer": {
+        "name": "Pratik Sharma",
+        "date": "2026-12-14T22:32:45Z"
+      },
+      "message": "Add CI workflow for the server unit tests\n\nRuns bun test in server/ on every push and pull request. Needs no\nsecrets: DATABASE_URL is a placeholder because prisma.config.ts reads\nit during prisma generate; the unit tests don't open a database.",
+      "tree": {
+        "sha": "470b34b4838f757d149cbf7f826ce00aa4e88865",
+        "url": "https://api.github.com/repos/thatpratik/ai-helpdesk/git/trees/470b34b4838f757d149cbf7f826ce00aa4e88865"
+      },
+      "url": "https://api.github.com/repos/thatpratik/ai-helpdesk/git/commits/cc065fb886a03f8be483fe5d5487e6b26c8a183a",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/thatpratik/ai-helpdesk/commits/cc065fb886a03f8be483fe5d5487e6b26c8a183a",
+    "html_url": "https://github.com/thatpratik/ai-helpdesk/commit/cc065fb886a03f8be483fe5d5487e6b26c8a183a",
+    "comments_url": "https://api.github.com/repos/thatpratik/ai-helpdesk/commits/cc065fb886a03f8be483fe5d5487e6b26c8a183a/comments",
+    "author": {
+      "login": "thatpratik",
+      "id": 15375292,
+      "url": "https://api.github.com/users/thatpratik",
+      "html_url": "https://github.com/thatpratik",
+      "followers_url": "https://api.github.com/users/thatpratik/followers",
+      "following_url": "https://api.github.com/users/thatpratik/following{/other_user}",
+      "gists_url": "https://api.github.com/users/thatpratik/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/thatpratik/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/thatpratik/subscriptions",
+      "organizations_url": "https://api.github.com/users/thatpratik/orgs",
+      "repos_url": "https://api.github.com/users/thatpratik/repos",
+      "events_url": "https://api.github.com/users/thatpratik/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/thatpratik/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "thatpratik",
+      "id": 15375292,
+      "url": "https://api.github.com/users/thatpratik",
+      "html_url": "https://github.com/thatpratik",
+      "followers_url": "https://api.github.com/users/thatpratik/followers",
+      "following_url": "https://api.github.com/users/thatpratik/following{/other_user}",
+      "gists_url": "https://api.github.com/users/thatpratik/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/thatpratik/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/thatpratik/subscriptions",
+      "organizations_url": "https://api.github.com/users/thatpratik/orgs",
+      "repos_url": "https://api.github.com/users/thatpratik/repos",
+      "events_url": "https://api.github.com/users/thatpratik/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/thatpratik/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "f56a731397ca9eb98dcc0cb6c79049aec09df75c",
+        "url": "https://api.github.com/repos/thatpratik/ai-helpdesk/commits/f56a731397ca9eb98dcc0cb6c79049aec09df75c",
+        "html_url": "https://github.com/thatpratik/ai-helpdesk/commit/f56a731397ca9eb98dcc0cb6c79049aec09df75c"
+      }
+    ]
+  },
+  "merge_base_commit": {
+    "sha": "cc065fb886a03f8be483fe5d5487e6b26c8a183a",
+    "commit": {
+      "author": {
+        "name": "Pratik Sharma",
+        "date": "2026-12-14T22:32:45Z"
+      },
+      "committer": {
+        "name": "Pratik Sharma",
+        "date": "2026-12-14T22:32:45Z"
+      },
+      "message": "Add CI workflow for the server unit tests\n\nRuns bun test in server/ on every push and pull request. Needs no\nsecrets: DATABASE_URL is a placeholder because prisma.config.ts reads\nit during prisma generate; the unit tests don't open a database.",
+      "tree": {
+        "sha": "470b34b4838f757d149cbf7f826ce00aa4e88865",
+        "url": "https://api.github.com/repos/thatpratik/ai-helpdesk/git/trees/470b34b4838f757d149cbf7f826ce00aa4e88865"
+      },
+      "url": "https://api.github.com/repos/thatpratik/ai-helpdesk/git/commits/cc065fb886a03f8be483fe5d5487e6b26c8a183a",
+      "comment_count": 0,
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    },
+    "url": "https://api.github.com/repos/thatpratik/ai-helpdesk/commits/cc065fb886a03f8be483fe5d5487e6b26c8a183a",
+    "html_url": "https://github.com/thatpratik/ai-helpdesk/commit/cc065fb886a03f8be483fe5d5487e6b26c8a183a",
+    "comments_url": "https://api.github.com/repos/thatpratik/ai-helpdesk/commits/cc065fb886a03f8be483fe5d5487e6b26c8a183a/comments",
+    "author": {
+      "login": "thatpratik",
+      "id": 15375292,
+      "url": "https://api.github.com/users/thatpratik",
+      "html_url": "https://github.com/thatpratik",
+      "followers_url": "https://api.github.com/users/thatpratik/followers",
+      "following_url": "https://api.github.com/users/thatpratik/following{/other_user}",
+      "gists_url": "https://api.github.com/users/thatpratik/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/thatpratik/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/thatpratik/subscriptions",
+      "organizations_url": "https://api.github.com/users/thatpratik/orgs",
+      "repos_url": "https://api.github.com/users/thatpratik/repos",
+      "events_url": "https://api.github.com/users/thatpratik/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/thatpratik/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "thatpratik",
+      "id": 15375292,
+      "url": "https://api.github.com/users/thatpratik",
+      "html_url": "https://github.com/thatpratik",
+      "followers_url": "https://api.github.com/users/thatpratik/followers",
+      "following_url": "https://api.github.com/users/thatpratik/following{/other_user}",
+      "gists_url": "https://api.github.com/users/thatpratik/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/thatpratik/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/thatpratik/subscriptions",
+      "organizations_url": "https://api.github.com/users/thatpratik/orgs",
+      "repos_url": "https://api.github.com/users/thatpratik/repos",
+      "events_url": "https://api.github.com/users/thatpratik/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/thatpratik/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "f56a731397ca9eb98dcc0cb6c79049aec09df75c",
+        "url": "https://api.github.com/repos/thatpratik/ai-helpdesk/commits/f56a731397ca9eb98dcc0cb6c79049aec09df75c",
+        "html_url": "https://github.com/thatpratik/ai-helpdesk/commit/f56a731397ca9eb98dcc0cb6c79049aec09df75c"
+      }
+    ]
+  },
+  "status": "ahead",
+  "ahead_by": 1,
+  "behind_by": 0,
+  "total_commits": 1,
+  "commits": [
+    {
+      "sha": "68aea032732cacd52f6562ab2891214b641a48ca",
+      "commit": {
+        "author": {
+          "name": "Pratik Sharma",
+          "date": "2026-12-14T23:23:36Z"
+        },
+        "committer": {
+          "name": "Pratik Sharma",
+          "date": "2026-12-14T23:23:36Z"
+        },
+        "message": "Simplify category parsing\n\nLowercase is enough; the classifier never pads its answer.",
+        "tree": {
+          "sha": "43629936c651b411a107a947de3bd7caef786a0e",
+          "url": "https://api.github.com/repos/thatpratik/ai-helpdesk/git/trees/43629936c651b411a107a947de3bd7caef786a0e"
+        },
+        "url": "https://api.github.com/repos/thatpratik/ai-helpdesk/git/commits/68aea032732cacd52f6562ab2891214b641a48ca",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/thatpratik/ai-helpdesk/commits/68aea032732cacd52f6562ab2891214b641a48ca",
+      "html_url": "https://github.com/thatpratik/ai-helpdesk/commit/68aea032732cacd52f6562ab2891214b641a48ca",
+      "comments_url": "https://api.github.com/repos/thatpratik/ai-helpdesk/commits/68aea032732cacd52f6562ab2891214b641a48ca/comments",
+      "author": {
+        "login": "thatpratik",
+        "id": 15375292,
+        "url": "https://api.github.com/users/thatpratik",
+        "html_url": "https://github.com/thatpratik",
+        "followers_url": "https://api.github.com/users/thatpratik/followers",
+        "following_url": "https://api.github.com/users/thatpratik/following{/other_user}",
+        "gists_url": "https://api.github.com/users/thatpratik/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/thatpratik/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/thatpratik/subscriptions",
+        "organizations_url": "https://api.github.com/users/thatpratik/orgs",
+        "repos_url": "https://api.github.com/users/thatpratik/repos",
+        "events_url": "https://api.github.com/users/thatpratik/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/thatpratik/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "thatpratik",
+        "id": 15375292,
+        "url": "https://api.github.com/users/thatpratik",
+        "html_url": "https://github.com/thatpratik",
+        "followers_url": "https://api.github.com/users/thatpratik/followers",
+        "following_url": "https://api.github.com/users/thatpratik/following{/other_user}",
+        "gists_url": "https://api.github.com/users/thatpratik/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/thatpratik/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/thatpratik/subscriptions",
+        "organizations_url": "https://api.github.com/users/thatpratik/orgs",
+        "repos_url": "https://api.github.com/users/thatpratik/repos",
+        "events_url": "https://api.github.com/users/thatpratik/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/thatpratik/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "cc065fb886a03f8be483fe5d5487e6b26c8a183a",
+          "url": "https://api.github.com/repos/thatpratik/ai-helpdesk/commits/cc065fb886a03f8be483fe5d5487e6b26c8a183a",
+          "html_url": "https://github.com/thatpratik/ai-helpdesk/commit/cc065fb886a03f8be483fe5d5487e6b26c8a183a"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "sha": "2d883420e26b5a5bbefbb4f91b2a46ddac6a9f17",
+      "filename": "server/src/lib/ai-prompts.ts",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "blob_url": "https://github.com/thatpratik/ai-helpdesk/blob/68aea032732cacd52f6562ab2891214b641a48ca/server%2Fsrc%2Flib%2Fai-prompts.ts",
+      "raw_url": "https://github.com/thatpratik/ai-helpdesk/raw/68aea032732cacd52f6562ab2891214b641a48ca/server%2Fsrc%2Flib%2Fai-prompts.ts",
+      "contents_url": "https://api.github.com/repos/thatpratik/ai-helpdesk/contents/server%2Fsrc%2Flib%2Fai-prompts.ts?ref=68aea032732cacd52f6562ab2891214b641a48ca",
+      "patch": "@@ -68,7 +68,7 @@ ${escapeTags(input.body)}\n }\n \n export function parseCategory(text: string): TicketCategoryName | null {\n-  const value = text.trim().toLowerCase();\n+  const value = text.toLowerCase();\n   return (TICKET_CATEGORIES as readonly string[]).includes(value)\n     ? (value as TicketCategoryName)\n     : null;"
+    }
+  ]
+}

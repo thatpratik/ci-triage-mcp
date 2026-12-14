@@ -1,0 +1,96 @@
+{
+  "total_count": 1,
+  "jobs": [
+    {
+      "id": 152114026356,
+      "run_id": 49418971999,
+      "workflow_name": "CI",
+      "head_branch": "demo/ci-red-parse-category",
+      "run_url": "https://api.github.com/repos/thatpratik/ai-helpdesk/actions/runs/49418971999",
+      "run_attempt": 1,
+      "head_sha": "68aea032732cacd52f6562ab2891214b641a48ca",
+      "url": "https://api.github.com/repos/thatpratik/ai-helpdesk/actions/jobs/152114026356",
+      "html_url": "https://github.com/thatpratik/ai-helpdesk/actions/runs/49418971999/job/152114026356",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-14T23:24:22Z",
+      "started_at": "2026-12-14T23:24:23Z",
+      "completed_at": "2026-12-14T23:24:33Z",
+      "name": "server-tests",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-14T23:24:24Z",
+          "completed_at": "2026-12-14T23:24:25Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-14T23:24:25Z",
+          "completed_at": "2026-12-14T23:24:26Z"
+        },
+        {
+          "name": "Run oven-sh/setup-bun@v2",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-14T23:24:26Z",
+          "completed_at": "2026-12-14T23:24:27Z"
+        },
+        {
+          "name": "Install dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-14T23:24:27Z",
+          "completed_at": "2026-12-14T23:24:32Z"
+        },
+        {
+          "name": "Run server unit tests",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 5,
+          "started_at": "2026-12-14T23:24:32Z",
+          "completed_at": "2026-12-14T23:24:32Z"
+        },
+        {
+          "name": "Post Run oven-sh/setup-bun@v2",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 9,
+          "started_at": "2026-12-14T23:24:32Z",
+          "completed_at": "2026-12-14T23:24:32Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-14T23:24:32Z",
+          "completed_at": "2026-12-14T23:24:32Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-14T23:24:32Z",
+          "completed_at": "2026-12-14T23:24:32Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/thatpratik/ai-helpdesk/check-runs/152114026356",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000039,
+      "runner_name": "GitHub Actions 1000000039",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ]
+}

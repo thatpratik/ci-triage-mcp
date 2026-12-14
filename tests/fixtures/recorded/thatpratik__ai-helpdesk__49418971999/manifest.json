@@ -1,0 +1,108 @@
+{
+  "GET /repos/thatpratik/ai-helpdesk": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4634",
+      "x-ratelimit-reset": "1797291176"
+    },
+    "file": "00.json"
+  },
+  "GET /repos/thatpratik/ai-helpdesk/actions/jobs/152114026356/logs": {
+    "status": 200,
+    "headers": {
+      "content-type": "text/plain"
+    },
+    "file": "01.log"
+  },
+  "GET /repos/thatpratik/ai-helpdesk/actions/runs/49418971999": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4636",
+      "x-ratelimit-reset": "1797291176"
+    },
+    "file": "02.json"
+  },
+  "GET /repos/thatpratik/ai-helpdesk/actions/runs/49418971999/jobs?filter=latest&page=1&per_page=100": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4638",
+      "x-ratelimit-reset": "1797291176"
+    },
+    "file": "03.json"
+  },
+  "GET /repos/thatpratik/ai-helpdesk/actions/workflows/454355405/runs?branch=demo%2Fci-red-parse-category&created=%3C2026-12-14T23%3A24%3A21Z&per_page=20&status=success": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4635",
+      "x-ratelimit-reset": "1797291176"
+    },
+    "file": "04.json"
+  },
+  "GET /repos/thatpratik/ai-helpdesk/actions/workflows/454355405/runs?branch=main&created=%3C2026-12-14T23%3A24%3A21Z&per_page=20&status=success": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4633",
+      "x-ratelimit-reset": "1797291176"
+    },
+    "file": "05.json"
+  },
+  "GET /repos/thatpratik/ai-helpdesk/commits/68aea032732cacd52f6562ab2891214b641a48ca/pulls": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4874",
+      "x-ratelimit-reset": "1797291450"
+    },
+    "file": "06.json"
+  },
+  "GET /repos/thatpratik/ai-helpdesk/compare/cc065fb886a03f8be483fe5d5487e6b26c8a183a...68aea032732cacd52f6562ab2891214b641a48ca?per_page=100": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4875",
+      "x-ratelimit-reset": "1797291450"
+    },
+    "file": "07.json"
+  },
+  "GET /search/issues?per_page=5&q=repo%3Athatpratik%2Fai-helpdesk+parsecategory+accepts+is%3Aissue": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "16",
+      "x-ratelimit-reset": "1797290994"
+    },
+    "file": "08.json"
+  },
+  "GET /search/issues?per_page=5&q=repo%3Athatpratik%2Fai-helpdesk+parsecategory+accepts+is%3Apull-request": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "17",
+      "x-ratelimit-reset": "1797290994"
+    },
+    "file": "09.json"
+  },
+  "GET /search/issues?per_page=5&q=repo%3Athatpratik%2Fai-helpdesk+parsecategory+accepts+known+category+is%3Aissue": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "19",
+      "x-ratelimit-reset": "1797290994"
+    },
+    "file": "10.json"
+  },
+  "GET /search/issues?per_page=5&q=repo%3Athatpratik%2Fai-helpdesk+parsecategory+accepts+known+category+is%3Apull-request": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "18",
+      "x-ratelimit-reset": "1797290994"
+    },
+    "file": "11.json"
+  }
+}

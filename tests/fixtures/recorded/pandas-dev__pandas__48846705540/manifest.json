@@ -10,7 +10,7 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "4735",
+      "x-ratelimit-remaining": "4653",
       "x-ratelimit-reset": "1797291176"
     },
     "file": "01.json"
@@ -19,16 +19,16 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "4737",
+      "x-ratelimit-remaining": "4655",
       "x-ratelimit-reset": "1797291176"
     },
     "file": "02.json"
   },
-  "GET /repos/pandas-dev/pandas/actions/workflows/17032045/runs?branch=main&per_page=20&status=success": {
+  "GET /repos/pandas-dev/pandas/actions/workflows/17032045/runs?branch=main&created=%3C2026-12-11T18%3A23%3A18Z&per_page=20&status=success": {
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "4734",
+      "x-ratelimit-remaining": "4652",
       "x-ratelimit-reset": "1797291176"
     },
     "file": "03.json"
@@ -37,7 +37,7 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "4915",
+      "x-ratelimit-remaining": "4886",
       "x-ratelimit-reset": "1797291450"
     },
     "file": "04.json"
@@ -46,7 +46,7 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "4916",
+      "x-ratelimit-remaining": "4887",
       "x-ratelimit-reset": "1797291450"
     },
     "file": "05.json"
@@ -55,8 +55,8 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "18",
-      "x-ratelimit-reset": "1797289458"
+      "x-ratelimit-remaining": "23",
+      "x-ratelimit-reset": "1797290994"
     },
     "file": "06.json"
   },
@@ -64,8 +64,8 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "19",
-      "x-ratelimit-reset": "1797289458"
+      "x-ratelimit-remaining": "22",
+      "x-ratelimit-reset": "1797290994"
     },
     "file": "07.json"
   }

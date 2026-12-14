@@ -93,6 +93,7 @@
     }
   ],
   "last_good_sha": "2e66d5fbe77f10d936f9e4b720cfd59f3fda3277",
+  "baseline_branch": "main",
   "runbooks": [],
   "unavailable": []
 }

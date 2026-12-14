@@ -1,0 +1,1082 @@
+{
+  "url": "https://api.github.com/repos/pandas-dev/pandas/compare/ab75e0ff1c43cd30040971d6f7eed496a527f837...c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+  "html_url": "https://github.com/pandas-dev/pandas/compare/ab75e0ff1c43cd30040971d6f7eed496a527f837...c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+  "permalink_url": "https://github.com/pandas-dev/pandas/compare/pandas-dev:ab75e0f...pandas-dev:c53bcd7",
+  "diff_url": "https://github.com/pandas-dev/pandas/compare/ab75e0ff1c43cd30040971d6f7eed496a527f837...c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c.diff",
+  "patch_url": "https://github.com/pandas-dev/pandas/compare/ab75e0ff1c43cd30040971d6f7eed496a527f837...c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c.patch",
+  "base_commit": {
+    "sha": "ab75e0ff1c43cd30040971d6f7eed496a527f837",
+    "commit": {
+      "author": {
+        "name": "waniiakhaliid",
+        "date": "2026-12-11T22:39:41Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "date": "2026-12-11T22:39:41Z"
+      },
+      "message": "DOC: fix remaining broken links in source files (GH#70086) (#72947)",
+      "tree": {
+        "sha": "c711d8d7336081f0c641df748c8c65b6e0c3d0a7",
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/c711d8d7336081f0c641df748c8c65b6e0c3d0a7"
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/ab75e0ff1c43cd30040971d6f7eed496a527f837",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHHutCRC1aQ7uu5UhlAAAHm0QAFa/fI30OTFmMhlUfjs1F8bP\nnNq9EpTMIJ79bTLp7uA0PacAdgQGFgvYCe4kQ34J29YN54HWPwJTeLzYLEfQaEhz\n5VwuN1KGdtr+ZafAAxnC7T/zXkxElxd0D4/nk5jo6fda15N2ADm2DBPCfIgBcBnc\nvIY0yZklAu11Z8ReRIR33MNeaVgmU7urxGtEzZimvG5ocBW+GakJ5xgeXAVzIfvW\nLei94OCsaMMyyJo4JaMDYKqr/sjR4vdQs0DJzwfio+mHVqpAbq/srfb+X+wuj7Jq\n8xzGgPeN74tNmX7nFMXW8z/9W+Uq+yaYMiuegT1uFmyRYnitloRZ1X1KeRW+czJM\npx20XhJb3f00qPlQ3ORtE9wKtwzF1pMS6laLvbKDi+VpOCEZeqKr0dUGIFFmu+bu\n85n0yD6FDEPbqh2sM55sIK9t2kYf1OuNNEzEpRKRhV3OB1tPv42myzE8qwkSeU5K\n1wvOQdsDZ6Dd5Uq8Pgji3MHKJ8dOcJni04j6/GOFe0aFx3LwUMe1QAF+fCn2G9+t\nlZLwRW1LALZcbmAAF5VdIKUpIXpUFjTKEd9BfZnx2OnN6yfE58oerMZ+whQFgjVy\n+A+/IaDBIcabf1BrQTIPiUENjk26Zf85m1M3G9/kW6pF1R9IvNVrQGvzYOL8Jlqo\n1TQTi+nSwNAxhVZseTbo\n=BwDh\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree c711d8d7336081f0c641df748c8c65b6e0c3d0a7\nparent 0b71e2f3a63e9c4c50558d2b67986b50c86843df\nauthor waniiakhaliid <<email>> 1797028781 +0500\ncommitter GitHub <<email>> 1797028781 -0800\n\nDOC: fix remaining broken links in source files (GH#70086) (#72947)",
+        "verified_at": "2026-12-11T22:39:42Z"
+      }
+    },
+    "url": "https://api.github.com/repos/pandas-dev/pandas/commits/ab75e0ff1c43cd30040971d6f7eed496a527f837",
+    "html_url": "https://github.com/pandas-dev/pandas/commit/ab75e0ff1c43cd30040971d6f7eed496a527f837",
+    "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/ab75e0ff1c43cd30040971d6f7eed496a527f837/comments",
+    "author": {
+      "login": "waniiakhaliid",
+      "id": 174727086,
+      "url": "https://api.github.com/users/waniiakhaliid",
+      "html_url": "https://github.com/waniiakhaliid",
+      "followers_url": "https://api.github.com/users/waniiakhaliid/followers",
+      "following_url": "https://api.github.com/users/waniiakhaliid/following{/other_user}",
+      "gists_url": "https://api.github.com/users/waniiakhaliid/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/waniiakhaliid/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/waniiakhaliid/subscriptions",
+      "organizations_url": "https://api.github.com/users/waniiakhaliid/orgs",
+      "repos_url": "https://api.github.com/users/waniiakhaliid/repos",
+      "events_url": "https://api.github.com/users/waniiakhaliid/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/waniiakhaliid/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "0b71e2f3a63e9c4c50558d2b67986b50c86843df",
+        "url": "https://api.github.com/repos/pandas-dev/pandas/commits/0b71e2f3a63e9c4c50558d2b67986b50c86843df",
+        "html_url": "https://github.com/pandas-dev/pandas/commit/0b71e2f3a63e9c4c50558d2b67986b50c86843df"
+      }
+    ]
+  },
+  "merge_base_commit": {
+    "sha": "ab75e0ff1c43cd30040971d6f7eed496a527f837",
+    "commit": {
+      "author": {
+        "name": "waniiakhaliid",
+        "date": "2026-12-11T22:39:41Z"
+      },
+      "committer": {
+        "name": "GitHub",
+        "date": "2026-12-11T22:39:41Z"
+      },
+      "message": "DOC: fix remaining broken links in source files (GH#70086) (#72947)",
+      "tree": {
+        "sha": "c711d8d7336081f0c641df748c8c65b6e0c3d0a7",
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/c711d8d7336081f0c641df748c8c65b6e0c3d0a7"
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/ab75e0ff1c43cd30040971d6f7eed496a527f837",
+      "comment_count": 0,
+      "verification": {
+        "verified": true,
+        "reason": "valid",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHHutCRC1aQ7uu5UhlAAAHm0QAFa/fI30OTFmMhlUfjs1F8bP\nnNq9EpTMIJ79bTLp7uA0PacAdgQGFgvYCe4kQ34J29YN54HWPwJTeLzYLEfQaEhz\n5VwuN1KGdtr+ZafAAxnC7T/zXkxElxd0D4/nk5jo6fda15N2ADm2DBPCfIgBcBnc\nvIY0yZklAu11Z8ReRIR33MNeaVgmU7urxGtEzZimvG5ocBW+GakJ5xgeXAVzIfvW\nLei94OCsaMMyyJo4JaMDYKqr/sjR4vdQs0DJzwfio+mHVqpAbq/srfb+X+wuj7Jq\n8xzGgPeN74tNmX7nFMXW8z/9W+Uq+yaYMiuegT1uFmyRYnitloRZ1X1KeRW+czJM\npx20XhJb3f00qPlQ3ORtE9wKtwzF1pMS6laLvbKDi+VpOCEZeqKr0dUGIFFmu+bu\n85n0yD6FDEPbqh2sM55sIK9t2kYf1OuNNEzEpRKRhV3OB1tPv42myzE8qwkSeU5K\n1wvOQdsDZ6Dd5Uq8Pgji3MHKJ8dOcJni04j6/GOFe0aFx3LwUMe1QAF+fCn2G9+t\nlZLwRW1LALZcbmAAF5VdIKUpIXpUFjTKEd9BfZnx2OnN6yfE58oerMZ+whQFgjVy\n+A+/IaDBIcabf1BrQTIPiUENjk26Zf85m1M3G9/kW6pF1R9IvNVrQGvzYOL8Jlqo\n1TQTi+nSwNAxhVZseTbo\n=BwDh\n-----END PGP SIGNATURE-----\n",
+        "payload": "tree c711d8d7336081f0c641df748c8c65b6e0c3d0a7\nparent 0b71e2f3a63e9c4c50558d2b67986b50c86843df\nauthor waniiakhaliid <<email>> 1797028781 +0500\ncommitter GitHub <<email>> 1797028781 -0800\n\nDOC: fix remaining broken links in source files (GH#70086) (#72947)",
+        "verified_at": "2026-12-11T22:39:42Z"
+      }
+    },
+    "url": "https://api.github.com/repos/pandas-dev/pandas/commits/ab75e0ff1c43cd30040971d6f7eed496a527f837",
+    "html_url": "https://github.com/pandas-dev/pandas/commit/ab75e0ff1c43cd30040971d6f7eed496a527f837",
+    "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/ab75e0ff1c43cd30040971d6f7eed496a527f837/comments",
+    "author": {
+      "login": "waniiakhaliid",
+      "id": 174727086,
+      "url": "https://api.github.com/users/waniiakhaliid",
+      "html_url": "https://github.com/waniiakhaliid",
+      "followers_url": "https://api.github.com/users/waniiakhaliid/followers",
+      "following_url": "https://api.github.com/users/waniiakhaliid/following{/other_user}",
+      "gists_url": "https://api.github.com/users/waniiakhaliid/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/waniiakhaliid/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/waniiakhaliid/subscriptions",
+      "organizations_url": "https://api.github.com/users/waniiakhaliid/orgs",
+      "repos_url": "https://api.github.com/users/waniiakhaliid/repos",
+      "events_url": "https://api.github.com/users/waniiakhaliid/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/waniiakhaliid/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "committer": {
+      "login": "web-flow",
+      "id": 19864447,
+      "url": "https://api.github.com/users/web-flow",
+      "html_url": "https://github.com/web-flow",
+      "followers_url": "https://api.github.com/users/web-flow/followers",
+      "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+      "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+      "organizations_url": "https://api.github.com/users/web-flow/orgs",
+      "repos_url": "https://api.github.com/users/web-flow/repos",
+      "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/web-flow/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "parents": [
+      {
+        "sha": "0b71e2f3a63e9c4c50558d2b67986b50c86843df",
+        "url": "https://api.github.com/repos/pandas-dev/pandas/commits/0b71e2f3a63e9c4c50558d2b67986b50c86843df",
+        "html_url": "https://github.com/pandas-dev/pandas/commit/0b71e2f3a63e9c4c50558d2b67986b50c86843df"
+      }
+    ]
+  },
+  "status": "ahead",
+  "ahead_by": 9,
+  "behind_by": 0,
+  "total_commits": 9,
+  "commits": [
+    {
+      "sha": "14e47413cab9a8d3bcbbb98a88f9e12b4762e446",
+      "commit": {
+        "author": {
+          "name": "Kian Eliasi",
+          "date": "2026-12-12T18:58:26Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "date": "2026-12-12T18:58:26Z"
+        },
+        "message": "DOC: Correct sort criteria of sort whatsnew script (#72971)",
+        "tree": {
+          "sha": "cd28cdd3c61bc229203c34474129c380c1c7b42a",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/cd28cdd3c61bc229203c34474129c380c1c7b42a"
+        },
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/14e47413cab9a8d3bcbbb98a88f9e12b4762e446",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHZlSCRC1aQ7uu5UhlAAAa8gQAGh+25L8SGjFPAqfwvFmDZF5\nWK9Bc60V9H9AUbo1LNZiRbp0+55847sKsC0hN3M/wq995Nic7CaEnxpqQJ2q/WrX\nv4WilnCpnan3faFBPGzOP6RfAneXA3wXqZRefpryMPryWd4NGCI8x1TX48pgMNPv\nlkfivTlX02DFyR+iPF+XVBafDzTpFlRwN7e5uMcBGrqIav85vK2eFlB9/gvVLxgG\nfgbZ8LjbrGl5u3EcWAJ4cS8Ohf8lISvybyvvWve9n8XJx9OCJReSnc3F32/ugxcP\nofgrvbqBJZ7eWVUEgcErExDBBVlL2f6MlW1srDgp5UY78rE4U57W3nlj7lm6Bai5\n/gduj3I3CWw+133xOA73Lzz+srs9yLDkWaJxxLp2i73kXkHDfkCjGBY4gq5syPXh\nz4vunx9I+slGs7FBIFvNG66gZZ7FLYMDGhlOW60UVp1ap9mDFTohSb3EDgKS3sxZ\ngH90NLCmV5NdNKSrkecO67N8KFbavWK3sQu8ql3IS88vgCyXtPfWzhsOM4bAW5Xf\nhLbqhMKS91lhMRKfacChD4K5k9XEJM5jXQ7A0cX6r6Zf0ZMUG4KY97xmgH8JT3aX\nXM7t2VfcFBV6IbE2oiNx6FlL864hM7mcbpceHrAt3R6q26FYt4gyL/EcmnkTDART\nV9uGUZWOkoIqEtSF6K8k\n=KxQI\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree cd28cdd3c61bc229203c34474129c380c1c7b42a\nparent ab75e0ff1c43cd30040971d6f7eed496a527f837\nauthor Kian Eliasi <<email>> 1797101906 +0330\ncommitter GitHub <<email>> 1797101906 -0800\n\nDOC: Correct sort criteria of sort whatsnew script (#72971)",
+          "verified_at": "2026-12-12T18:58:27Z"
+        }
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/commits/14e47413cab9a8d3bcbbb98a88f9e12b4762e446",
+      "html_url": "https://github.com/pandas-dev/pandas/commit/14e47413cab9a8d3bcbbb98a88f9e12b4762e446",
+      "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/14e47413cab9a8d3bcbbb98a88f9e12b4762e446/comments",
+      "author": {
+        "login": "kianelbo",
+        "id": 34425507,
+        "url": "https://api.github.com/users/kianelbo",
+        "html_url": "https://github.com/kianelbo",
+        "followers_url": "https://api.github.com/users/kianelbo/followers",
+        "following_url": "https://api.github.com/users/kianelbo/following{/other_user}",
+        "gists_url": "https://api.github.com/users/kianelbo/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/kianelbo/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/kianelbo/subscriptions",
+        "organizations_url": "https://api.github.com/users/kianelbo/orgs",
+        "repos_url": "https://api.github.com/users/kianelbo/repos",
+        "events_url": "https://api.github.com/users/kianelbo/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/kianelbo/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "ab75e0ff1c43cd30040971d6f7eed496a527f837",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/commits/ab75e0ff1c43cd30040971d6f7eed496a527f837",
+          "html_url": "https://github.com/pandas-dev/pandas/commit/ab75e0ff1c43cd30040971d6f7eed496a527f837"
+        }
+      ]
+    },
+    {
+      "sha": "c1382919764a756b7910725a4f24b6c6ac8ca202",
+      "commit": {
+        "author": {
+          "name": "Aidan Feldman",
+          "date": "2026-12-12T19:03:09Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "date": "2026-12-12T19:03:09Z"
+        },
+        "message": "BUG/DOC: preserve UTC in RSS publication dates (#72920)\n\nCo-authored-by: Copilot <<email>>",
+        "tree": {
+          "sha": "384dd8e16691f435267fc9bb32b53b853d9d1e57",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/384dd8e16691f435267fc9bb32b53b853d9d1e57"
+        },
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/c1382919764a756b7910725a4f24b6c6ac8ca202",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHZptCRC1aQ7uu5UhlAAASfwQAD3PgAmV7i1JN7k2CbyWmDk7\ndaatocllo/xO9jqY9HIFAfZi6vPjBLRERFbI868ViSFyM5CIS3//lQ8bZnSYG22p\np8I+P1JHbKOPXOU8RmBUtt6L1+2FjxNZMYfRtksn29eH18sMQ+HyWTHGF4jRAYKL\n8Y1mKn2Md4HbeCX5mPcdttDDhwAYprfZBaV7ZKxcpWFrOC8+vBKTwmTxl/zO3yeX\nt2oY5fFP6ThgOaGYNNvmcelnVnrNaQvbXGnvzFM88DJeh1hi3T2A3hI840zpomkU\nIjQd1cvuMnyU2l6rtQikgiAtq0V1qJx0zWEHGBMD6ViK5qLe5KTqsEzE/qjhb3YC\nEcYhyr3ix7oPb24XZVbN1BP9XcYQemICOkA4P8kEpFiB16TFQwhGTdEiAMm/Mbg/\ndPO/4Wlm1b9/OYF1hGjfvnbHJusm1w5iLvEhwIYALXNP8/wPechgh9PLbt0QfwlU\nsohmyUK5/URe2xAewyZq/NFyQ3x7tq9E7lpmfJ5qaf+Ffo4Ot6ZgnrO4Jnp5nqhh\nRz3MsKftXiqrusxtK5cR/QDSwv3rSODBwYhAguizgthmeQyGYdGNSVaquzSBERn6\n8sB5CSW9/rXbBk+X+i9gXMGRGFLB5nWQl/2xyEkVpqCxxkqwdPMuI/UZEXlT345u\nf+ekcHJPVd1iELZMMdwJ\n=bxL3\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 384dd8e16691f435267fc9bb32b53b853d9d1e57\nparent 14e47413cab9a8d3bcbbb98a88f9e12b4762e446\nauthor Aidan Feldman <<email>> 1797102189 -0500\ncommitter GitHub <<email>> 1797102189 -0800\n\nBUG/DOC: preserve UTC in RSS publication dates (#72920)\n\nCo-authored-by: Copilot <<email>>",
+          "verified_at": "2026-12-12T19:03:10Z"
+        }
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/commits/c1382919764a756b7910725a4f24b6c6ac8ca202",
+      "html_url": "https://github.com/pandas-dev/pandas/commit/c1382919764a756b7910725a4f24b6c6ac8ca202",
+      "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/c1382919764a756b7910725a4f24b6c6ac8ca202/comments",
+      "author": {
+        "login": "afeld",
+        "id": 86842,
+        "url": "https://api.github.com/users/afeld",
+        "html_url": "https://github.com/afeld",
+        "followers_url": "https://api.github.com/users/afeld/followers",
+        "following_url": "https://api.github.com/users/afeld/following{/other_user}",
+        "gists_url": "https://api.github.com/users/afeld/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/afeld/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/afeld/subscriptions",
+        "organizations_url": "https://api.github.com/users/afeld/orgs",
+        "repos_url": "https://api.github.com/users/afeld/repos",
+        "events_url": "https://api.github.com/users/afeld/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/afeld/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "14e47413cab9a8d3bcbbb98a88f9e12b4762e446",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/commits/14e47413cab9a8d3bcbbb98a88f9e12b4762e446",
+          "html_url": "https://github.com/pandas-dev/pandas/commit/14e47413cab9a8d3bcbbb98a88f9e12b4762e446"
+        }
+      ]
+    },
+    {
+      "sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "commit": {
+        "author": {
+          "name": "rakshit rawat",
+          "date": "2026-12-12T23:33:35Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "date": "2026-12-12T23:33:35Z"
+        },
+        "message": "BUG : raise ValueError for invalid how in Series.dropna (GH#72530) (#72979)",
+        "tree": {
+          "sha": "06dd401ccd54aff3c7e7a8294c5136d04d1ed7ef",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/06dd401ccd54aff3c7e7a8294c5136d04d1ed7ef"
+        },
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHdnPCRC1aQ7uu5UhlAAAzhQQACcPBAAloJ1LzZfHsNe3GoSD\n7aSbdttHs7L7l4S24R7ZmublQWuCQ4l7q0CEWdx/4y1VVFFgfl6eISYf7cz/VcB4\nq/xsoZFV4r9BZhJWRa437z0nazWbwyt6KPHQZfvE0CwKyI5zGTDMpC/WAW4LgE73\n2UP3eksmYS71xaL0mg8e/417wDKe/zVpLQKQRnGpvZL9LI/yAqD42zp0sFCHKHqM\n4dZIBYEzZ4yr3r/M7eEunMCQbVdZ64/T0msictWOKVpOYWcGrCu6l2uwLzXxJg1l\nEZhk1KA0j6ddAHcNpBPC1HtmCte6Nc2X3X2YifUFhDdXvxwTnTnk2Zd4bnuDBFmd\nJtyR80d6nWesl4HrcOC+0IS6H7yW5xnewg5GABpNyveQdeFVlU2K4VNWAyE2eYWQ\nXW9hz9S8ZUbgXbCfAhRI+c9oQ0S4VaBFuGdt0eQIRaIRYxLkQh5Jm2Lwpp/R9eSQ\nr8DBxtTmUYS9fOeo+MKwZH8qamriNU25ZG37yW1lUNlILunG6NkhrR3qoyJyosbU\n4PUV25Up0IKHUYXlXWpI7JPNqVxTqHpIYnmcANlp9v5MjbNP7YIs7QicUH5hrcq+\n+7S8q9Kz3PR7ivSeFtqFdDS/X73UtlDbohI2RhSGelaj9oluRlf8GoMeGv3oLbeu\n+6/8a1/C/GKxWk26gsgK\n=508R\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 06dd401ccd54aff3c7e7a8294c5136d04d1ed7ef\nparent c1382919764a756b7910725a4f24b6c6ac8ca202\nauthor rakshit rawat <<email>> 1797118415 +0530\ncommitter GitHub <<email>> 1797118415 -0800\n\nBUG : raise ValueError for invalid how in Series.dropna (GH#72530) (#72979)",
+          "verified_at": "2026-12-12T23:33:36Z"
+        }
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/commits/586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "html_url": "https://github.com/pandas-dev/pandas/commit/586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/586a39b1e82ed541ae14e6f00ef493cd2e71fab8/comments",
+      "author": {
+        "login": "rrawat10",
+        "id": 184249323,
+        "url": "https://api.github.com/users/rrawat10",
+        "html_url": "https://github.com/rrawat10",
+        "followers_url": "https://api.github.com/users/rrawat10/followers",
+        "following_url": "https://api.github.com/users/rrawat10/following{/other_user}",
+        "gists_url": "https://api.github.com/users/rrawat10/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/rrawat10/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/rrawat10/subscriptions",
+        "organizations_url": "https://api.github.com/users/rrawat10/orgs",
+        "repos_url": "https://api.github.com/users/rrawat10/repos",
+        "events_url": "https://api.github.com/users/rrawat10/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/rrawat10/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "c1382919764a756b7910725a4f24b6c6ac8ca202",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/commits/c1382919764a756b7910725a4f24b6c6ac8ca202",
+          "html_url": "https://github.com/pandas-dev/pandas/commit/c1382919764a756b7910725a4f24b6c6ac8ca202"
+        }
+      ]
+    },
+    {
+      "sha": "5e20350cc34d84082a995c4afbf56e2561137e38",
+      "commit": {
+        "author": {
+          "name": "jbrockmendel",
+          "date": "2026-12-13T15:04:17Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "date": "2026-12-13T15:04:17Z"
+        },
+        "message": "DEPR: arg keyword in Resampler.transform (GH#40112) (#72139)\n\nCo-authored-by: Claude Opus 5.5 <<email>>",
+        "tree": {
+          "sha": "bf8ba0840ff02f605d6c07b5fd03684609603b4b",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/bf8ba0840ff02f605d6c07b5fd03684609603b4b"
+        },
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/5e20350cc34d84082a995c4afbf56e2561137e38",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHrPxCRC1aQ7uu5UhlAAAa2gQAIAkePkZa6dh/nEMh/eJmc6V\nGjuZhR5QqGq5dmE/2I8x8US/gsIg1rzMoO01SrM+ZZBmq+6pKrcSHPlFDkUlX41V\n+p5q0XEme/q/QPB2zYhfEH5nuaOuNRaMdKDVnR75kJvhDcytLeT/l16x9wm0z9b/\nHr0DrC1D/Bqo6n1CqFyXmt5EQ091/+CsXxCOvu+CIKRj7EKLYUaK3BP+y9OR5QLf\nyr1jg0Xdpc6Sa4i6PAdba5cErSVEQUcIlsT8yQFqza+A1Hw3x28rS6VMuX3eKvnU\n/MfRL7gJvrzzUZRCItYuzZV4+LyhrMGRyUxAOqbkpVb8JMW6ObU8Bs4tqljXs5EW\nnc+txUG7F3HRYA3quIRCvE304/R1Y6wipKc6xwQM7CIuQgUwmxpr/Nv9Ck7opGFk\nhJ6QCg2hAUSBc4lKQ3PRhX+JFpDghOnqmIzXsY78YVBbvPmZ2w1LmkgkrDA6AIDm\ny4ImXQcFNsTHbSOsBw8zjFLa+on5WAWqlusa5r3pII+qCiXFgjro5LR1uj8C7Fim\n/YAo3czjT7rDrqTK12UFjnOBIfEDDZ/PVBI3qoR2iripCvtyJ2NN9P65sF3f51b3\nQNtwfWZbMlgp2yB7N/bnhPHUL/IyrVR0ihqgb7naf0F09ASzgT5RasOEkUAj01VU\nklQKESezauL3ZTgTyrqR\n=lqum\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree bf8ba0840ff02f605d6c07b5fd03684609603b4b\nparent 586a39b1e82ed541ae14e6f00ef493cd2e71fab8\nauthor jbrockmendel <<email>> 1797174257 -0800\ncommitter GitHub <<email>> 1797174257 -0500\n\nDEPR: arg keyword in Resampler.transform (GH#40112) (#72139)\n\nCo-authored-by: Claude Opus 5.5 <<email>>",
+          "verified_at": "2026-12-13T15:04:18Z"
+        }
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/commits/5e20350cc34d84082a995c4afbf56e2561137e38",
+      "html_url": "https://github.com/pandas-dev/pandas/commit/5e20350cc34d84082a995c4afbf56e2561137e38",
+      "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/5e20350cc34d84082a995c4afbf56e2561137e38/comments",
+      "author": {
+        "login": "jbrockmendel",
+        "id": 8078968,
+        "url": "https://api.github.com/users/jbrockmendel",
+        "html_url": "https://github.com/jbrockmendel",
+        "followers_url": "https://api.github.com/users/jbrockmendel/followers",
+        "following_url": "https://api.github.com/users/jbrockmendel/following{/other_user}",
+        "gists_url": "https://api.github.com/users/jbrockmendel/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/jbrockmendel/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/jbrockmendel/subscriptions",
+        "organizations_url": "https://api.github.com/users/jbrockmendel/orgs",
+        "repos_url": "https://api.github.com/users/jbrockmendel/repos",
+        "events_url": "https://api.github.com/users/jbrockmendel/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/jbrockmendel/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/commits/586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+          "html_url": "https://github.com/pandas-dev/pandas/commit/586a39b1e82ed541ae14e6f00ef493cd2e71fab8"
+        }
+      ]
+    },
+    {
+      "sha": "b1bd4eda6a5e57199b1d9c1ac8564baa2cc5a944",
+      "commit": {
+        "author": {
+          "name": "Richard Shadrach",
+          "date": "2026-12-13T15:15:44Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "date": "2026-12-13T15:15:44Z"
+        },
+        "message": "PERF: DataFrame.stack via a single take (#72640)",
+        "tree": {
+          "sha": "5c163994ce9d6c49d9c00c800c9f93413b8e71c6",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/5c163994ce9d6c49d9c00c800c9f93413b8e71c6"
+        },
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/b1bd4eda6a5e57199b1d9c1ac8564baa2cc5a944",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHragCRC1aQ7uu5UhlAAAio4QAABIOPJEonFzQrRFFZ8HJ3eF\nKFqWJAzaqAJOUJwZB7be1OCLIqceoM+QPs4eDwFlDNEqoGV7pYyYK16/tzbHdGD2\nnPGipy0tkbVFznShnxRbQf13xCxCOsa1h+g2p0egoupyHM8FbG80rDTjL2Cf92TS\nuMdsLBO3pZGIfm2QnZqy1cIV4uvzAWn2Ja2IJidoxx9XVe5qok00OQYqjwNJ4qHe\nvuvW0aWImPzLPKQTy7Ms2S4/u71/jxXSY5RGn891PYH9XW1FHdmDAOnIlSp4D7Vv\n08luHM+rVhd2NWeffRljPgKlghwrx5xICXzzknfLdo4b8k6gOQUvtUtP1w0RbrBr\nVOnKVQdTXjq5MhGQt0xbOeZ332uoM+eJacGZcIvDBEOPHDpigs4sA0UNKnMdLGr4\nH4/0kPKpJBsGgXwnikOEal0FIsKldbRE3t87Ix3VK6GnB1ZyZskgEgWm094gsWFY\nhyRLwoiq3MILRLoQ8hBHvq9C0I/nVM7YHSrAqV94Uh97CNJ8k5p9LSKQ62uI4uCb\ndFr8W7GFWWiJFa6CHz2Ypdjhd+EyofxhBhwDEgJU87GSdAfFtnYr4Y0sAvBqvk6P\nIn7kZEho6EEQhv5X/K0mrHSU87VXvfDA6gSUZ2Bd0CYxstzEKnEAwkzYzA8xUaaR\neL3aYRPc+rpfkYcNnq4Z\n=4VYk\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 5c163994ce9d6c49d9c00c800c9f93413b8e71c6\nparent 5e20350cc34d84082a995c4afbf56e2561137e38\nauthor Richard Shadrach <<email>> 1797174944 -0500\ncommitter GitHub <<email>> 1797174944 -0500\n\nPERF: DataFrame.stack via a single take (#72640)",
+          "verified_at": "2026-12-13T15:15:45Z"
+        }
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/commits/b1bd4eda6a5e57199b1d9c1ac8564baa2cc5a944",
+      "html_url": "https://github.com/pandas-dev/pandas/commit/b1bd4eda6a5e57199b1d9c1ac8564baa2cc5a944",
+      "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/b1bd4eda6a5e57199b1d9c1ac8564baa2cc5a944/comments",
+      "author": {
+        "login": "rhshadrach",
+        "id": 45562402,
+        "url": "https://api.github.com/users/rhshadrach",
+        "html_url": "https://github.com/rhshadrach",
+        "followers_url": "https://api.github.com/users/rhshadrach/followers",
+        "following_url": "https://api.github.com/users/rhshadrach/following{/other_user}",
+        "gists_url": "https://api.github.com/users/rhshadrach/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/rhshadrach/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/rhshadrach/subscriptions",
+        "organizations_url": "https://api.github.com/users/rhshadrach/orgs",
+        "repos_url": "https://api.github.com/users/rhshadrach/repos",
+        "events_url": "https://api.github.com/users/rhshadrach/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/rhshadrach/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "5e20350cc34d84082a995c4afbf56e2561137e38",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/commits/5e20350cc34d84082a995c4afbf56e2561137e38",
+          "html_url": "https://github.com/pandas-dev/pandas/commit/5e20350cc34d84082a995c4afbf56e2561137e38"
+        }
+      ]
+    },
+    {
+      "sha": "1d66fbc43ad17ac08e46c443f4ce8abb552bf0e7",
+      "commit": {
+        "author": {
+          "name": "Richard Shadrach",
+          "date": "2026-12-13T18:06:33Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "date": "2026-12-13T18:06:33Z"
+        },
+        "message": "BLD: Remove unused copy of __init__.py into the build directory (#73051)",
+        "tree": {
+          "sha": "5d4770fa271debf6167d8e970ab6176d134528b5",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/5d4770fa271debf6167d8e970ab6176d134528b5"
+        },
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/1d66fbc43ad17ac08e46c443f4ce8abb552bf0e7",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHt6pCRC1aQ7uu5UhlAAAEs0QACi/kTMOVz+McIIk/UMx9Fdf\n9B6XiRNUqROJK5ZGi2FeBMgyZtlIa1iG8paxl0qVVawO8OhHxmGk5TyjgimRhu11\n48iEQyk/aPDTsoXw9xrJvLvipujIZtkq9yq7/zsp9DtgENXfa1FX1djTqmGl5P12\n4bPJxDtxZHcUV7bzf1YuK6l4deKCHkbUdorjgZD79YHRpVe9G4P9Kjb34vVNlqVs\neDkYgw3EjI3dAc4ok4GrqwP9C5xyIaSZZYIQBOt2Gx/wrVWRKjeYz2gzGzpAGQj7\nY78aAUA49T+9atjLSzzk2x2+yNjLMPWSj/tAXABC9Oxe4wMqWrBCznnljOls8IlG\n9Ttk+ZYCPoJhQwCs7viKhxobnRyBZMw4IxScfdMw3RIcsL8tn7Jt4TWAJR/tryMp\npruPbSukQOWG8nRBJsg+VNUTOwjcf6+3yJDTHsv33ucA+/x536iXJGFgIXTbaq+O\nXN9B71doIIlmV7DGVSsCUwH5IWEkCILum4qIYpkR/Afn0KdkmgAwdQKtJ5e+a1iq\n4/1p4eeLN3NPz9R3blleWWzphu//gP6qFcU2a/KmbSf0jy54xBNvYsSZiq+rTvWv\nej5F7FG2dSWe3G7UbvZRHhjfYi7kQeGdLPIuBEOyTvg2io6c/VdHIhzmplAChcqv\nYS2CYL/jl2NNAecR6YqK\n=2wNe\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 5d4770fa271debf6167d8e970ab6176d134528b5\nparent b1bd4eda6a5e57199b1d9c1ac8564baa2cc5a944\nauthor Richard Shadrach <<email>> 1797185193 -0500\ncommitter GitHub <<email>> 1797185193 -0800\n\nBLD: Remove unused copy of __init__.py into the build directory (#73051)",
+          "verified_at": "2026-12-13T18:06:34Z"
+        }
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/commits/1d66fbc43ad17ac08e46c443f4ce8abb552bf0e7",
+      "html_url": "https://github.com/pandas-dev/pandas/commit/1d66fbc43ad17ac08e46c443f4ce8abb552bf0e7",
+      "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/1d66fbc43ad17ac08e46c443f4ce8abb552bf0e7/comments",
+      "author": {
+        "login": "rhshadrach",
+        "id": 45562402,
+        "url": "https://api.github.com/users/rhshadrach",
+        "html_url": "https://github.com/rhshadrach",
+        "followers_url": "https://api.github.com/users/rhshadrach/followers",
+        "following_url": "https://api.github.com/users/rhshadrach/following{/other_user}",
+        "gists_url": "https://api.github.com/users/rhshadrach/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/rhshadrach/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/rhshadrach/subscriptions",
+        "organizations_url": "https://api.github.com/users/rhshadrach/orgs",
+        "repos_url": "https://api.github.com/users/rhshadrach/repos",
+        "events_url": "https://api.github.com/users/rhshadrach/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/rhshadrach/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "b1bd4eda6a5e57199b1d9c1ac8564baa2cc5a944",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/commits/b1bd4eda6a5e57199b1d9c1ac8564baa2cc5a944",
+          "html_url": "https://github.com/pandas-dev/pandas/commit/b1bd4eda6a5e57199b1d9c1ac8564baa2cc5a944"
+        }
+      ]
+    },
+    {
+      "sha": "b87a4d58b174fca016311ffaded6e0428a1c8527",
+      "commit": {
+        "author": {
+          "name": "Richard Shadrach",
+          "date": "2026-12-13T18:30:02Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "date": "2026-12-13T18:30:02Z"
+        },
+        "message": "ENH: future.python_scalars for Series.combine (#72455)",
+        "tree": {
+          "sha": "bc074bc46edb9e89e9eeec62965a57ecb4397a8b",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/bc074bc46edb9e89e9eeec62965a57ecb4397a8b"
+        },
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/b87a4d58b174fca016311ffaded6e0428a1c8527",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHuQqCRC1aQ7uu5UhlAAAgsoQAEbMu7sTRHzWRCxvtaFsKeFg\naRnw4fyQBNd5JHUSQGraFlMxNL9ERNL8a91y0IgnVklEaHYX0fpxDecNSb8+TOCc\nqPy28w6PKjCavCzIHr1J53Kytyr26LWZ1VxigMhm/VYK36zNlqBcqsYlQg68TurT\nZT2RjfDkiWPemMQpcUyn+W3P0yuc9zPffyDMO1Gid0QRPt0lW+g0XY+VvmE5ghtW\nAbcZzJ0sZZw6/UvpUwJloOEV2h1cegO/0VpqtumKOnu2JsAaB2/VHcbqEwg0FoiO\ngQ5uK33xlkP5T3PEX53nOlcIusAfrXG/mJ81vwPGi+cs+XIuKFNo0T96h0NdBJe8\ngwUQ6SB/Mns3ORkLB52FggGcwgM6BFZQQcT2oMrRXQTIORa4MZosbN53ysncTagj\nLYT/T042cLQ7P8d10xmLYSYqhFDBxZsBnO8qUcK6jdoyOO8qTwEbeNDChPU343CL\nvilYiPQ2+NZFzU2xfDlAn5GUWI+De6uhzv5q/jkhohDEo8eDkVc6CHXiBWC5xamS\nU9p54m+XEfddduAbN/2HpOxfj/H6q1FEFmXh/gr7fPTGGIAEpWf3nIYOLkSBbwlw\nMEncSsyTtWNtTH0fL/mMCEr8+YUYcnoILjnoADSrw3rTQO7eQzc6Mf8HIYs5azhL\nW86/wyN/RFPPqL9AQZCS\n=IRVp\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree bc074bc46edb9e89e9eeec62965a57ecb4397a8b\nparent 1d66fbc43ad17ac08e46c443f4ce8abb552bf0e7\nauthor Richard Shadrach <<email>> 1797186602 -0500\ncommitter GitHub <<email>> 1797186602 -0800\n\nENH: future.python_scalars for Series.combine (#72455)",
+          "verified_at": "2026-12-13T18:30:03Z"
+        }
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/commits/b87a4d58b174fca016311ffaded6e0428a1c8527",
+      "html_url": "https://github.com/pandas-dev/pandas/commit/b87a4d58b174fca016311ffaded6e0428a1c8527",
+      "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/b87a4d58b174fca016311ffaded6e0428a1c8527/comments",
+      "author": {
+        "login": "rhshadrach",
+        "id": 45562402,
+        "url": "https://api.github.com/users/rhshadrach",
+        "html_url": "https://github.com/rhshadrach",
+        "followers_url": "https://api.github.com/users/rhshadrach/followers",
+        "following_url": "https://api.github.com/users/rhshadrach/following{/other_user}",
+        "gists_url": "https://api.github.com/users/rhshadrach/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/rhshadrach/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/rhshadrach/subscriptions",
+        "organizations_url": "https://api.github.com/users/rhshadrach/orgs",
+        "repos_url": "https://api.github.com/users/rhshadrach/repos",
+        "events_url": "https://api.github.com/users/rhshadrach/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/rhshadrach/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "1d66fbc43ad17ac08e46c443f4ce8abb552bf0e7",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/commits/1d66fbc43ad17ac08e46c443f4ce8abb552bf0e7",
+          "html_url": "https://github.com/pandas-dev/pandas/commit/1d66fbc43ad17ac08e46c443f4ce8abb552bf0e7"
+        }
+      ]
+    },
+    {
+      "sha": "22ff13eded5624aa8592b72b16c42be273a3fb93",
+      "commit": {
+        "author": {
+          "name": "Richard Shadrach",
+          "date": "2026-12-13T20:33:23Z"
+        },
+        "committer": {
+          "name": "GitHub",
+          "date": "2026-12-13T20:33:23Z"
+        },
+        "message": "PERF: Vectorize overflow check in tz_localize_to_utc (#72291)",
+        "tree": {
+          "sha": "52a6d77d2e5cfff85314bcf16f17a80920472b6f",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/52a6d77d2e5cfff85314bcf16f17a80920472b6f"
+        },
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/22ff13eded5624aa8592b72b16c42be273a3fb93",
+        "comment_count": 0,
+        "verification": {
+          "verified": true,
+          "reason": "valid",
+          "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHwETCRC1aQ7uu5UhlAAAGF0QACv7iJSvasnzoNTbptXJbeo6\nmT/InHQ5veBcq3wIUX9SqT/k1+gcEThGSx3V/NpzyWzBcPN9Jxe5CZvcrkI/sVpJ\nYR0qSmy160tdJsPfUgSwaW+QyW1pJwuCMRN629TRjHiHhN0i+UgNlFhc/wh31Wxi\nyGm/Ovrxwns0TRaTSbt0HUIEX7TXzEoBbjnnym0gWbLRxRTT/9A8CFJrDyjx33aC\np8kwL6nsnmNsODI6r2QvghDqGpdmPpy99Mjqo1HCI6bXZtJ9c1CJ2v8j7OerhGwx\nxQsK/jqPSwdrlkYuLugEQ61jiJfCSo3Tvp4tM7dckdGciHkVQ6UC7dMqC/qa2ElO\nIwb4wUupczeYxCaRCIa89RTMFWqM4aHEYljM4d8S6xLL4AfwQDkd9LQox0FZCrSo\nNihLN/WZ4O6lm08jHJ8n7dGhM0fjX4Znsa6GEGKWi4k/nGGNNaTC+A1FoYTiQApf\nJEsOvofhw4+5nv8HJYQ1TeoF0MBm26sKMggrGjeX/Km+0leH136Tni8uQKEv+i1f\nucrAEHGjnifepsRGrsQjQ5iMU3kIknJ+e9kbXacNHcrIeRid47yKxwi6qSJq/1Qe\naHqrnW3agxz1Ba+b4QHZxbcl96BFUmJ4UV5JnF/6UkvewTYkyIBFO0HmxS8woFeW\nVnQ2UiEYvsm3VDzanSys\n=ES1r\n-----END PGP SIGNATURE-----\n",
+          "payload": "tree 52a6d77d2e5cfff85314bcf16f17a80920472b6f\nparent b87a4d58b174fca016311ffaded6e0428a1c8527\nauthor Richard Shadrach <<email>> 1797194003 -0500\ncommitter GitHub <<email>> 1797194003 -0800\n\nPERF: Vectorize overflow check in tz_localize_to_utc (#72291)",
+          "verified_at": "2026-12-13T20:33:23Z"
+        }
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/commits/22ff13eded5624aa8592b72b16c42be273a3fb93",
+      "html_url": "https://github.com/pandas-dev/pandas/commit/22ff13eded5624aa8592b72b16c42be273a3fb93",
+      "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/22ff13eded5624aa8592b72b16c42be273a3fb93/comments",
+      "author": {
+        "login": "rhshadrach",
+        "id": 45562402,
+        "url": "https://api.github.com/users/rhshadrach",
+        "html_url": "https://github.com/rhshadrach",
+        "followers_url": "https://api.github.com/users/rhshadrach/followers",
+        "following_url": "https://api.github.com/users/rhshadrach/following{/other_user}",
+        "gists_url": "https://api.github.com/users/rhshadrach/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/rhshadrach/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/rhshadrach/subscriptions",
+        "organizations_url": "https://api.github.com/users/rhshadrach/orgs",
+        "repos_url": "https://api.github.com/users/rhshadrach/repos",
+        "events_url": "https://api.github.com/users/rhshadrach/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/rhshadrach/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "web-flow",
+        "id": 19864447,
+        "url": "https://api.github.com/users/web-flow",
+        "html_url": "https://github.com/web-flow",
+        "followers_url": "https://api.github.com/users/web-flow/followers",
+        "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+        "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+        "organizations_url": "https://api.github.com/users/web-flow/orgs",
+        "repos_url": "https://api.github.com/users/web-flow/repos",
+        "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/web-flow/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "b87a4d58b174fca016311ffaded6e0428a1c8527",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/commits/b87a4d58b174fca016311ffaded6e0428a1c8527",
+          "html_url": "https://github.com/pandas-dev/pandas/commit/b87a4d58b174fca016311ffaded6e0428a1c8527"
+        }
+      ]
+    },
+    {
+      "sha": "c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "commit": {
+        "author": {
+          "name": "Eruditi",
+          "date": "2026-12-14T14:10:45Z"
+        },
+        "committer": {
+          "name": "Eruditi",
+          "date": "2026-12-14T14:10:45Z"
+        },
+        "message": "BUG: count a NaN-last MultiIndex as lexsorted in _lexsort_depth\n\nNaN codes are -1, which compares smaller than every valid code, so\nsort_index leaving NaNs last made _lexsort_depth report 0 and .loc\nslicing raise UnsortedIndexError on an index that is in fact ordered\n(GH#73067). Treat a trailing run of NaN codes as sorted; leading NaNs\nalready compare smallest, and NaNs mixed into the middle stay unsorted.\n\nAdds regression tests for NaN-last, NaN-first and NaN-middle orderings.",
+        "tree": {
+          "sha": "2ad199b817080a788a8a0b768bff7706d6fcc601",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/git/trees/2ad199b817080a788a8a0b768bff7706d6fcc601"
+        },
+        "url": "https://api.github.com/repos/pandas-dev/pandas/git/commits/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+        "comment_count": 0,
+        "verification": {
+          "verified": false,
+          "reason": "unsigned",
+          "signature": null,
+          "payload": null,
+          "verified_at": null
+        }
+      },
+      "url": "https://api.github.com/repos/pandas-dev/pandas/commits/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "html_url": "https://github.com/pandas-dev/pandas/commit/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "comments_url": "https://api.github.com/repos/pandas-dev/pandas/commits/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/comments",
+      "author": {
+        "login": "Eruditi",
+        "id": 133208283,
+        "url": "https://api.github.com/users/Eruditi",
+        "html_url": "https://github.com/Eruditi",
+        "followers_url": "https://api.github.com/users/Eruditi/followers",
+        "following_url": "https://api.github.com/users/Eruditi/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Eruditi/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Eruditi/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Eruditi/subscriptions",
+        "organizations_url": "https://api.github.com/users/Eruditi/orgs",
+        "repos_url": "https://api.github.com/users/Eruditi/repos",
+        "events_url": "https://api.github.com/users/Eruditi/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Eruditi/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "committer": {
+        "login": "Eruditi",
+        "id": 133208283,
+        "url": "https://api.github.com/users/Eruditi",
+        "html_url": "https://github.com/Eruditi",
+        "followers_url": "https://api.github.com/users/Eruditi/followers",
+        "following_url": "https://api.github.com/users/Eruditi/following{/other_user}",
+        "gists_url": "https://api.github.com/users/Eruditi/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/Eruditi/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/Eruditi/subscriptions",
+        "organizations_url": "https://api.github.com/users/Eruditi/orgs",
+        "repos_url": "https://api.github.com/users/Eruditi/repos",
+        "events_url": "https://api.github.com/users/Eruditi/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/Eruditi/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "parents": [
+        {
+          "sha": "22ff13eded5624aa8592b72b16c42be273a3fb93",
+          "url": "https://api.github.com/repos/pandas-dev/pandas/commits/22ff13eded5624aa8592b72b16c42be273a3fb93",
+          "html_url": "https://github.com/pandas-dev/pandas/commit/22ff13eded5624aa8592b72b16c42be273a3fb93"
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "sha": "3aa31512c34c26e6e9d61e151924e88123b6b370",
+      "filename": "doc/source/whatsnew/v3.2.0.rst",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/doc%2Fsource%2Fwhatsnew%2Fv3.2.0.rst",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/doc%2Fsource%2Fwhatsnew%2Fv3.2.0.rst",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/doc%2Fsource%2Fwhatsnew%2Fv3.2.0.rst?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -206,6 +206,7 @@ Other deprecations\n - Deprecated passing the first argument of the file-writing methods (:meth:`DataFrame.to_csv`, :meth:`DataFrame.to_excel`, :meth:`DataFrame.to_html`, :meth:`DataFrame.to_parquet`, etc.) by keyword, e.g. ``df.to_csv(path_or_buf=...)``; pass it positionally instead. This argument is now named ``destination`` in all of them (:issue:`54616`)\n - Deprecated setting an out-of-bounds numpy scalar into an array of a numpy-nullable integer dtype. The value is currently stored altered to fit (``np.int64(-1)`` becomes ``255`` in ``UInt8``); in a future version this will raise, as it already does for a Python integer. Cast the array to a dtype that can hold the value first (:issue:`48867`)\n - Deprecated the :class:`DataFrame` constructor, :meth:`DataFrame.from_dict` with ``orient=\"index\"``, and :meth:`DataFrame.from_records` splitting a ``str`` or ``bytes`` row into its elements when the first row is list-like; in a future version this will raise ``TypeError``. Pass ``list(row)`` instead (:issue:`50461`)\n+- Deprecated the ``arg`` parameter of :meth:`.Resampler.transform`; pass ``func`` instead (:issue:`40112`)\n - Deprecated the ``cache_dates`` argument in :func:`read_csv`, :func:`read_table`, and :func:`read_fwf` (:issue:`68705`)\n - Deprecated the ``closed`` keyword in :func:`timedelta_range`; use ``inclusive`` instead, which also accepts ``\"neither\"``, as in :func:`date_range` (:issue:`40245`)\n - Deprecated the ``columns`` keyword in :meth:`Series.drop`, which was silently ignored; use ``index`` or ``labels`` instead (:issue:`39509`)\n@@ -238,6 +239,7 @@ Performance improvements\n - Performance improvement in :meth:`.DataFrameGroupBy.sum` and :meth:`.SeriesGroupBy.sum` with PyArrow-backed string data (:issue:`60861`)\n - Performance improvement in :meth:`DataFrame.astype` with a dict of dtypes (:issue:`63433`)\n - Performance improvement in :meth:`DataFrame.skew` and :meth:`DataFrame.kurt` with types different from ``float64`` (:issue:`66662`)\n+- Performance improvement in :meth:`DataFrame.stack` (:issue:`72640`)\n - Performance improvement in :meth:`DataFrame.to_csv` and ``astype(str)`` with timezone-aware datetime data (:issue:`44764`)\n - Performance improvement in :meth:`DataFrame.where` and :meth:`DataFrame.mask` when ``other`` is a :class:`DataFrame` whose columns have the same extension dtype, such as PyArrow-backed strings, categorical or interval data, which are no longer converted to an object array (:issue:`72120`)\n - Performance improvement in :meth:`DataFrameGroupBy.pct_change` and :meth:`SeriesGroupBy.pct_change` (:issue:`70972`)\n@@ -408,6 +410,7 @@ Missing\n - Bug in :meth:`DataFrame.mask`, :meth:`DataFrame.where`, :meth:`Series.mask`, and :meth:`Series.where` handling missing values in a nullable boolean ``cond`` inconsistently between the two methods and depending on ``inplace``; missing values are now treated as ``False``, as in boolean indexing (:issue:`35429`, :issue:`52955`, :issue:`56844`, :issue:`60729`)\n - Bug in :func:`array`, :meth:`Series.map`, :meth:`Index.insert`, the :class:`DataFrame` constructor and setting with enlargement with the ``future.distinguish_nan_and_na`` option enabled converting ``NaN`` to ``NA`` for nullable and PyArrow dtypes, or raising for :meth:`Series.map` on nullable integer data when every result is ``NaN`` (:issue:`71870`)\n - Bug in :meth:`Series.drop_duplicates`, :meth:`Series.unique`, :meth:`Series.value_counts`, :meth:`Series.isin` and related methods on ``object`` dtype treating NumPy NaN scalars such as ``np.float64(\"nan\")`` as distinct values (:issue:`16632`)\n+- Bug in :meth:`Series.dropna` accepting invalid ``how`` values instead of raising ``ValueError`` (:issue:`72530`)\n - Bug in :meth:`Series.eq`, :meth:`Series.ne`, :meth:`Series.lt`, :meth:`Series.le`, :meth:`Series.gt` and :meth:`Series.ge` on ``object`` data with a :class:`Series` or list-like ``other`` not treating ``None`` and ``pd.NA`` as missing, unlike the operators (:issue:`20442`)\n - Bug in :meth:`Series.map` and :meth:`Index.map` with the ``future.distinguish_nan_and_na`` option enabled turning ``None`` results and values missing from a dict or :class:`Series` mapper into ``NaN`` instead of ``NA`` for nullable and PyArrow dtypes (:issue:`71949`)\n - Bug in :meth:`Series.value_counts`, :meth:`Index.value_counts` and :meth:`.SeriesGroupBy.value_counts` with ``bins`` ignoring ``dropna=False``; missing values and values outside the bins are now counted in a ``NaN`` row (:issue:`25970`)\n@@ -614,7 +617,10 @@ Reshaping\n - Bug in :meth:`DataFrame.join` with a list of objects with unique indexes and ``how=\"left\"`` or ``how=\"right\"`` casting boolean columns to ``object`` and integer columns to ``float64`` when another joined object had index labels not in the result (:issue:`28269`)\n - Bug in :meth:`DataFrame.pivot` and :func:`pivot` with a list of ``values`` casting the pivoted columns to a common dtype, e.g. integers to ``float64`` or ``object`` (:issue:`43547`)\n - Bug in :meth:`DataFrame.pivot`, :meth:`DataFrame.pivot_table`, :meth:`DataFrame.unstack` and :meth:`Series.unstack` raising ``TypeError`` on complex data when the result has missing cells (:issue:`25221`)\n+- Bug in :meth:`DataFrame.stack` converting ``bool`` values to ``int64`` or ``float64`` when stacking them into the same column as integer or float values; the column is now ``object`` dtype (:issue:`72640`)\n+- Bug in :meth:`DataFrame.stack` where a :class:`DataFrame` with no rows could return ``object`` dtype instead of the dtype of the columns (:issue:`72640`)\n - Bug in :meth:`DataFrame.stack` where missing labels in the result's :class:`MultiIndex` could not be found by lookups such as ``.loc``; unstacking such a result now places the missing label first unless ``sort=False`` is passed (:issue:`40366`)\n+- Bug in :meth:`DataFrame.stack` with columns that are not a :class:`MultiIndex` returning ``object`` dtype when the columns have different extension dtypes, e.g. ``Int64`` and ``Float64``, instead of their common dtype (:issue:`72640`)\n - Bug in :meth:`DataFrame.unstack` and :meth:`Series.unstack` with ``sort=True`` not ordering the result rows and columns by the order of the levels when the levels have values that no row uses (:issue:`61245`)\n \n Sparse"
+    },
+    {
+      "sha": "3d062d02c7ba072367b80a4ee5691436e8adbad8",
+      "filename": "doc/sphinxext/pandas_website.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 4,
+      "changes": 6,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/doc%2Fsphinxext%2Fpandas_website.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/doc%2Fsphinxext%2Fpandas_website.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/doc%2Fsphinxext%2Fpandas_website.py?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -26,7 +26,6 @@\n import re\n import shutil\n import sys\n-import time\n from typing import (\n     TYPE_CHECKING,\n     Any,\n@@ -108,9 +107,8 @@ def blog_add_posts(context):\n         for feed_url in context[\"blog\"][\"feed\"]:\n             feed_data = feedparser.parse(feed_url)\n             for entry in feed_data.entries:\n-                published = datetime.datetime.fromtimestamp(\n-                    time.mktime(entry.published_parsed)\n-                )\n+                # feedparser normalizes dates to UTC; keep them naive like local posts.\n+                published = datetime.datetime(*entry.published_parsed[:6])\n                 summary = re.sub(tag_expr, \"\", entry.summary)\n                 posts.append(\n                     {"
+    },
+    {
+      "sha": "6b2ea69891906b3dc86d035c1091974708837191",
+      "filename": "doc/sphinxext/tests/test_pandas_website.py",
+      "status": "modified",
+      "additions": 51,
+      "deletions": 0,
+      "changes": 51,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/doc%2Fsphinxext%2Ftests%2Ftest_pandas_website.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/doc%2Fsphinxext%2Ftests%2Ftest_pandas_website.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/doc%2Fsphinxext%2Ftests%2Ftest_pandas_website.py?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -1,12 +1,14 @@\n import datetime\n import pathlib\n import sys\n+import time\n from types import SimpleNamespace\n from unittest.mock import (  # noqa: TID251\n     mock_open,\n     patch,\n )\n \n+import feedparser\n import pytest\n import requests\n \n@@ -170,6 +172,55 @@ def test_copy_static(tmp_path: pathlib.Path) -> None:\n     assert (output / \"static\" / \"img\" / \"books\" / \"book.gif\").read_bytes() == b\"book\"\n \n \n<email>(not hasattr(time, \"tzset\"), reason=\"requires time.tzset\")\n<email>(\"timezone\", [\"UTC\", \"EST5EDT\"])\n+def test_web_preprocessor_blog_feed_dates_are_utc(\n+    tmp_path: pathlib.Path, monkeypatch, timezone: str\n+) -> None:\n+    posts_path = tmp_path / \"blog\"\n+    posts_path.mkdir()\n+    (posts_path / \"local.md\").write_text(\n+        \"---\\ntitle: Local post\\ndate: 2024-07-20\\n---\\n# Local post\\n\",\n+        encoding=\"utf-8\",\n+    )\n+    feed = feedparser.parse(\n+        \"\"\"\\\n+<rss version=\"2.0\"><channel><title>Feed</title>\n+<item><title>Summer</title><link>https://example.com/summer</link>\n+<description>Summer post</description>\n+<pubDate>Fri, 19 Jul 2024 20:30:00 -0400</pubDate></item>\n+<item><title>Winter</title><link>https://example.com/winter</link>\n+<description>Winter post</description>\n+<pubDate>Sat, 20 Jan 2024 00:30:00 GMT</pubDate></item>\n+</channel></rss>\n+\"\"\"\n+    )\n+    context = {\n+        \"source_path\": tmp_path,\n+        \"blog\": {\n+            \"posts_path\": \"blog\",\n+            \"author\": \"pandas team\",\n+            \"feed_name\": \"pandas blog\",\n+            \"feed\": [\"https://example.com/feed\"],\n+            \"num_posts\": 10,\n+        },\n+    }\n+    try:\n+        with monkeypatch.context() as m:\n+            m.setenv(\"TZ\", timezone)\n+            time.tzset()\n+            m.setattr(feedparser, \"parse\", lambda url: feed)\n+            posts = Preprocessors.blog_add_posts(context)[\"blog\"][\"posts\"]\n+    finally:\n+        time.tzset()\n+\n+    assert [(post[\"title\"], post[\"published\"]) for post in posts] == [\n+        (\"Summer\", datetime.datetime(2024, 7, 20, 0, 30)),\n+        (\"Local post\", datetime.datetime(2024, 7, 20)),\n+        (\"Winter\", datetime.datetime(2024, 1, 20, 0, 30)),\n+    ]\n+\n+\n def test_legacy_heading_ids() -> None:\n     # ids of the headings in the pages previously generated with Python-Markdown,\n     # kept so links to sections of the website pages keep working"
+    },
+    {
+      "sha": "ed36c3bbd395353dcea2001bc401581ad4689963",
+      "filename": "pandas/_libs/tslibs/tzconversion.pyx",
+      "status": "modified",
+      "additions": 25,
+      "deletions": 8,
+      "changes": 33,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2F_libs%2Ftslibs%2Ftzconversion.pyx",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2F_libs%2Ftslibs%2Ftzconversion.pyx",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2F_libs%2Ftslibs%2Ftzconversion.pyx?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -24,6 +24,7 @@ from numpy cimport (\n     intp_t,\n     ndarray,\n     uint8_t,\n+    uint64_t,\n )\n \n cnp.import_array()\n@@ -306,7 +307,7 @@ timedelta-like}\n         Py_ssize_t i, n = vals.shape[0]\n         Py_ssize_t delta_idx_offset, delta_idx\n         int64_t v, left, right, val, new_local, remaining_mins\n-        int64_t first_delta, delta\n+        int64_t first_delta, delta, adj, w, shifted, out_of_bounds = 0\n         int64_t shift_delta = 0\n         ndarray[int64_t] result_a, result_b, dst_hours\n         int64_t[::1] result\n@@ -357,12 +358,9 @@ timedelta-like}\n \n     result = cnp.PyArray_EMPTY(vals.ndim, vals.shape, cnp.NPY_INT64, 0)\n \n-    # NB: both loops below shift via _shift_to_utc rather than a bare subtraction,\n-    #  matching the scalar tz_localize_to_utc_single; without it a wall time whose\n-    #  UTC instant is out of bounds wraps int64 silently.  Landing exactly on the\n-    #  NaT sentinel is out of bounds too, but _shift_to_utc cannot reject it there:\n-    #  the Timestamp(..., tz=) constructor shares that helper and relies on catching\n-    #  the sentinel downstream to keep its own error message.\n+    # _shift_to_utc raises on overflow but can return NPY_NAT, which is also out\n+    # of bounds. The check is not in _shift_to_utc because Timestamp(..., tz=)\n+    # relies on catching NPY_NAT later to keep its own error message.\n     if info.use_tzinfo_api:\n         for i in range(n):\n             v = vals[i]\n@@ -379,6 +377,23 @@ timedelta-like}\n \n     elif info.use_fixed:\n         delta = info.delta\n+        # Branch-free so the C compiler can vectorize.  out_of_bounds is negative\n+        #  if any (v - adj) - delta overflowed.  A result equal to NPY_NAT is also\n+        #  out of bounds but does not overflow; for delta > 0, using adj = 1 makes\n+        #  this case overflow too.  If out_of_bounds is negative, the loop below\n+        #  raises OutOfBoundsDatetime for the first out-of-bounds value.\n+        adj = delta > 0\n+        for i in range(n):\n+            v = vals[i]\n+            w = <int64_t>(<uint64_t>v - <uint64_t>adj)\n+            shifted = <int64_t>(<uint64_t>w - <uint64_t>delta)\n+            out_of_bounds |= (w ^ delta) & (w ^ shifted)\n+            result[i] = (\n+                NPY_NAT if v == NPY_NAT\n+                else <int64_t>(<uint64_t>shifted + <uint64_t>adj)\n+            )\n+        if out_of_bounds >= 0:\n+            return result.base  # to return underlying ndarray\n         for i in range(n):\n             v = vals[i]\n             if v == NPY_NAT:\n@@ -387,7 +402,9 @@ timedelta-like}\n                 result[i] = _shift_to_utc(v, delta, creso)\n                 if result[i] == NPY_NAT:\n                     raise_out_of_bounds(v, BS_UNDERFLOW, creso)\n-        return result.base  # to return underlying ndarray\n+        raise AssertionError(\n+            \"out_of_bounds flagged a value that _shift_to_utc accepts\"\n+        )\n \n     # Determine whether each date lies left of the DST transition (store in\n     # result_a) or right of the DST transition (store in result_b)"
+    },
+    {
+      "sha": "e4d3796d385cc2f3e3cb3ea7df53fa1605095927",
+      "filename": "pandas/core/indexes/multi.py",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 1,
+      "changes": 11,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Fcore%2Findexes%2Fmulti.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Fcore%2Findexes%2Fmulti.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2Fcore%2Findexes%2Fmulti.py?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -5286,7 +5286,16 @@ def _union_levels(levels: list[Index]) -> Index:\n \n def _lexsort_depth(codes: list[np.ndarray], nlevels: int) -> int:\n     \"\"\"Count depth (up to a maximum of `nlevels`) with which codes are lexsorted.\"\"\"\n-    int64_codes = [ensure_int64(level_codes) for level_codes in codes]\n+    # NaN codes are -1, which compares smaller than every valid code, so a NaN-last\n+    # ordering would read as unsorted; treat a trailing run of NaNs as sorted instead\n+    int64_codes = []\n+    for level_codes in codes:\n+        level_codes = ensure_int64(level_codes)\n+        if len(level_codes) and (nan_mask := level_codes == -1).any():\n+            first_nan = int(np.argmax(nan_mask))\n+            if first_nan == len(level_codes) - int(nan_mask.sum()):  # NaNs only trailing\n+                level_codes = np.where(nan_mask, np.int64(len(level_codes)), level_codes)\n+        int64_codes.append(level_codes)\n     for k in range(nlevels, 0, -1):\n         if libalgos.is_lexsorted(int64_codes[:k]):\n             return k"
+    },
+    {
+      "sha": "6901148a8c47ef3f63e2dc6110ccce7b40e70e63",
+      "filename": "pandas/core/internals/construction.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Fcore%2Finternals%2Fconstruction.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Fcore%2Finternals%2Fconstruction.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2Fcore%2Finternals%2Fconstruction.py?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -82,6 +82,7 @@\n     new_block_2d,\n )\n from pandas.core.internals.managers import (\n+    BlockManager,\n     create_block_manager_from_blocks,\n     create_block_manager_from_column_arrays,\n )\n@@ -113,7 +114,7 @@ def arrays_to_mgr(\n     dtype: DtypeObj | None = None,\n     verify_integrity: bool = True,\n     consolidate: bool = True,\n-) -> Manager:\n+) -> BlockManager:\n     \"\"\"\n     Segregate Series based on type and coerce into matrices.\n "
+    },
+    {
+      "sha": "37805c6ae103f079c406a2cdb00589b8dbf572e7",
+      "filename": "pandas/core/resample.py",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 3,
+      "changes": 18,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Fcore%2Fresample.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Fcore%2Fresample.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2Fcore%2Fresample.py?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -456,15 +456,15 @@ def aggregate(self, func=None, *args, **kwargs):\n     apply = aggregate\n \n     @final\n-    def transform(self, arg, *args, **kwargs):\n+    def transform(self, func=None, *args, **kwargs):\n         \"\"\"\n         Call function producing a like-indexed Series on each group.\n \n         Return a Series with the transformed values.\n \n         Parameters\n         ----------\n-        arg : function\n+        func : function\n             To apply to each group. Should return a Series with the same index.\n         *args, **kwargs\n             Additional arguments and keywords.\n@@ -495,8 +495,20 @@ def transform(self, arg, *args, **kwargs):\n         2018-01-01 01:00:00   NaN\n         Freq: h, dtype: float64\n         \"\"\"\n+        if func is None and \"arg\" in kwargs:\n+            func = kwargs.pop(\"arg\")\n+            warnings.warn(\n+                \"The parameter `arg` has been renamed to `func`, and it \"\n+                \"will stop being supported in a future version of pandas.\",\n+                Pandas4Warning,\n+                stacklevel=find_stack_level(),\n+            )\n+        if func is None:\n+            raise TypeError(\n+                \"Resampler.transform() missing 1 required positional argument: 'func'\"\n+            )\n         return self._selected_obj.groupby(self._timegrouper).transform(\n-            arg, *args, **kwargs\n+            func, *args, **kwargs\n         )\n \n     def _downsample(self, how, **kwargs):"
+    },
+    {
+      "sha": "5590cc47e691b20504aebb365246d742f3b1f35f",
+      "filename": "pandas/core/reshape/reshape.py",
+      "status": "modified",
+      "additions": 136,
+      "deletions": 120,
+      "changes": 256,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Fcore%2Freshape%2Freshape.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Fcore%2Freshape%2Freshape.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2Fcore%2Freshape%2Freshape.py?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -13,6 +13,7 @@\n from pandas._config.config import _global_config as config\n \n from pandas._libs import lib\n+from pandas._libs.internals import BlockPlacement\n import pandas._libs.reshape as libreshape\n from pandas.errors import (\n     Pandas4Warning,\n@@ -31,6 +32,7 @@\n     is_integer,\n     needs_i8_conversion,\n )\n+from pandas.core.dtypes.concat import concat_compat\n from pandas.core.dtypes.dtypes import ExtensionDtype\n from pandas.core.dtypes.missing import (\n     isna,\n@@ -51,7 +53,9 @@\n     MultiIndex,\n     default_index,\n )\n-from pandas.core.reshape.concat import concat\n+from pandas.core.internals.blocks import new_block_2d\n+from pandas.core.internals.construction import arrays_to_mgr\n+from pandas.core.internals.managers import BlockManager\n from pandas.core.series import Series\n from pandas.core.sorting import (\n     compress_group_index,\n@@ -1008,152 +1012,164 @@ def stack_v3(frame: DataFrame, level: list[int]) -> Series | DataFrame:\n         )\n     if not len(level):\n         return frame\n+    columns = frame.columns\n     set_levels = set(level)\n-    stack_cols = frame.columns._drop_level_numbers(\n-        [k for k in range(frame.columns.nlevels - 1, -1, -1) if k not in set_levels]\n+    stack_cols = columns._drop_level_numbers(\n+        [k for k in range(columns.nlevels - 1, -1, -1) if k not in set_levels]\n     )\n-\n-    result: Series | DataFrame\n-    if not isinstance(frame.columns, MultiIndex):\n-        # GH#58817 Fast path when we're stacking the columns of a non-MultiIndex.\n-        # When columns are homogeneous EAs, we pass through object\n-        # dtype but this is still slightly faster than the normal path.\n-        if len(frame.columns) > 0 and frame._is_homogeneous_type:\n-            dtype = frame._mgr.blocks[0].dtype\n-        else:\n-            dtype = None\n-        result = frame._constructor_sliced(\n-            frame._values.reshape(-1, order=\"F\"), dtype=dtype\n-        )\n+    stack_uniques = stack_cols.unique()\n+    n_stack = len(stack_uniques)\n+\n+    # Columns of the result; None when all levels are stacked and the result\n+    # is a Series.\n+    result_columns: Index | None\n+    if len(level) == columns.nlevels:\n+        result_columns = None\n+        result_column_codes = np.zeros(len(columns), dtype=np.intp)\n+        n_result_columns = 1\n     else:\n-        result = stack_reshape(frame, level, set_levels, stack_cols)\n-\n-    # Construct the correct MultiIndex by combining the frame's index and\n-    # stacked columns.\n-    ratio = 0 if frame.empty else len(result) // len(frame)\n+        remaining = columns._drop_level_numbers(sorted(level, reverse=True))\n+        result_columns = remaining.unique()\n+        result_column_codes = result_columns.get_indexer(remaining)\n+        n_result_columns = len(result_columns)\n+\n+    # positions[s, j] is the position in frame.columns of the column holding\n+    # stacked value s of result column j, or -1 if frame has no such column.\n+    positions = np.full((n_stack, n_result_columns), -1, dtype=np.intp)\n+    positions[stack_uniques.get_indexer(stack_cols), result_column_codes] = np.arange(\n+        len(columns), dtype=np.intp\n+    )\n \n-    index_levels: list[Index | np.ndarray] | FrozenList\n+    # Row r * n_stack + s of the result is row r of frame with stacked value s.\n+    len_df = len(frame)\n+    index_levels: list[Index | np.ndarray]\n     if isinstance(frame.index, MultiIndex):\n-        index_levels = frame.index.levels\n-        index_codes = list(np.tile(frame.index.codes, (1, ratio)))\n+        index_levels = list(frame.index.levels)\n+        index_codes = [np.repeat(codes, n_stack) for codes in frame.index.codes]\n     else:\n         codes, uniques = factorize(frame.index)\n         index_levels = [uniques]\n-        index_codes = list(np.tile(codes, (1, ratio)))\n+        index_codes = [np.repeat(codes, n_stack)]\n \n+    ordered_stack_uniques: Index\n+    column_levels: list[Index | np.ndarray]\n     if len(level) > 1:\n-        # Arrange columns in the order we want to take them, e.g. level=[2, 0, 1]\n-        sorter = np.argsort(level)\n-        assert isinstance(stack_cols, MultiIndex)\n-        ordered_stack_cols = stack_cols._reorder_ilevels(sorter)\n-    else:\n-        ordered_stack_cols = stack_cols  # type: ignore[assignment]\n-    ordered_stack_cols_unique = ordered_stack_cols.unique()\n-    if isinstance(ordered_stack_cols, MultiIndex):\n-        column_levels = ordered_stack_cols.levels\n-        column_codes = ordered_stack_cols.drop_duplicates().codes\n+        # Arrange levels in the order requested, e.g. level=[2, 0, 1]\n+        assert isinstance(stack_uniques, MultiIndex)\n+        ordered_stack_uniques = stack_uniques._reorder_ilevels(np.argsort(level))\n+        column_levels = list(ordered_stack_uniques.levels)\n+        column_codes = list(ordered_stack_uniques.codes)\n     else:\n-        codes, uniques = factorize(ordered_stack_cols_unique)\n+        codes, uniques = factorize(stack_uniques)\n         column_levels = [uniques]\n         column_codes = [codes]\n-\n-    # error: Incompatible types in assignment (expression has type \"list[ndarray[Any,\n-    # dtype[Any]]]\", variable has type \"FrozenList\")\n-    column_codes = [np.repeat(codes, len(frame)) for codes in column_codes]  # type: ignore[assignment]\n-    result.index = MultiIndex(\n+        ordered_stack_uniques = stack_uniques\n+    new_index = MultiIndex(\n         levels=index_levels + column_levels,\n-        codes=index_codes + column_codes,\n-        names=frame.index.names + list(ordered_stack_cols.names),\n+        codes=index_codes + [np.tile(codes, len_df) for codes in column_codes],\n+        names=frame.index.names + list(ordered_stack_uniques.names),\n         verify_integrity=False,\n     )\n \n-    # sort result, but faster than calling sort_index since we know the order we need\n-    len_df = len(frame)\n-    n_uniques = len(ordered_stack_cols_unique)\n-    indexer = np.arange(n_uniques)\n-    idxs = np.tile(len_df * indexer, len_df) + np.repeat(np.arange(len_df), n_uniques)\n-    result = result.take(idxs)\n-\n-    # Reshape/rename if needed and dropna\n-    if result.ndim == 2 and frame.columns.nlevels == len(level):\n-        if len(result.columns) == 0:\n-            result = Series(index=result.index)\n-        else:\n-            result = result.iloc[:, 0]\n-    if result.ndim == 1:\n+    mgr_columns = default_index(n_result_columns)\n+    mgr = _stack_take(frame, positions, mgr_columns, new_index)\n+    if result_columns is None:\n+        result = frame._constructor_sliced_from_mgr(mgr.iget(0), axes=[new_index])\n         result.name = None\n+        return result\n+    mgr.set_axis(0, result_columns)\n+    return frame._constructor_from_mgr(mgr, axes=mgr.axes)\n \n-    return result\n-\n-\n-def stack_reshape(\n-    frame: DataFrame, level: list[int], set_levels: set[int], stack_cols: Index\n-) -> Series | DataFrame:\n-    \"\"\"Reshape the data of a frame for stack.\n \n-    This function takes care of most of the work that stack needs to do. Caller\n-    will sort the result once the appropriate index is set.\n+def _stack_take(\n+    frame: DataFrame,\n+    positions: npt.NDArray[np.intp],\n+    columns: Index,\n+    index: MultiIndex,\n+) -> BlockManager:\n+    \"\"\"\n+    Gather the values of the stacked frame.\n \n     Parameters\n     ----------\n-    frame: DataFrame\n+    frame : DataFrame\n         DataFrame that is to be stacked.\n-    level: list of ints.\n-        Levels of the columns to stack.\n-    set_levels: set of ints.\n-        Same as level, but as a set.\n-    stack_cols: Index.\n-        Columns of the result when the DataFrame is stacked.\n+    positions : np.ndarray[intp] of shape (n_stack, n_result_columns)\n+        positions[s, j] is the position in frame.columns of the column feeding\n+        stacked value s of result column j, or -1 where that is missing.\n+    columns : Index\n+        Columns of the returned BlockManager.\n+    index : MultiIndex\n+        Index of the returned BlockManager, of length len(frame) * n_stack.\n \n     Returns\n     -------\n-    The data of behind the stacked DataFrame.\n+    BlockManager\n+        Row ``r * n_stack + s`` of column j holds row r of the frame column\n+        ``positions[s, j]``.\n     \"\"\"\n-    # non-MultIndex takes a fast path.\n-    assert isinstance(frame.columns, MultiIndex)\n-    # If we need to drop `level` from columns, it needs to be in descending order\n-    drop_levnums = sorted(level, reverse=True)\n-\n-    # Grab data for each unique index to be stacked\n-    buf = []\n-    for idx in stack_cols.unique():\n-        if len(frame.columns) == 1:\n-            data = frame.copy(deep=False)\n-        else:\n-            # Take the data from frame corresponding to this idx value\n-            if len(level) == 1:\n-                idx = (idx,)\n-            gen = iter(idx)\n-            column_indexer = tuple(\n-                next(gen) if k in set_levels else slice(None)\n-                for k in range(frame.columns.nlevels)\n-            )\n-            data = frame.loc[:, column_indexer]\n-\n-        if len(level) < frame.columns.nlevels:\n-            data.columns = data.columns._drop_level_numbers(drop_levnums)\n-        elif stack_cols.nlevels == 1:\n-            if data.ndim == 1:\n-                data.name = 0\n+    n_stack, n_result_columns = positions.shape\n+    len_df = len(frame)\n+    mgr = frame._mgr\n+    # With no rows, no value is missing even where a combination is.\n+    missing = (positions == -1).any(axis=0) & (len_df > 0)\n+\n+    if len(frame.columns) == 0:\n+        # Nothing to take from; the result has no rows.\n+        empty = frame._values\n+        assert isinstance(empty, np.ndarray)\n+        arrays: list[ArrayLike] = [\n+            np.empty(0, dtype=empty.dtype) for _ in range(n_result_columns)\n+        ]\n+        return arrays_to_mgr(arrays, columns, index, verify_integrity=False)\n+\n+    blk = mgr.blocks[0]\n+    if mgr.is_single_block and isinstance(blk.values, np.ndarray):\n+        # Take the rows of the block for each (j, s) pair, then interleave the\n+        # rows of the frame with the stacked values via a transpose. Only the\n+        # result columns with missing values need allow_fill, which may\n+        # change the dtype, so they get a block of their own.\n+        values = blk.values\n+        # Convert positions in frame.columns to rows of the block, keeping -1\n+        blk_positions = np.where(positions == -1, -1, mgr.blklocs[positions])\n+        blocks = []\n+        for allow_fill in (False, True):\n+            locs = np.flatnonzero(missing == allow_fill)\n+            if not len(locs):\n+                continue\n+            indexer = blk_positions[:, locs].T.ravel()\n+            if not allow_fill and lib.is_range_indexer(indexer, len(values)):\n+                taken = values\n             else:\n-                data.columns = default_index(len(data.columns))\n-        buf.append(data)\n-\n-    if len(buf) > 0 and not frame.empty:\n-        result = concat(buf, ignore_index=True)\n-    else:\n-        # input is empty\n-        if len(level) < frame.columns.nlevels:\n-            # concat column order may be different from dropping the levels\n-            new_columns = frame.columns._drop_level_numbers(drop_levnums).unique()\n+                taken = algos.take_nd(values, indexer, axis=0, allow_fill=allow_fill)\n+            new_values = (\n+                taken.reshape(len(locs), n_stack, len_df)\n+                .transpose(0, 2, 1)\n+                .reshape(len(locs), len_df * n_stack)\n+            )\n+            refs = blk.refs if np.may_share_memory(new_values, values) else None\n+            blocks.append(\n+                new_block_2d(new_values, placement=BlockPlacement(locs), refs=refs)\n+            )\n+        return BlockManager(tuple(blocks), [columns, index], verify_integrity=False)\n+\n+    # Result column j takes from the concatenation of the frame columns feeding\n+    # it, so that missing combinations do not affect its dtype. Row\n+    # r * n_stack + s comes from row r of the column for stacked value s, or\n+    # is missing when frame has no such column.\n+    rows = np.arange(len_df, dtype=np.intp)[:, None]\n+    interleave = (rows + len_df * np.arange(n_stack, dtype=np.intp)).ravel()\n+    arrays = []\n+    for j in range(n_result_columns):\n+        locs = positions[:, j]\n+        present = locs != -1\n+        stacked = concat_compat(\n+            [frame._ixs(loc, axis=1)._values for loc in locs[present]]\n+        )\n+        if missing[j]:\n+            offsets = (np.cumsum(present) - 1) * len_df\n+            indexer = np.where(present, offsets + rows, -1).ravel()\n         else:\n-            new_columns = [0]  # type: ignore[assignment]\n-        result = DataFrame(columns=new_columns, dtype=frame._values.dtype)\n-\n-    if len(level) < frame.columns.nlevels:\n-        # concat column order may be different from dropping the levels\n-        desired_columns = frame.columns._drop_level_numbers(drop_levnums).unique()\n-        if not result.columns.equals(desired_columns):\n-            result = result[desired_columns]\n-\n-    return result\n+            indexer = interleave\n+        arrays.append(algos.take_nd(stacked, indexer, allow_fill=bool(missing[j])))\n+    return arrays_to_mgr(arrays, columns, index, verify_integrity=False)"
+    },
+    {
+      "sha": "98df88bfc476e5d690491ee51c2cdc605852bf83",
+      "filename": "pandas/core/series.py",
+      "status": "modified",
+      "additions": 16,
+      "deletions": 6,
+      "changes": 22,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Fcore%2Fseries.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Fcore%2Fseries.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2Fcore%2Fseries.py?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -3913,7 +3913,14 @@ def combine(\n         dtype: int64\n         \"\"\"\n         if fill_value is None:\n-            fill_value = na_value_for_dtype(self.dtype, compat=False)\n+            fill_value = maybe_unbox_numpy_scalar(\n+                na_value_for_dtype(self.dtype, compat=False)\n+            )\n+\n+        def values_for_func(obj: Series) -> ArrayLike:\n+            if using_python_scalars():\n+                return np.asarray(obj, dtype=object)\n+            return obj._values\n \n         if isinstance(other, Series):\n             if (\n@@ -3937,8 +3944,8 @@ def combine(\n                 rindexer = other.index._pairwise_indexer(new_index).tolist()\n             new_name = ops.get_op_result_name(self, other)\n             new_values = np.empty(len(new_index), dtype=object)\n-            lvalues = self._values\n-            rvalues = other._values\n+            lvalues = values_for_func(self)\n+            rvalues = values_for_func(other)\n             with np.errstate(all=\"ignore\"):\n                 for i, (li, ri) in enumerate(zip(lindexer, rindexer, strict=True)):\n                     lv = lvalues[li] if li != -1 else fill_value\n@@ -3950,7 +3957,7 @@ def combine(\n             new_index = self.index\n             new_values = np.empty(len(new_index), dtype=object)\n             with np.errstate(all=\"ignore\"):\n-                new_values[:] = [func(lv, other) for lv in self._values]\n+                new_values[:] = [func(lv, other) for lv in values_for_func(self)]\n             new_name = self.name\n \n         res_values = self.array._cast_pointwise_result(new_values)\n@@ -7219,8 +7226,8 @@ def dropna(\n                 <https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace>`__\n                 for more details.\n \n-        how : str, optional\n-            Not in use. Kept for compatibility.\n+        how : {'any', 'all', None}, default None\n+            Kept for DataFrame compatibility. All three choices behave identically.\n         ignore_index : bool, default ``False``\n             If ``True``, the resulting axis will be labeled 0, 1, \u2026, n - 1.\n \n@@ -7279,6 +7286,9 @@ def dropna(\n         # Validate the axis parameter\n         self._get_axis_number(axis or 0)\n \n+        if how is not None and (not isinstance(how, str) or how not in (\"any\", \"all\")):\n+            raise ValueError(f\"how must be None, 'any', or 'all', got {how!r}\")\n+\n         if self._can_hold_na:\n             result = remove_na_arraylike(self)\n         elif not inplace:"
+    },
+    {
+      "sha": "1e888ee7e58e2a4cf50038f827fc2b8364a016ef",
+      "filename": "pandas/meson.build",
+      "status": "modified",
+      "additions": 0,
+      "deletions": 2,
+      "changes": 2,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Fmeson.build",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Fmeson.build",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2Fmeson.build?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -1,7 +1,5 @@\n inc_pd = include_directories('_libs/include')\n \n-fs.copyfile('__init__.py')\n-\n subdir('_libs')\n \n subdirs_list = ["
+    },
+    {
+      "sha": "574c6e6432af905a10b3a7a3e2355f999b23e233",
+      "filename": "pandas/tests/arithmetic/test_numeric.py",
+      "status": "modified",
+      "additions": 10,
+      "deletions": 1,
+      "changes": 11,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Farithmetic%2Ftest_numeric.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Farithmetic%2Ftest_numeric.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2Ftests%2Farithmetic%2Ftest_numeric.py?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -67,7 +67,16 @@ def compare_op(series, other, op):\n     right = np.abs(other) if op in (ops.rpow, operator.pow) else other\n \n     cython_or_numpy = op(left, right)\n-    python = left.combine(right, op)\n+\n+    name = ops.get_op_result_name(left, right)\n+    if isinstance(right, pd.Series):\n+        left, right = left.align(right)\n+        rvalues = right._values\n+    else:\n+        rvalues = [right] * len(left)\n+    with np.errstate(all=\"ignore\"):\n+        values = [op(a, b) for a, b in zip(left._values, rvalues, strict=True)]\n+    python = pd.Series(values, index=left.index, name=name)\n     if isinstance(other, pd.Series) and not other.index.equals(series.index):\n         python.index = python.index._with_freq(None)\n     tm.assert_series_equal(cython_or_numpy, python)"
+    },
+    {
+      "sha": "1275e8070c1e125e59eba8ae9bee1673787919d8",
+      "filename": "pandas/tests/copy_view/test_methods.py",
+      "status": "modified",
+      "additions": 13,
+      "deletions": 0,
+      "changes": 13,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Fcopy_view%2Ftest_methods.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Fcopy_view%2Ftest_methods.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2Ftests%2Fcopy_view%2Ftest_methods.py?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -1566,6 +1566,19 @@ def test_transpose_ea_single_column():\n     assert not np.shares_memory(get_array(df, \"a\"), get_array(result, 0))\n \n \n<email>(\"data\", [[[1, 2, 3]], [[1], [2], [3]]])\n+def test_stack_shares_memory(data):\n+    # GH#72640 stacking a single row or column of a single ndarray block gives a view\n+    df = pd.DataFrame(data)\n+    df_orig = df.copy()\n+    result = df.stack()\n+    assert np.shares_memory(result._values, df._mgr.blocks[0].values)\n+\n+    result.iloc[0] = 100\n+    assert not np.shares_memory(result._values, df._mgr.blocks[0].values)\n+    tm.assert_frame_equal(df, df_orig)\n+\n+\n def test_unstack_multiblock():\n     # GH#65107 the zero-copy fast path for a sorted MultiIndex returns a view\n     #  of the source for non-consolidated (multi-block) frames; ensure CoW"
+    },
+    {
+      "sha": "729148bed6fb590c5c353c7df9809b7047b57788",
+      "filename": "pandas/tests/extension/base/ops.py",
+      "status": "modified",
+      "additions": 15,
+      "deletions": 6,
+      "changes": 21,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Fextension%2Fbase%2Fops.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Fextension%2Fbase%2Fops.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2Ftests%2Fextension%2Fbase%2Fops.py?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -76,10 +76,19 @@ def _combine(self, obj, other, op):\n         if isinstance(obj, pd.DataFrame):\n             if len(obj.columns) != 1:\n                 raise NotImplementedError\n-            expected = obj.iloc[:, 0].combine(other, op).to_frame()\n+            return self._combine(obj.iloc[:, 0], other, op).to_frame()\n+\n+        name = ops.get_op_result_name(obj, other)\n+        if isinstance(other, pd.Series):\n+            obj, other = obj.align(other)\n+            rvalues = other._values\n         else:\n-            expected = obj.combine(other, op)\n-        return expected\n+            rvalues = [other] * len(obj)\n+        values = np.empty(len(obj), dtype=object)\n+        with np.errstate(all=\"ignore\"):\n+            values[:] = [op(a, b) for a, b in zip(obj._values, rvalues, strict=True)]\n+        result = obj.array._cast_pointwise_result(values)\n+        return pd.Series(result, index=obj.index, name=name)\n \n     # see comment on check_opname\n     @final\n@@ -253,7 +262,7 @@ def _compare_other(self, ser: pd.Series, data, op, other):\n         if op.__name__ in [\"eq\", \"ne\"]:\n             # comparison should match point-wise comparisons\n             result = op(ser, other)\n-            expected = ser.combine(other, op)\n+            expected = self._combine(ser, other, op)\n             expected = self._cast_pointwise_result(op.__name__, ser, other, expected)\n             tm.assert_series_equal(result, expected)\n             self._check_frame_op_axis0(ser, other, op.__name__, result)\n@@ -269,7 +278,7 @@ def _compare_other(self, ser: pd.Series, data, op, other):\n \n             if exc_type is None:\n                 # Didn't error, then should match pointwise behavior\n-                expected = ser.combine(other, op)\n+                expected = self._combine(ser, other, op)\n                 expected = self._cast_pointwise_result(\n                     op.__name__, ser, other, expected\n                 )\n@@ -279,7 +288,7 @@ def _compare_other(self, ser: pd.Series, data, op, other):\n                 self._check_frame_op_axis0(ser, other, op.__name__, result)\n             else:\n                 with pytest.raises(exc_type):\n-                    ser.combine(other, op)\n+                    self._combine(ser, other, op)\n \n     def test_compare_scalar(self, data, comparison_op):\n         ser = pd.Series(data)"
+    },
+    {
+      "sha": "a599f632ced9e27a2ea02f4e0945a47442f7af7c",
+      "filename": "pandas/tests/extension/base/reshaping.py",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 9,
+      "changes": 10,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Fextension%2Fbase%2Freshaping.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Fextension%2Fbase%2Freshaping.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2Ftests%2Fextension%2Fbase%2Freshaping.py?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -3,8 +3,6 @@\n import numpy as np\n import pytest\n \n-from pandas.core.dtypes.dtypes import NumpyEADtype\n-\n import pandas as pd\n import pandas._testing as tm\n from pandas.api.extensions import ExtensionArray\n@@ -274,13 +272,7 @@ def test_stack(self, data, columns, future_stack):\n         expected = expected.astype(object)\n \n         if isinstance(expected, pd.Series):\n-            if future_stack and isinstance(data.dtype, NumpyEADtype):\n-                # GH#58817 future_stack=True constructs the result specifying the dtype\n-                # using the dtype of the input; we thus get the underlying\n-                # NumPy dtype as the result instead of the NumpyExtensionArray\n-                assert result.dtype == df.iloc[:, 0].to_numpy().dtype\n-            else:\n-                assert result.dtype == df.iloc[:, 0].dtype\n+            assert result.dtype == df.iloc[:, 0].dtype\n         else:\n             assert all(result.dtypes == df.iloc[:, 0].dtype)\n "
+    },
+    {
+      "sha": "42691c065de2f1c9a91901596a2f6c00257acfbd",
+      "filename": "pandas/tests/extension/test_masked.py",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 0,
+      "changes": 18,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Fextension%2Ftest_masked.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Fextension%2Ftest_masked.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2Ftests%2Fextension%2Ftest_masked.py?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -154,6 +154,24 @@ def data_for_grouping(dtype):\n class TestMaskedArrays(base.ExtensionTests):\n     _combine_le_expected_dtype = \"boolean\"\n \n+    def _construct_for_combine_add(self, left, right):\n+        if not pd.options.future.python_scalars:\n+            return super()._construct_for_combine_add(left, right)\n+\n+        # Series.combine passes Python scalars, so as with pyarrow, the addition\n+        # is not dtype-preserving when it overflows or adds booleans\n+        dtype = left.dtype\n+        if dtype.kind == \"b\" or (dtype == \"Int8\" and isinstance(right, type(left))):\n+            dtype = Int64Dtype()\n+\n+        if isinstance(right, type(left)):\n+            values = [\n+                a + b for (a, b) in zip(left.tolist(), right.tolist(), strict=True)\n+            ]\n+        else:\n+            values = [a + right for a in left.tolist()]\n+        return pd.array(values, dtype=dtype)\n+\n     @pytest.fixture(autouse=True)\n     def skip_if_doesnt_support_2d(self, dtype, request):\n         # Override the fixture so that we run these tests."
+    },
+    {
+      "sha": "f4f5824bb8bd36f6e9b94696b8f70f2b3a387ddd",
+      "filename": "pandas/tests/extension/test_numpy.py",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 0,
+      "changes": 11,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Fextension%2Ftest_numpy.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Fextension%2Ftest_numpy.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2Ftests%2Fextension%2Ftest_numpy.py?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -173,6 +173,17 @@ def skip_numpy_object(dtype, request):\n \n \n class TestNumpyExtensionArray(base.ExtensionTests):\n+    def test_combine_le(self, data_repeated, dtype, using_python_scalars):\n+        if using_python_scalars and dtype.kind == \"c\":\n+            # Series.combine passes Python complex values, which are not ordered\n+            orig_data1, orig_data2 = data_repeated(2)\n+            s1 = pd.Series(orig_data1)\n+            s2 = pd.Series(orig_data2)\n+            with pytest.raises(TypeError, match=\"'<=' not supported\"):\n+                s1.combine(s2, lambda x1, x2: x1 <= x2)\n+        else:\n+            super().test_combine_le(data_repeated)\n+\n     @pytest.mark.skip(reason=\"We don't register our dtype\")\n     # We don't want to register. This test should probably be split in two.\n     def test_from_dtype(self, data):"
+    },
+    {
+      "sha": "5375d845eeeaec68fcff9c9eefbc1eb813af9d6c",
+      "filename": "pandas/tests/frame/test_stack_unstack.py",
+      "status": "modified",
+      "additions": 46,
+      "deletions": 0,
+      "changes": 46,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Fframe%2Ftest_stack_unstack.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Fframe%2Ftest_stack_unstack.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2Ftests%2Fframe%2Ftest_stack_unstack.py?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -3167,6 +3167,52 @@ def test_stack_na_label_lookup(na_in, labels):\n     tm.assert_index_equal(unstacked.columns, labels.take([1, 0, 2]))\n \n \n+def test_stack_mixed_extension_dtypes():\n+    # GH#72640 the result has the common dtype of the columns, not object\n+    df = pd.DataFrame(\n+        {\n+            \"a\": pd.array([1, 2], dtype=\"Int64\"),\n+            \"b\": pd.array([1.5, None], dtype=\"Float64\"),\n+        }\n+    )\n+    result = df.stack()\n+    expected = pd.Series(\n+        pd.array([1.0, 1.5, 2.0, None], dtype=\"Float64\"),\n+        index=pd.MultiIndex.from_product([[0, 1], [\"a\", \"b\"]]),\n+    )\n+    tm.assert_series_equal(result, expected)\n+\n+\n<email>(\n+    \"dtype\", [\"int64\", \"Int64\", \"category\", \"datetime64[ns, UTC]\", \"str\"]\n+)\n+def test_stack_empty_frame_keeps_dtype(dtype):\n+    # GH#72640 no rows, so nothing is missing and the dtype stays\n+    columns = pd.MultiIndex.from_tuples([(\"A\", \"x\"), (\"B\", \"x\"), (\"B\", \"y\")])\n+    df = pd.DataFrame({col: pd.Series([], dtype=dtype) for col in columns})\n+    result = df.stack(0)\n+    expected = pd.DataFrame(\n+        {\"x\": pd.Series([], dtype=dtype), \"y\": pd.Series([], dtype=dtype)},\n+        index=pd.MultiIndex(\n+            levels=[pd.RangeIndex(0), pd.Index([\"A\", \"B\"])], codes=[[], []]\n+        ),\n+    )\n+    tm.assert_frame_equal(result, expected)\n+\n+\n<email>(\"other\", [1, 1.5])\n+def test_stack_bool_with_numeric(other):\n+    # GH#72640 bool values are not converted to numbers\n+    columns = pd.MultiIndex.from_tuples([(\"A\", \"x\"), (\"B\", \"x\")])\n+    df = pd.DataFrame([[other, True]], columns=columns)\n+    result = df.stack(0)\n+    expected = pd.DataFrame(\n+        {\"x\": np.array([other, True], dtype=object)},\n+        index=pd.MultiIndex.from_tuples([(0, \"A\"), (0, \"B\")]),\n+    )\n+    tm.assert_frame_equal(result, expected)\n+\n+\n def test_unstack_sort_unused_level_values():\n     # GH#61245 sort=True orders rows and columns by level order even when the\n     #  levels have values that no row uses"
+    },
+    {
+      "sha": "0255fcb492e5c4323257390db4486b474284f062",
+      "filename": "pandas/tests/indexes/multi/test_lexsort.py",
+      "status": "modified",
+      "additions": 44,
+      "deletions": 0,
+      "changes": 44,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Findexes%2Fmulti%2Ftest_lexsort.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Findexes%2Fmulti%2Ftest_lexsort.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2Ftests%2Findexes%2Fmulti%2Ftest_lexsort.py?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -1,3 +1,4 @@\n+import numpy as np\n import pandas as pd\n \n \n@@ -44,3 +45,46 @@ def test_lexsort_depth(self):\n             levels=levels, codes=[[0, 0, 1, 0, 1, 1], [0, 1, 0, 2, 2, 1]], sortorder=0\n         )\n         assert index._lexsort_depth == 0\n+\n+\n+class TestLexsortDepthNaN:\n+    def test_lexsort_depth_nan_last(self):\n+        # GH#73067: NaN codes are -1, which compares smaller than every valid\n+        # code, so a NaN-last ordering read as unsorted\n+        df = pd.DataFrame(\n+            {\n+                \"a\": pd.Series([\"LBR\", None, \"FRA\", \"LBR\"]),\n+                \"b\": [\"9\", \"9\", \"9\", \"9\"],\n+                \"c\": [2027, 2028, 2029, 2030],\n+                \"v\": [100, 200, 300, 400],\n+            }\n+        ).set_index([\"a\", \"b\", \"c\"]).sort_index()\n+        assert df.index._lexsort_depth == 3\n+        # slicing on the last level must not raise once the index is lexsorted\n+        result = df.loc[(\"LBR\", \"9\", slice(2027, 2030)), \"v\"]\n+        # the NaN row also falls inside the slice, so it comes back too\n+        expected = pd.Series(\n+            [100, 400, 200],\n+            name=\"v\",\n+            index=pd.MultiIndex.from_tuples(\n+                [(\"LBR\", \"9\", 2027), (\"LBR\", \"9\", 2030), (np.nan, \"9\", 2028)],\n+                names=[\"a\", \"b\", \"c\"],\n+            ),\n+        )\n+        pd.testing.assert_series_equal(result, expected)\n+\n+    def test_lexsort_depth_nan_first(self):\n+        # leading NaNs already compare smallest, so they need no adjustment\n+        df = pd.DataFrame(\n+            {\n+                \"a\": pd.Series([None, \"FRA\", \"LBR\", \"LBR\"]),\n+                \"b\": [\"9\", \"9\", \"9\", \"9\"],\n+                \"c\": [2027, 2028, 2029, 2030],\n+            }\n+        ).set_index([\"a\", \"b\", \"c\"]).sort_index(na_position=\"first\")\n+        assert df.index._lexsort_depth == 3\n+\n+    def test_lexsort_depth_nan_middle_unsorted(self):\n+        # NaNs mixed into the middle stay unsorted\n+        index = pd.MultiIndex.from_tuples([(\"x\", 1), (None, 2), (\"x\", 0)])\n+        assert index._lexsort_depth == 0"
+    },
+    {
+      "sha": "ddf260c601666dd6a8c9e65b6ba9a6f400c364d9",
+      "filename": "pandas/tests/resample/test_resample_api.py",
+      "status": "modified",
+      "additions": 26,
+      "deletions": 0,
+      "changes": 26,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Fresample%2Ftest_resample_api.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Fresample%2Ftest_resample_api.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2Ftests%2Fresample%2Ftest_resample_api.py?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -348,6 +348,32 @@ def test_transform_frame(on):\n     tm.assert_frame_equal(result, expected)\n \n \n+def test_transform_arg_deprecated(_test_series):\n+    # GH#40112\n+    r = _test_series.resample(\"20min\")\n+    expected = r.transform(func=\"mean\")\n+    with tm.assert_produces_warning(\n+        Pandas4Warning, match=\"`arg` has been renamed to `func`\"\n+    ):\n+        result = r.transform(arg=\"mean\")\n+    tm.assert_series_equal(result, expected)\n+\n+\n+def test_transform_arg_passed_to_func(_test_series):\n+    # GH#40112 with func given, `arg` is a keyword for the UDF\n+    r = _test_series.resample(\"20min\")\n+    result = r.transform(lambda x, arg: x + arg, arg=10)\n+    tm.assert_series_equal(result, _test_series + 10)\n+\n+\n<email>(\"kwargs\", [{}, {\"func\": None}])\n+def test_transform_func_required(_test_series, kwargs):\n+    r = _test_series.resample(\"20min\")\n+    msg = \"missing 1 required positional argument: 'func'\"\n+    with pytest.raises(TypeError, match=msg):\n+        r.transform(**kwargs)\n+\n+\n @pytest.mark.parametrize(\n     \"func\",\n     ["
+    },
+    {
+      "sha": "7362a5ec4399aff03cc31c09fa36bf7a20499215",
+      "filename": "pandas/tests/series/methods/test_combine.py",
+      "status": "modified",
+      "additions": 54,
+      "deletions": 4,
+      "changes": 58,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Fseries%2Fmethods%2Ftest_combine.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Fseries%2Fmethods%2Ftest_combine.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2Ftests%2Fseries%2Fmethods%2Ftest_combine.py?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -1,3 +1,4 @@\n+import numpy as np\n import pytest\n \n import pandas as pd\n@@ -27,14 +28,18 @@ def test_combine_fill_value_with_integer_index_key(self):\n         )\n         tm.assert_series_equal(result, expected)\n \n-    def test_combine_series(self):\n+    def test_combine_series(self, using_python_scalars):\n         # GH#31899\n         s1 = pd.Series([91, pd.NA, 94], dtype=\"Int8\")\n         s2 = pd.Series([91, pd.NA, 11], dtype=\"Int8\")\n         result = s1.combine(s2, lambda x, y: x + y)\n-        expected = pd.Series(\n-            [-74, pd.NA, 105], dtype=\"Int8\"\n-        )  # dtype should be preserved\n+        if using_python_scalars:\n+            # adding Python ints does not overflow\n+            expected = pd.Series([182, pd.NA, 105], dtype=\"Int64\")\n+        else:\n+            expected = pd.Series(\n+                [-74, pd.NA, 105], dtype=\"Int8\"\n+            )  # dtype should be preserved\n         tm.assert_series_equal(result, expected)\n \n     def test_combine_non_unique_index(self):\n@@ -145,3 +150,48 @@ def test_combine_multiindex_different_nlevels_raises(self):\n         msg = \"different numbers of levels: 3 and 2\"\n         with pytest.raises(ValueError, match=msg):\n             right.combine(left, lambda x, y: x + y)\n+\n+    @pytest.mark.parametrize(\n+        \"dtype, python_type\",\n+        [\n+            (\"int64\", int),\n+            (\"float64\", float),\n+            (\"bool\", bool),\n+            (\"Int64\", int),\n+            (\"Sparse[int64]\", int),\n+            (\"longdouble\", np.longdouble),\n+        ],\n+    )\n+    @pytest.mark.parametrize(\"other_is_series\", [True, False])\n+    def test_combine_python_scalars(\n+        self, dtype, python_type, other_is_series, using_python_scalars\n+    ):\n+        # GH#64266\n+        ser = pd.Series([1, 0], dtype=dtype)\n+        other = ser if other_is_series else python_type(1)\n+        args = []\n+        result = ser.combine(other, lambda x, y: args.extend([x, y]) or x)\n+        tm.assert_series_equal(result, ser)\n+        if using_python_scalars:\n+            assert [type(x) for x in args] == [python_type] * 4\n+\n+    def test_combine_python_scalars_default_fill_value(self, using_python_scalars):\n+        # GH#64266\n+        left = pd.Series(pd.to_datetime([\"2020-01-01\"]), index=[0])\n+        right = pd.Series(pd.to_datetime([\"2021-01-01\"]), index=[1])\n+        args = []\n+        left.combine(right, lambda x, y: args.append((x, y)) or x)\n+        if using_python_scalars:\n+            assert args[0][1] is pd.NaT\n+            assert args[1][0] is pd.NaT\n+        else:\n+            assert isinstance(args[0][1], np.datetime64)\n+\n+    def test_combine_object_dtype_preserves_numpy_scalars(self):\n+        # GH#64266\n+        val = np.int8(1)\n+        ser = pd.Series([val], dtype=object)\n+        args = []\n+        ser.combine(ser, lambda x, y: args.extend([x, y]) or x)\n+        ser.combine(2, lambda x, y: args.append(x) or x)\n+        assert all(arg is val for arg in args)"
+    },
+    {
+      "sha": "006e88ca4ac5ba930220d775f63b8e3e0862fafc",
+      "filename": "pandas/tests/series/methods/test_dropna.py",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 0,
+      "changes": 8,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Fseries%2Fmethods%2Ftest_dropna.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/pandas%2Ftests%2Fseries%2Fmethods%2Ftest_dropna.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/pandas%2Ftests%2Fseries%2Fmethods%2Ftest_dropna.py?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -48,6 +48,14 @@ def test_dropna_no_nan(self):\n             assert return_value is None\n             tm.assert_series_equal(s2, ser)\n \n+    @pytest.mark.parametrize(\n+        \"data, how\", [([1.0, np.nan], \"ANY\"), ([], pd.NA), ([1], np.array([\"any\"]))]\n+    )\n+    def test_dropna_invalid_how(self, data, how):\n+        # GH#72530\n+        with pytest.raises(ValueError, match=\"how must be None, 'any', or 'all'\"):\n+            pd.Series(data).dropna(how=how)\n+\n     def test_dropna_intervals(self):\n         ser = pd.Series(\n             [np.nan, 1, 2, 3],"
+    },
+    {
+      "sha": "c1e7aea3e83a075affcb974a15f39f72b4b35c1f",
+      "filename": "scripts/sort_whatsnew_note.py",
+      "status": "modified",
+      "additions": 5,
+      "deletions": 5,
+      "changes": 10,
+      "blob_url": "https://github.com/pandas-dev/pandas/blob/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/scripts%2Fsort_whatsnew_note.py",
+      "raw_url": "https://github.com/pandas-dev/pandas/raw/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c/scripts%2Fsort_whatsnew_note.py",
+      "contents_url": "https://api.github.com/repos/pandas-dev/pandas/contents/scripts%2Fsort_whatsnew_note.py?ref=c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "patch": "@@ -1,5 +1,5 @@\n \"\"\"\n-Sort whatsnew note blocks by issue number.\n+Sort whatsnew note blocks alphabetically.\n \n NOTE: this assumes that each entry is on its own line, and ends with an issue number.\n If that's not the case, then an entry might not get sorted. However, virtually all\n@@ -8,13 +8,13 @@\n \n For example:\n \n-- Fixed bug in resample (:issue:`321`)\n-- Fixed bug in groupby (:issue:`123`)\n+- Fixed bug in resample (:issue:`123`)\n+- Fixed bug in groupby (:issue:`321`)\n \n would become\n \n-- Fixed bug in groupby (:issue:`123`)\n-- Fixed bug in resample (:issue:`321`)\n+- Fixed bug in groupby (:issue:`321`)\n+- Fixed bug in resample (:issue:`123`)\n \n The motivation is to reduce merge conflicts by reducing the chances that multiple\n contributors will edit the same line of code."
+    }
+  ]
+}

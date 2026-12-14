@@ -1,0 +1,73 @@
+{
+  "repo": "thatpratik/ai-helpdesk",
+  "run": {
+    "id": 49418971999,
+    "name": "CI",
+    "workflow_id": 454355405,
+    "branch": "demo/ci-red-parse-category",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "head_sha": "68aea032732cacd52f6562ab2891214b641a48ca",
+    "commit_title": "Simplify category parsing",
+    "run_attempt": 1,
+    "created_at": "2026-12-14T23:24:21Z",
+    "url": "https://github.com/thatpratik/ai-helpdesk/actions/runs/49418971999"
+  },
+  "failed_job_count": 1,
+  "failure_groups": [
+    {
+      "step": "Run server unit tests",
+      "error_signature": "parseCategory accepts a known category with whitespace and case noise",
+      "job_count": 1,
+      "logs_read": 1,
+      "jobs": [
+        "server-tests"
+      ],
+      "example_job_id": 152114026356
+    }
+  ],
+  "failed_jobs": [
+    {
+      "id": 152114026356,
+      "name": "server-tests",
+      "conclusion": "failure",
+      "failed_steps": [
+        {
+          "number": 5,
+          "name": "Run server unit tests",
+          "conclusion": "failure"
+        }
+      ],
+      "url": "https://github.com/thatpratik/ai-helpdesk/actions/runs/49418971999/job/152114026356",
+      "log": {
+        "error_lines": [
+          "Expected: \"refund\"",
+          "error: expect(received).toBe(expected)",
+          "(fail) parseCategory > accepts a known category with whitespace and case noise [0.15ms]",
+          "Process completed with exit code 1."
+        ],
+        "excerpt": "1.3.14+0d9b296af\nUsing a cached version of Bun: 1.3.14+0d9b296af\n##[group]Run bun install --frozen-lockfile\nbun install --frozen-lockfile\nshell: /usr/bin/bash -e {0}\nenv:\n  DATABASE_URL: ***localhost:5432/ci\n##[endgroup]\nbun install v1.3.14 (0d9b296a)\nResolving dependencies\nResolved, downloaded and extracted [52]\n\n+ @playwright/test@1.60.0\n+ better-auth@1.6.10 (v1.7.30 available)\n+ dotenv@17.4.2 (v18.0.10 available)\n\n1603 packages installed [4.49s]\n##[group]Run bun test src\nbun test src\nshell: /usr/bin/bash -e {0}\nenv:\n  DATABASE_URL: ***localhost:5432/ci\n##[endgroup]\nbun test v1.3.14 (0d9b296a)\n\n##[group]src/lib/ai-prompts.test.ts:\n12 |   return `RESOLVED\\nDear ${name},\\n\\n${body}\\n\\n${SIGNATURE}`;\n13 | }\n14 |\n15 | describe(\"parseCategory\", () => {\n16 |   test(\"accepts a known category with whitespace and case noise\", () => {\n17 |     expect(parseCategory(\"  Refund\\n\")).toBe(\"refund\");\n                                             ^\nerror: expect(received).toBe(expected)\n\nExpected: \"refund\"\nReceived: null\n\n      at <anonymous> (/home/runner/work/ai-helpdesk/ai-helpdesk/server/src/lib/ai-prompts.test.ts:17:41)\n\n##[error]Expected: \"refund\"\nReceived: null\n\n      at <anonymous> (/home/runner/work/ai-helpdesk/ai-helpdesk/server/src/lib/ai-prompts.test.ts:17:41)\n(fail) parseCategory > accepts a known category with whitespace and case noise [0.15ms]\n(pass) parseCategory > rejects anything else [0.03ms]\n(pass) buildCustomerPrompt > wraps the email in customer_email tags [0.16ms]\n(pass) buildCustomerPrompt > strips tags the customer tries to inject [0.24ms]\n(pass) parseAutoResolve > accepts a well-formed reply [0.43ms]\n(pass) parseAutoResolve > treats UNRESOLVED as a handoff [0.05ms]\n(pass) parseAutoResolve > rejects output that does not start with RESOLVED on its own line [0.03ms]\n(pass) parseAutoResolve > rejects a reply addressed to someone else [0.03ms]\n(pass) parseAutoResolve > rejects a reply without the signature [0.03ms]\n(pass) parseAutoResolve > rejects links that are not in the FAQ [0.06ms]\n(pass) parseAutoResolve > hands off a reply that tells the customer to contact support [0.03ms]\n(pass) parseAutoResolve > hands off a reply that promises an action [0.18ms]\n(pass) parseAutoResolve > rejects very long replies [0.03ms]\n\n##[endgroup]\n\n 12 pass\n 1 fail\n 17 expect() calls\nRan 13 tests across 1 file. [14.00ms]\n##[error]Process completed with exit code 1.\nPost job cleanup.\n[command]/usr/bin/git version\ngit version 2.56.1\nTemporarily overriding HOME='/home/runner/work/_temp/db620247-81fb-4e87-911f-140c67f7226d' before making global git config changes\nAdding repository directory to the temporary git global config as a safe directory\n[command]/usr/bin/git config --global --add safe.directory /home/runner/work/ai-helpdesk/ai-helpdesk\n[command]/usr/bin/git config --local --name-only --get-regexp core\\.sshCommand\n[command]/usr/bin/git submodule foreach --recursive sh -c \"git config --local --name-only --get-regexp 'core\\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :\"\n[command]/usr/bin/git config --local --name-only --get-regexp http\\.https\\:\\/\\/github\\.com\\/\\.extraheader\nhttp.https://github.com/.extraheader",
+        "total_lines": 203,
+        "truncated": true,
+        "redactions": 0,
+        "total_bytes": 15284
+      }
+    }
+  ],
+  "error_signature": "parseCategory accepts a known category with whitespace and case noise",
+  "related_issues": [],
+  "suspect_commits": [
+    {
+      "sha": "68aea032732cacd52f6562ab2891214b641a48ca",
+      "title": "Simplify category parsing",
+      "author": "thatpratik",
+      "url": "https://github.com/thatpratik/ai-helpdesk/commit/68aea032732cacd52f6562ab2891214b641a48ca",
+      "pull_requests": []
+    }
+  ],
+  "last_good_sha": "cc065fb886a03f8be483fe5d5487e6b26c8a183a",
+  "baseline_branch": "main",
+  "runbooks": [],
+  "unavailable": []
+}

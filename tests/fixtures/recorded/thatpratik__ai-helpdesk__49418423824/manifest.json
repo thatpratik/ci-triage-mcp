@@ -1,0 +1,20 @@
+{
+  "GET /repos/thatpratik/ai-helpdesk/actions/runs/49418423824": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4632",
+      "x-ratelimit-reset": "1797291176"
+    },
+    "file": "00.json"
+  },
+  "GET /repos/thatpratik/ai-helpdesk/actions/runs/49418423824/jobs?filter=latest&page=1&per_page=100": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=utf-8",
+      "x-ratelimit-remaining": "4631",
+      "x-ratelimit-reset": "1797291176"
+    },
+    "file": "01.json"
+  }
+}

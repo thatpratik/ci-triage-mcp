@@ -258,7 +258,7 @@
         "releases_url": "https://api.github.com/repos/pandas-dev/pandas/releases{/id}",
         "deployments_url": "https://api.github.com/repos/pandas-dev/pandas/deployments",
         "created_at": "2010-08-24T01:37:33Z",
-        "updated_at": "2026-12-14T22:58:52Z",
+        "updated_at": "2026-12-14T23:12:04Z",
         "pushed_at": "2026-12-14T22:56:59Z",
         "git_url": "git://github.com/pandas-dev/pandas.git",
         "ssh_url": "<email>:pandas-dev/pandas.git",
@@ -266,8 +266,8 @@
         "svn_url": "https://github.com/pandas-dev/pandas",
         "homepage": "https://pandas.pydata.org",
         "size": 432885,
-        "stargazers_count": 50778,
-        "watchers_count": 50778,
+        "stargazers_count": 50779,
+        "watchers_count": 50779,
         "language": "Python",
         "has_issues": true,
         "has_projects": true,
@@ -302,7 +302,7 @@
         "visibility": "public",
         "forks": 20852,
         "open_issues": 1777,
-        "watchers": 50778,
+        "watchers": 50779,
         "default_branch": "main"
       }
     },

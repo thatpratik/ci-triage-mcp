@@ -321,25 +321,44 @@ class TriageService:
         workflow_id = run_data.get("workflow_id")
         branch = run_data.get("head_branch")
         created = run_data.get("created_at") or ""
-        good_runs = await self._guard(
-            "github_actions",
-            timeout,
-            lambda: self.github.get_json(
-                f"/repos/{repo}/actions/workflows/{workflow_id}/runs",
-                {"branch": branch, "status": "success", "per_page": 20},
-            ),
-            unavailable,
-        )
-        previous = [
-            r for r in (good_runs or {}).get("workflow_runs", []) if (r.get("created_at") or "") < created and r.get("head_sha") != failing_sha
-        ]
+
+        async def successes(on: str) -> list[dict[str, Any]] | None:
+            data = await self._guard(
+                "github_actions",
+                timeout,
+                lambda: self.github.get_json(
+                    f"/repos/{repo}/actions/workflows/{workflow_id}/runs",
+                    {"branch": on, "status": "success", "per_page": 20, **({"created": f"<{created}"} if created else {})},
+                ),
+                unavailable,
+            )
+            if data is None:
+                return None
+            return [
+                r
+                for r in data.get("workflow_runs", [])
+                if (r.get("created_at") or "") < created and r.get("head_sha") != failing_sha
+            ]
+
+        baseline_branch = branch
+        default_branch: str | None = None
+        previous = await successes(branch)
+        if previous == []:
+            repo_data = await self._guard(
+                "github_actions", timeout, lambda: self.github.get_json(f"/repos/{repo}"), unavailable
+            )
+            default_branch = (repo_data or {}).get("default_branch")
+            if default_branch and default_branch != branch:
+                baseline_branch = default_branch
+                previous = await successes(default_branch)
         if not previous:
-            if good_runs is not None:
+            if previous is not None:
+                tried = branch if baseline_branch == branch else f"{branch} or {default_branch}"
                 unavailable.append(
                     Unavailable(
                         source="github_actions",
                         reason="not_found",
-                        detail=f"no earlier successful run of this workflow on {branch} in the last 20 successes",
+                        detail=f"no earlier successful run of this workflow on {tried} before this run",
                     )
                 )
             return SuspectChanges(**{**empty, "failing_sha": failing_sha}, unavailable=unavailable)
@@ -378,6 +397,7 @@ class TriageService:
         return SuspectChanges(
             repo=repo,
             failing_sha=failing_sha,
+            baseline_branch=baseline_branch,
             last_good_sha=last_good_sha,
             last_good_run_id=last_good.get("id"),
             commits=commits,
@@ -404,6 +424,18 @@ class TriageService:
     async def triage(self, repo: str, run_id: int) -> TriageReport:
         failure = await self.run_failure(repo, run_id)
         unavailable = list(failure.unavailable)
+        if failure.run is not None and failure.failed_job_count == 0:
+            return TriageReport(
+                repo=repo,
+                run=failure.run,
+                failed_jobs=[],
+                error_signature=None,
+                related_issues=[],
+                suspect_commits=[],
+                last_good_sha=None,
+                runbooks=[],
+                unavailable=unavailable,
+            )
         signature = next((g.error_signature for g in failure.failure_groups if g.error_signature), None)
         step_names = " ".join(dict.fromkeys(g.step for g in failure.failure_groups if not g.step.startswith("(")))
         query_text = " ".join(filter(None, [signature, step_names])) or " ".join(j.name for j in failure.failed_jobs)
@@ -447,6 +479,7 @@ class TriageService:
             related_issues=issues.results if issues else [],
             suspect_commits=suspects.commits if suspects else [],
             last_good_sha=suspects.last_good_sha if suspects else None,
+            baseline_branch=suspects.baseline_branch if suspects else None,
             runbooks=runbooks.results if runbooks else [],
             unavailable=_dedupe(unavailable),
         )

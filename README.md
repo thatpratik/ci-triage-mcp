@@ -169,11 +169,18 @@ the MCP tests drive the real server through the SDK's in-memory client. They cov
 rate limits (short and long), expired logs, bad tokens, GitHub being unreachable, the repo allow-list,
 log trimming and the runbook search.
 
-The GitHub data is real. `tests/fixtures/recorded/` holds three failed `main` runs of
-[pandas-dev/pandas](https://github.com/pandas-dev/pandas), recorded on 2026-12-14 with
-`scripts/record_run.py`: a pixi environment that would not solve (run 49040804978), a Windows meson build
-with a bad subproject hash (49365992276) and a Sphinx doc build that timed out calling the GitHub API
-(48846705540). Most tests replay the first one and then break one source at a time. The 401 and 404 bodies
+The GitHub data is real. `tests/fixtures/recorded/` holds six runs recorded with
+`scripts/record_run.py`:
+
+- four failed runs of [pandas-dev/pandas](https://github.com/pandas-dev/pandas): a pixi environment
+  that would not solve (49040804978), a Windows meson build with a bad subproject hash (49365992276), a
+  Sphinx doc build that timed out calling the GitHub API (48846705540), and a PR run where 34 of its
+  jobs failed (49305778162);
+- two runs of [thatpratik/ai-helpdesk](https://github.com/thatpratik/ai-helpdesk), whose CI was added for
+  this: a green `main` run (49418423824) and a red run (49418971999) on a short-lived branch whose one
+  commit dropped a `.trim()` in category parsing. On that run, `triage_run` names the failing test, finds
+  no green run on the branch, falls back to the last green `main` run, and lists exactly that one commit
+  as the suspect. Most tests replay the first one and then break one source at a time. The 401 and 404 bodies
 in `tests/fixtures/github/` are real GitHub answers too; the rate-limit body is copied from GitHub's
 documented message because a real one can't be triggered on demand.
 
@@ -212,7 +219,15 @@ Running against the recorded pandas failures found problems that the first, hand
   "failed". Generic words are ignored and a hit needs a BM25 score of at least 2.0. The three example
   runbooks don't cover any of the pandas failures, and now none of them are returned.
 
-On the three recorded logs (1,114, 1,784 and 2,578 lines), the excerpt sent to the model is 51 to 63
+- **Branch failures had no baseline.** A failure on a branch with no green run of its own returned no
+  suspect commits. It now compares against the last green run on the default branch, and only looks
+  at successful runs created before the failure (the first version looked at the latest 20, and an
+  older pandas failure lost its baseline as newer runs arrived).
+- **bun test output wasn't recognised.** The summary for the ai-helpdesk failure was `Expected:
+  "refund"`. Failing-test lines from bun (`(fail) ...`) and Jest (`●`) now come first, so it reads
+  `parseCategory accepts a known category with whitespace and case noise`.
+
+On the first three recorded pandas logs (1,114, 1,784 and 2,578 lines), the excerpt sent to the model is 51 to 63
 lines, between 2,225 and 3,067 characters, and contains the line that names the cause.
 
 ## Known limitations

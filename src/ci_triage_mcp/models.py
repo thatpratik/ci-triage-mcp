@@ -128,6 +128,7 @@ class IssueSearch(BaseModel):
 class SuspectChanges(BaseModel):
     repo: str
     failing_sha: str | None
+    baseline_branch: str | None = None
     last_good_sha: str | None
     last_good_run_id: int | None
     commits: list[CommitInfo]
@@ -151,6 +152,7 @@ class TriageReport(BaseModel):
     related_issues: list[IssueHit]
     suspect_commits: list[CommitInfo]
     last_good_sha: str | None
+    baseline_branch: str | None = None
     runbooks: list[RunbookHit]
     unavailable: list[Unavailable]
 

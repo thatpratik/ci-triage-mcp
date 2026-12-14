@@ -144,6 +144,7 @@
     }
   ],
   "last_good_sha": "ab75e0ff1c43cd30040971d6f7eed496a527f837",
+  "baseline_branch": "main",
   "runbooks": [],
   "unavailable": []
 }

@@ -501,8 +501,89 @@
       "url": "https://github.com/pandas-dev/pandas/issues/72013"
     }
   ],
-  "suspect_commits": [],
-  "last_good_sha": null,
+  "suspect_commits": [
+    {
+      "sha": "c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "title": "BUG: count a NaN-last MultiIndex as lexsorted in _lexsort_depth",
+      "author": "Eruditi",
+      "url": "https://github.com/pandas-dev/pandas/commit/c53bcd7d76aa53459c52a52b39d437ce1e7a0c7c",
+      "pull_requests": []
+    },
+    {
+      "sha": "22ff13eded5624aa8592b72b16c42be273a3fb93",
+      "title": "PERF: Vectorize overflow check in tz_localize_to_utc (#72291)",
+      "author": "rhshadrach",
+      "url": "https://github.com/pandas-dev/pandas/commit/22ff13eded5624aa8592b72b16c42be273a3fb93",
+      "pull_requests": [
+        72291
+      ]
+    },
+    {
+      "sha": "b87a4d58b174fca016311ffaded6e0428a1c8527",
+      "title": "ENH: future.python_scalars for Series.combine (#72455)",
+      "author": "rhshadrach",
+      "url": "https://github.com/pandas-dev/pandas/commit/b87a4d58b174fca016311ffaded6e0428a1c8527",
+      "pull_requests": [
+        72455
+      ]
+    },
+    {
+      "sha": "1d66fbc43ad17ac08e46c443f4ce8abb552bf0e7",
+      "title": "BLD: Remove unused copy of __init__.py into the build directory (#73051)",
+      "author": "rhshadrach",
+      "url": "https://github.com/pandas-dev/pandas/commit/1d66fbc43ad17ac08e46c443f4ce8abb552bf0e7",
+      "pull_requests": [
+        73051
+      ]
+    },
+    {
+      "sha": "b1bd4eda6a5e57199b1d9c1ac8564baa2cc5a944",
+      "title": "PERF: DataFrame.stack via a single take (#72640)",
+      "author": "rhshadrach",
+      "url": "https://github.com/pandas-dev/pandas/commit/b1bd4eda6a5e57199b1d9c1ac8564baa2cc5a944",
+      "pull_requests": [
+        72640
+      ]
+    },
+    {
+      "sha": "5e20350cc34d84082a995c4afbf56e2561137e38",
+      "title": "DEPR: arg keyword in Resampler.transform (GH#40112) (#72139)",
+      "author": "jbrockmendel",
+      "url": "https://github.com/pandas-dev/pandas/commit/5e20350cc34d84082a995c4afbf56e2561137e38",
+      "pull_requests": [
+        72139
+      ]
+    },
+    {
+      "sha": "586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "title": "BUG : raise ValueError for invalid how in Series.dropna (GH#72530) (#72979)",
+      "author": "rrawat10",
+      "url": "https://github.com/pandas-dev/pandas/commit/586a39b1e82ed541ae14e6f00ef493cd2e71fab8",
+      "pull_requests": [
+        72979
+      ]
+    },
+    {
+      "sha": "c1382919764a756b7910725a4f24b6c6ac8ca202",
+      "title": "BUG/DOC: preserve UTC in RSS publication dates (#72920)",
+      "author": "afeld",
+      "url": "https://github.com/pandas-dev/pandas/commit/c1382919764a756b7910725a4f24b6c6ac8ca202",
+      "pull_requests": [
+        72920
+      ]
+    },
+    {
+      "sha": "14e47413cab9a8d3bcbbb98a88f9e12b4762e446",
+      "title": "DOC: Correct sort criteria of sort whatsnew script (#72971)",
+      "author": "kianelbo",
+      "url": "https://github.com/pandas-dev/pandas/commit/14e47413cab9a8d3bcbbb98a88f9e12b4762e446",
+      "pull_requests": [
+        72971
+      ]
+    }
+  ],
+  "last_good_sha": "ab75e0ff1c43cd30040971d6f7eed496a527f837",
+  "baseline_branch": "main",
   "runbooks": [
     {
       "path": "runbooks/flaky-tests.md",
@@ -522,12 +603,6 @@
       "source": "github_actions",
       "reason": "partial",
       "detail": "logs read for 6 of 34 failed jobs, spread across 5 failing steps",
-      "retry_after_s": null
-    },
-    {
-      "source": "github_actions",
-      "reason": "not_found",
-      "detail": "no earlier successful run of this workflow on fix-lexsort-nan-last in the last 20 successes",
       "retry_after_s": null
     }
   ]

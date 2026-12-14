@@ -64,17 +64,25 @@ def route_name(path: str, params: dict[str, str]) -> str:
 
 
 def mount_case(router: respx.MockRouter, case: Path = CASE) -> None:
-    for key, meta in manifest(case).items():
+    entries = manifest(case)
+    paths = [key.split(" ", 1)[1].partition("?")[0] for key in entries]
+    for key, meta in entries.items():
         method, url = key.split(" ", 1)
         path, _, query = url.partition("?")
         params = dict(parse_qsl(query))
+        name = route_name(path, params)
+        if meta.get("timeout"):
+            route = router.route(method=method, url=f"{API}{path}", name=name)
+            route.mock(side_effect=httpx.ReadTimeout("recorded timeout"))
+            continue
         content = (case / meta["file"]).read_bytes()
         response = httpx.Response(meta["status"], headers=meta["headers"], content=content)
-        name = route_name(path, params)
-        if "/search/issues" in path:
-            router.route(method=method, url=f"{API}{path}", params__contains={"q": params["q"]}, name=name).mock(
-                return_value=response
-            )
+        if paths.count(path) > 1:
+            if "/search/issues" not in path:
+                name = f"{name}_{params.get('branch', len(router.routes))}"
+            elif name in router.routes:
+                name = f"{name}_{len(router.routes)}"
+            router.route(method=method, url=f"{API}{path}", params__contains=params, name=name).mock(return_value=response)
         else:
             router.route(method=method, url=f"{API}{path}", name=name).mock(return_value=response)
 

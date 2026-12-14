@@ -1,0 +1,203 @@
+﻿2026-12-14T23:24:24.5563665Z Current runner version: '2.338.2'
+2026-12-14T23:24:24.5581562Z ##[group]Runner Image Provisioner
+2026-12-14T23:24:24.5582384Z Hosted Compute Agent
+2026-12-14T23:24:24.5582928Z Version: 20261111.635
+2026-12-14T23:24:24.5583726Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-14T23:24:24.5584572Z Build Date: 2026-11-11T01:49:01Z
+2026-12-14T23:24:24.5585308Z Worker ID: {618359ae-1d8a-45de-8f8f-72562601e29a}
+2026-12-14T23:24:24.5586283Z Region: centralus
+2026-12-14T23:24:24.5587154Z Cloud: Azure
+2026-12-14T23:24:24.5587808Z ##[endgroup]
+2026-12-14T23:24:24.5589462Z ##[group]Operating System
+2026-12-14T23:24:24.5590277Z Ubuntu
+2026-12-14T23:24:24.5590963Z 26.04.1
+2026-12-14T23:24:24.5591587Z LTS
+2026-12-14T23:24:24.5592201Z ##[endgroup]
+2026-12-14T23:24:24.5592954Z ##[group]Runner Image
+2026-12-14T23:24:24.5593679Z Image: ubuntu-26.04
+2026-12-14T23:24:24.5594353Z Version: 20261129.15.1
+2026-12-14T23:24:24.5595925Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-14T23:24:24.5597829Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-14T23:24:24.5598927Z ##[endgroup]
+2026-12-14T23:24:24.5600845Z ##[group]GITHUB_TOKEN Permissions
+2026-12-14T23:24:24.5603470Z Contents: read
+2026-12-14T23:24:24.5604520Z Metadata: read
+2026-12-14T23:24:24.5605196Z ##[endgroup]
+2026-12-14T23:24:24.5607574Z Secret source: Actions
+2026-12-14T23:24:24.5608715Z Cache mode: write
+2026-12-14T23:24:24.5609884Z Prepare workflow directory
+2026-12-14T23:24:24.5948474Z Prepare all required actions
+2026-12-14T23:24:24.5993806Z Getting action download info
+2026-12-14T23:24:24.9332697Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-14T23:24:25.0385980Z Download action repository 'oven-sh/setup-bun@v2' (SHA:0c5077e51419868618aeaa5fe8019c62421857d6)
+2026-12-14T23:24:25.4103520Z Complete job name: server-tests
+2026-12-14T23:24:25.4729961Z ##[group]Run actions/checkout@v4
+2026-12-14T23:24:25.4730668Z with:
+2026-12-14T23:24:25.4731133Z   repository: thatpratik/ai-helpdesk
+2026-12-14T23:24:25.4734270Z   token: ***
+2026-12-14T23:24:25.4734722Z   ssh-strict: true
+2026-12-14T23:24:25.4735204Z   ssh-user: git
+2026-12-14T23:24:25.4735644Z   persist-credentials: true
+2026-12-14T23:24:25.4736113Z   clean: true
+2026-12-14T23:24:25.4736565Z   sparse-checkout-cone-mode: true
+2026-12-14T23:24:25.4737258Z   fetch-depth: 1
+2026-12-14T23:24:25.4737702Z   fetch-tags: false
+2026-12-14T23:24:25.4738136Z   show-progress: true
+2026-12-14T23:24:25.4738557Z   lfs: false
+2026-12-14T23:24:25.4738986Z   submodules: false
+2026-12-14T23:24:25.4739441Z   set-safe-directory: true
+2026-12-14T23:24:25.4739964Z   allow-unsafe-pr-checkout: false
+2026-12-14T23:24:25.4740606Z env:
+2026-12-14T23:24:25.4741134Z   DATABASE_URL: ***localhost:5432/ci
+2026-12-14T23:24:25.4741658Z ##[endgroup]
+2026-12-14T23:24:25.6670631Z Syncing repository: thatpratik/ai-helpdesk
+2026-12-14T23:24:25.6672505Z ##[group]Getting Git version info
+2026-12-14T23:24:25.6673578Z Working directory is '/home/runner/work/ai-helpdesk/ai-helpdesk'
+2026-12-14T23:24:25.6674979Z [command]/usr/bin/git version
+2026-12-14T23:24:25.6689100Z git version 2.56.1
+2026-12-14T23:24:25.6705067Z ##[endgroup]
+2026-12-14T23:24:25.6717204Z Temporarily overriding HOME='/home/runner/work/_temp/a24317ff-baeb-48c5-af4f-38f8971bc4e9' before making global git config changes
+2026-12-14T23:24:25.6719553Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T23:24:25.6721378Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ai-helpdesk/ai-helpdesk
+2026-12-14T23:24:25.6771020Z Deleting the contents of '/home/runner/work/ai-helpdesk/ai-helpdesk'
+2026-12-14T23:24:25.6774035Z ##[group]Initializing the repository
+2026-12-14T23:24:25.6777118Z [command]/usr/bin/git init /home/runner/work/ai-helpdesk/ai-helpdesk
+2026-12-14T23:24:25.6845171Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-14T23:24:25.6846245Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-14T23:24:25.6847544Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-14T23:24:25.6848318Z hint: call:
+2026-12-14T23:24:25.6848746Z hint:
+2026-12-14T23:24:25.6849468Z hint: 	git config --global init.defaultBranch <name>
+2026-12-14T23:24:25.6850087Z hint:
+2026-12-14T23:24:25.6850889Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-14T23:24:25.6852107Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-14T23:24:25.6853077Z hint:
+2026-12-14T23:24:25.6853542Z hint: 	git branch -m <name>
+2026-12-14T23:24:25.6854107Z hint:
+2026-12-14T23:24:25.6855064Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-14T23:24:25.6856204Z Initialized empty Git repository in /home/runner/work/ai-helpdesk/ai-helpdesk/.git/
+2026-12-14T23:24:25.6867331Z [command]/usr/bin/git remote add origin https://github.com/thatpratik/ai-helpdesk
+2026-12-14T23:24:25.6909504Z ##[endgroup]
+2026-12-14T23:24:25.6910288Z ##[group]Disabling automatic garbage collection
+2026-12-14T23:24:25.6914054Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-14T23:24:25.6940317Z ##[endgroup]
+2026-12-14T23:24:25.6941194Z ##[group]Setting up auth
+2026-12-14T23:24:25.6946368Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T23:24:25.6984297Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T23:24:25.7355756Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T23:24:25.7389788Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T23:24:25.7644343Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T23:24:25.7669024Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T23:24:25.7852136Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-14T23:24:25.7881832Z ##[endgroup]
+2026-12-14T23:24:25.7883037Z ##[group]Fetching the repository
+2026-12-14T23:24:25.7891109Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +68aea032732cacd52f6562ab2891214b641a48ca:refs/remotes/origin/demo/ci-red-parse-category
+2026-12-14T23:24:26.2363674Z From https://github.com/thatpratik/ai-helpdesk
+2026-12-14T23:24:26.2366308Z  * [new ref]         68aea032732cacd52f6562ab2891214b641a48ca -> origin/demo/ci-red-parse-category
+2026-12-14T23:24:26.2371344Z ##[endgroup]
+2026-12-14T23:24:26.2373039Z ##[group]Determining the checkout info
+2026-12-14T23:24:26.2375252Z ##[endgroup]
+2026-12-14T23:24:26.2376095Z [command]/usr/bin/git sparse-checkout disable
+2026-12-14T23:24:26.2417920Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-14T23:24:26.2444500Z ##[group]Checking out the ref
+2026-12-14T23:24:26.2446972Z [command]/usr/bin/git checkout --progress --force -B demo/ci-red-parse-category refs/remotes/origin/demo/ci-red-parse-category
+2026-12-14T23:24:26.2563159Z Switched to a new branch 'demo/ci-red-parse-category'
+2026-12-14T23:24:26.2567266Z branch 'demo/ci-red-parse-category' set up to track 'origin/demo/ci-red-parse-category'.
+2026-12-14T23:24:26.2571678Z ##[endgroup]
+2026-12-14T23:24:26.2603424Z [command]/usr/bin/git log -1 --format=%H
+2026-12-14T23:24:26.2622108Z 68aea032732cacd52f6562ab2891214b641a48ca
+2026-12-14T23:24:26.2930571Z ##[group]Run oven-sh/setup-bun@v2
+2026-12-14T23:24:26.2931621Z with:
+2026-12-14T23:24:26.2932378Z   bun-version: 1.3.14
+2026-12-14T23:24:26.2933397Z   no-cache: false
+2026-12-14T23:24:26.2941435Z   token: ***
+2026-12-14T23:24:26.2942258Z env:
+2026-12-14T23:24:26.2943288Z   DATABASE_URL: ***localhost:5432/ci
+2026-12-14T23:24:26.2944310Z ##[endgroup]
+2026-12-14T23:24:26.5800401Z Cache hit for: bun-fR4r1tsFeXfPQkusQwkKD2kGnsE=
+2026-12-14T23:24:27.3812850Z Received 33843768 of 33843768 (100.0%), 51.3 MBs/sec
+2026-12-14T23:24:27.3814026Z Cache Size: ~32 MB (33843768 B)
+2026-12-14T23:24:27.3841667Z [command]/usr/bin/tar -xf /home/runner/work/_temp/77754d9d-3742-40d3-a300-e9a7aeef495e/cache.tzst -P -C /home/runner/work/ai-helpdesk/ai-helpdesk --use-compress-program unzstd
+2026-12-14T23:24:27.4953408Z Cache restored successfully
+2026-12-14T23:24:27.4970229Z [command]/home/runner/.bun/bin/bun --revision
+2026-12-14T23:24:27.5010495Z 1.3.14+0d9b296af
+2026-12-14T23:24:27.5016122Z Using a cached version of Bun: 1.3.14+0d9b296af
+2026-12-14T23:24:27.5170629Z ##[group]Run bun install --frozen-lockfile
+2026-12-14T23:24:27.5171305Z [36;1mbun install --frozen-lockfile[0m
+2026-12-14T23:24:27.5197609Z shell: /usr/bin/bash -e {0}
+2026-12-14T23:24:27.5198007Z env:
+2026-12-14T23:24:27.5198714Z   DATABASE_URL: ***localhost:5432/ci
+2026-12-14T23:24:27.5199149Z ##[endgroup]
+2026-12-14T23:24:27.5283193Z bun install v1.3.14 (0d9b296a)
+2026-12-14T23:24:27.5358475Z Resolving dependencies
+2026-12-14T23:24:28.6920552Z Resolved, downloaded and extracted [52]
+2026-12-14T23:24:32.0138294Z 
+2026-12-14T23:24:32.0139165Z + @playwright/test@1.60.0
+2026-12-14T23:24:32.0139953Z + better-auth@1.6.10 (v1.7.30 available)
+2026-12-14T23:24:32.0140449Z + dotenv@17.4.2 (v18.0.10 available)
+2026-12-14T23:24:32.0140653Z 
+2026-12-14T23:24:32.0140899Z 1603 packages installed [4.49s]
+2026-12-14T23:24:32.0320860Z ##[group]Run bun test src
+2026-12-14T23:24:32.0321249Z [36;1mbun test src[0m
+2026-12-14T23:24:32.0350680Z shell: /usr/bin/bash -e {0}
+2026-12-14T23:24:32.0351086Z env:
+2026-12-14T23:24:32.0351640Z   DATABASE_URL: ***localhost:5432/ci
+2026-12-14T23:24:32.0352049Z ##[endgroup]
+2026-12-14T23:24:32.0429363Z bun test v1.3.14 (0d9b296a)
+2026-12-14T23:24:32.0497430Z 
+2026-12-14T23:24:32.0498743Z ##[group]src/lib/ai-prompts.test.ts:
+2026-12-14T23:24:32.0533396Z 12 |   return `RESOLVED\nDear ${name},\n\n${body}\n\n${SIGNATURE}`;
+2026-12-14T23:24:32.0534251Z 13 | }
+2026-12-14T23:24:32.0534822Z 14 | 
+2026-12-14T23:24:32.0535372Z 15 | describe("parseCategory", () => {
+2026-12-14T23:24:32.0536121Z 16 |   test("accepts a known category with whitespace and case noise", () => {
+2026-12-14T23:24:32.0537101Z 17 |     expect(parseCategory("  Refund\n")).toBe("refund");
+2026-12-14T23:24:32.0538014Z                                              ^
+2026-12-14T23:24:32.0538986Z error: expect(received).toBe(expected)
+2026-12-14T23:24:32.0539482Z 
+2026-12-14T23:24:32.0540052Z Expected: "refund"
+2026-12-14T23:24:32.0540948Z Received: null
+2026-12-14T23:24:32.0541411Z 
+2026-12-14T23:24:32.0544467Z       at <anonymous> (/home/runner/work/ai-helpdesk/ai-helpdesk/server/src/lib/ai-prompts.test.ts:17:41)
+2026-12-14T23:24:32.0545723Z 
+2026-12-14T23:24:32.0570948Z ##[error]Expected: "refund"
+Received: null
+
+      at <anonymous> (/home/runner/work/ai-helpdesk/ai-helpdesk/server/src/lib/ai-prompts.test.ts:17:41)
+2026-12-14T23:24:32.0580125Z (fail) parseCategory > accepts a known category with whitespace and case noise [0.15ms]
+2026-12-14T23:24:32.0581273Z (pass) parseCategory > rejects anything else [0.03ms]
+2026-12-14T23:24:32.0582060Z (pass) buildCustomerPrompt > wraps the email in customer_email tags [0.16ms]
+2026-12-14T23:24:32.0582924Z (pass) buildCustomerPrompt > strips tags the customer tries to inject [0.24ms]
+2026-12-14T23:24:32.0583861Z (pass) parseAutoResolve > accepts a well-formed reply [0.43ms]
+2026-12-14T23:24:32.0584664Z (pass) parseAutoResolve > treats UNRESOLVED as a handoff [0.05ms]
+2026-12-14T23:24:32.0585593Z (pass) parseAutoResolve > rejects output that does not start with RESOLVED on its own line [0.03ms]
+2026-12-14T23:24:32.0586565Z (pass) parseAutoResolve > rejects a reply addressed to someone else [0.03ms]
+2026-12-14T23:24:32.0588005Z (pass) parseAutoResolve > rejects a reply without the signature [0.03ms]
+2026-12-14T23:24:32.0588820Z (pass) parseAutoResolve > rejects links that are not in the FAQ [0.06ms]
+2026-12-14T23:24:32.0591031Z (pass) parseAutoResolve > hands off a reply that tells the customer to contact support [0.03ms]
+2026-12-14T23:24:32.0591982Z (pass) parseAutoResolve > hands off a reply that promises an action [0.18ms]
+2026-12-14T23:24:32.0592765Z (pass) parseAutoResolve > rejects very long replies [0.03ms]
+2026-12-14T23:24:32.0593341Z 
+2026-12-14T23:24:32.0593984Z ##[endgroup]
+2026-12-14T23:24:32.0594333Z 
+2026-12-14T23:24:32.0594636Z  12 pass
+2026-12-14T23:24:32.0595091Z  1 fail
+2026-12-14T23:24:32.0595563Z  17 expect() calls
+2026-12-14T23:24:32.0596146Z Ran 13 tests across 1 file. [14.00ms]
+2026-12-14T23:24:32.0599531Z ##[error]Process completed with exit code 1.
+2026-12-14T23:24:32.0736887Z Post job cleanup.
+2026-12-14T23:24:32.1456822Z [command]/usr/bin/git version
+2026-12-14T23:24:32.1491070Z git version 2.56.1
+2026-12-14T23:24:32.1521454Z Temporarily overriding HOME='/home/runner/work/_temp/db620247-81fb-4e87-911f-140c67f7226d' before making global git config changes
+2026-12-14T23:24:32.1522843Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-14T23:24:32.1526150Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ai-helpdesk/ai-helpdesk
+2026-12-14T23:24:32.1558496Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-14T23:24:32.1585736Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-14T23:24:32.1805775Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-14T23:24:32.1823072Z http.https://github.com/.extraheader
+2026-12-14T23:24:32.1836872Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-14T23:24:32.1857518Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-14T23:24:32.2079139Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-14T23:24:32.2107401Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-14T23:24:32.2429204Z Cleaning up orphan processes
+2026-12-14T23:24:32.2701714Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
