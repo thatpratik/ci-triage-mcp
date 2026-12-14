@@ -113,7 +113,8 @@ async def test_rerun_failure_is_reported(settings: Settings, github_api: respx.M
     s = with_scopes(settings, "ci:rerun")
     (out,) = await call_many(s, "rerun_failed_jobs", [{"repo": REPO, "run_id": RUN_ID}])
     assert out["outcome"] == "failed" and out["unavailable"][0]["reason"] == "forbidden"
-    assert not (s.state_dir / "writes.json").exists()
+    store = s.state_dir / "store.json"
+    assert not store.exists() or "write:" not in store.read_text()
 
 
 def issue_routes(router: respx.MockRouter, existing: list[dict[str, Any]] | None = None) -> dict[str, respx.Route]:

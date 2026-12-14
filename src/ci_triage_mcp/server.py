@@ -14,6 +14,7 @@ from .config import Settings
 from .github import GitHubClient
 from .models import IssueSearch, RecentRuns, RunbookSearch, RunFailure, SuspectChanges, TriageReport, WriteResult
 from .service import TriageService
+from .store import Store, build_store
 from .writes import WriteService
 
 INSTRUCTIONS = """\
@@ -31,11 +32,14 @@ Repo = Annotated[str, Field(description="GitHub repository as owner/name")]
 RunId = Annotated[int, Field(description="GitHub Actions workflow run id")]
 
 
-def build_server(settings: Settings, github: GitHubClient | None = None, http: bool = False) -> MCPServer:
-    client = github or GitHubClient(settings)
+def build_server(
+    settings: Settings, github: GitHubClient | None = None, http: bool = False, store: Store | None = None
+) -> MCPServer:
+    store = store or build_store(settings.store_kind, settings.state_dir, settings.redis_url)
+    client = github or GitHubClient(settings, cache=store if settings.etag_cache else None)
     scopes = lambda: current_scopes(settings)
     service = TriageService(settings, client, scopes)
-    writes = WriteService(settings, client, scopes, current_client)
+    writes = WriteService(settings, client, scopes, current_client, store)
     auth_kwargs: dict = {}
     if http:
         if settings.tokens_file is None:
@@ -56,6 +60,7 @@ def build_server(settings: Settings, github: GitHubClient | None = None, http: b
             yield None
         finally:
             await client.aclose()
+            await store.aclose()
 
     mcp = MCPServer("ci-triage", instructions=INSTRUCTIONS, version="0.2.0", lifespan=lifespan, **auth_kwargs)
 

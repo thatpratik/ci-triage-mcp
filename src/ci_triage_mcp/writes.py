@@ -1,19 +1,18 @@
 from __future__ import annotations
 
 import hashlib
-import json
 import re
 import time
 from collections.abc import Callable
-from pathlib import Path
 from typing import Any
-
-import anyio
 
 from .config import Settings
 from .github import GitHubClient, GitHubError
 from .models import Source, Unavailable, WriteResult
 from .service import REPO
+from .store import Store
+
+WRITE_TTL_S = 90 * 24 * 3600
 
 ISSUE_LABELS = ["ci-triage"]
 
@@ -23,28 +22,6 @@ def signature_key(error_signature: str) -> str:
     return "citriage" + hashlib.sha256(normalised.encode("utf-8")).hexdigest()[:12]
 
 
-class Ledger:
-    def __init__(self, path: Path) -> None:
-        self.path = path
-        self.lock = anyio.Lock()
-
-    def _read(self) -> dict[str, Any]:
-        if not self.path.is_file():
-            return {}
-        return json.loads(self.path.read_text(encoding="utf-8"))
-
-    def get(self, key: str) -> dict[str, Any] | None:
-        return self._read().get(key)
-
-    def put(self, key: str, value: dict[str, Any]) -> None:
-        data = self._read()
-        data[key] = {**value, "at": int(time.time())}
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = self.path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        tmp.replace(self.path)
-
-
 class WriteService:
     def __init__(
         self,
@@ -52,12 +29,19 @@ class WriteService:
         github: GitHubClient,
         scopes: Callable[[], frozenset[str]],
         client_id: Callable[[], str],
+        store: Store,
     ) -> None:
         self.settings = settings
         self.github = github
         self.scopes = scopes
         self.client_id = client_id
-        self.ledger = Ledger(settings.state_dir / "writes.json")
+        self.store = store
+
+    async def _remember(self, key: str, value: dict[str, Any]) -> None:
+        await self.store.put("write:" + key, {**value, "at": int(time.time())}, WRITE_TTL_S)
+
+    async def _recall(self, key: str) -> dict[str, Any] | None:
+        return await self.store.get("write:" + key)
 
     def _refuse(self, action: str, repo: str, source: Source, scope: str) -> WriteResult | None:
         reason: str | None = None
@@ -99,7 +83,7 @@ class WriteService:
         action = "rerun_failed_jobs"
         if refusal := self._refuse(action, repo, "github_actions", "ci:rerun"):
             return refusal
-        async with self.ledger.lock:
+        async with self.store.lock(f"rerun:{repo.lower()}:{run_id}"):
             try:
                 run = await self.github.get_run(repo, run_id)
             except GitHubError as error:
@@ -112,7 +96,7 @@ class WriteService:
                 return WriteResult(outcome="run_in_progress", detail=f"attempt {attempt} is {run.get('status')}; nothing to re-run yet", **common)
             if run.get("conclusion") not in ("failure", "timed_out", "cancelled", "startup_failure"):
                 return WriteResult(outcome="run_not_failed", detail=f"attempt {attempt} concluded {run.get('conclusion')}", **common)
-            if previous := self.ledger.get(key):
+            if previous := await self._recall(key):
                 return WriteResult(
                     outcome="already_requested",
                     detail=f"failed jobs of attempt {attempt} were already re-run by {previous.get('by')}",
@@ -122,7 +106,7 @@ class WriteService:
                 await self.github.rerun_failed_jobs(repo, run_id)
             except GitHubError as error:
                 return self._failed(action, repo, "github_actions", key, error, run_id=run_id, url=url)
-            self.ledger.put(key, {"by": self.client_id()})
+            await self._remember(key, {"by": self.client_id()})
             return WriteResult(outcome="rerun_requested", detail=f"re-running the failed jobs of attempt {attempt}", **common)
 
     async def _find_issue(self, repo: str, marker: str) -> dict[str, Any] | None:
@@ -152,34 +136,34 @@ class WriteService:
         issue_key = f"issue:{repo.lower()}:{marker}"
         comment_key = f"comment:{repo.lower()}:{run_marker}"
         footer = f"\n\n---\nci-triage signature `{marker}`" + (f", run {run_id}" if run_id is not None else "")
-        async with self.ledger.lock:
+        async with self.store.lock(issue_key):
             try:
-                known = self.ledger.get(issue_key)
+                known = await self._recall(issue_key)
                 number = known.get("number") if known else None
                 url = known.get("url") if known else None
                 if number is None:
                     found = await self._find_issue(repo, marker)
                     if found is not None:
                         number, url = int(found["number"]), found.get("html_url")
-                        self.ledger.put(issue_key, {"number": number, "url": url, "by": "search"})
+                        await self._remember(issue_key, {"number": number, "url": url, "by": "search"})
                 if number is None:
                     created = await self.github.create_issue(repo, title.strip(), body.strip() + footer, ISSUE_LABELS)
                     number, url = int(created["number"]), created.get("html_url")
-                    self.ledger.put(issue_key, {"number": number, "url": url, "by": self.client_id()})
-                    self.ledger.put(comment_key, {"number": number, "by": self.client_id()})
+                    await self._remember(issue_key, {"number": number, "url": url, "by": self.client_id()})
+                    await self._remember(comment_key, {"number": number, "by": self.client_id()})
                     return WriteResult(
                         action=action, outcome="issue_opened", repo=repo, idempotency_key=issue_key,
                         run_id=run_id, issue_number=number, url=url, detail=f"opened #{number}", unavailable=[],
                     )
                 common = dict(action=action, repo=repo, idempotency_key=comment_key, run_id=run_id, issue_number=number, url=url, unavailable=[])
-                if self.ledger.get(comment_key):
+                if await self._recall(comment_key):
                     return WriteResult(outcome="already_commented", detail=f"#{number} already has a note for this", **common)
                 comments = await self.github.issue_comments(repo, number)
                 if any(run_marker in (c.get("body") or "") for c in comments):
-                    self.ledger.put(comment_key, {"number": number, "by": "comments"})
+                    await self._remember(comment_key, {"number": number, "by": "comments"})
                     return WriteResult(outcome="already_commented", detail=f"#{number} already has a note for this", **common)
                 await self.github.comment_issue(repo, number, body.strip() + f"\n\n---\nci-triage `{run_marker}`")
-                self.ledger.put(comment_key, {"number": number, "by": self.client_id()})
+                await self._remember(comment_key, {"number": number, "by": self.client_id()})
                 return WriteResult(outcome="commented", detail=f"added a note to #{number}", **common)
             except GitHubError as error:
                 return self._failed(action, repo, "github_issues", issue_key, error, run_id=run_id)

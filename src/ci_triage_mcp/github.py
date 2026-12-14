@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+import json
 import time
 from collections import deque
 from collections.abc import Awaitable, Callable
@@ -10,6 +12,9 @@ import httpx
 
 from .config import Settings
 from .models import Reason
+from .store import Store
+
+ETAG_TTL_S = 24 * 3600
 
 Sleep = Callable[[float], Awaitable[None]]
 
@@ -67,9 +72,15 @@ class GitHubClient:
         settings: Settings,
         transport: httpx.AsyncBaseTransport | None = None,
         sleep: Sleep = anyio.sleep,
+        cache: Store | None = None,
+        cache_scope: str | None = None,
     ) -> None:
         self._settings = settings
         self._sleep = sleep
+        self._cache = cache
+        token = settings.github_token or ""
+        self._cache_scope = cache_scope or (hashlib.sha256(token.encode()).hexdigest()[:16] if token else "anonymous")
+        self.cache_hits = 0
         headers = {
             "Accept": "application/vnd.github+json",
             "X-GitHub-Api-Version": "2022-11-28",
@@ -100,7 +111,7 @@ class GitHubClient:
                 raise GitHubError("timeout", f"GitHub did not answer in time ({type(exc).__name__})") from exc
             except httpx.TransportError as exc:
                 raise GitHubError("upstream_error", f"Could not reach GitHub ({type(exc).__name__})") from exc
-            if response.is_success:
+            if response.is_success or response.status_code == 304:
                 return response
             error = classify(response)
             wait = error.retry_after_s
@@ -116,8 +127,21 @@ class GitHubClient:
         raise GitHubError("upstream_error", "unreachable retry state")
 
     async def get_json(self, path: str, params: dict[str, Any] | None = None) -> Any:
-        response = await self._send("GET", path, params=params)
-        return response.json()
+        if self._cache is None:
+            return (await self._send("GET", path, params=params)).json()
+        identity = json.dumps([self._settings.github_api_url, self._cache_scope, path, sorted((params or {}).items())], default=str)
+        key = "etag:" + hashlib.sha256(identity.encode()).hexdigest()[:32]
+        cached = await self._cache.get(key)
+        headers = {"If-None-Match": cached["etag"]} if cached else None
+        response = await self._send("GET", path, params=params, headers=headers)
+        if response.status_code == 304 and cached:
+            self.cache_hits += 1
+            return cached["body"]
+        body = response.json()
+        etag = response.headers.get("etag")
+        if etag:
+            await self._cache.put(key, {"etag": etag, "body": body}, ETAG_TTL_S)
+        return body
 
     async def list_runs(self, repo: str, **params: Any) -> list[dict[str, Any]]:
         clean = {k: v for k, v in params.items() if v is not None}

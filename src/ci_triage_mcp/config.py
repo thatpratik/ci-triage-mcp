@@ -66,6 +66,9 @@ class Settings:
     http_port: int = 8000
     public_url: str | None = None
     issuer_url: str | None = None
+    store_kind: str = "file"
+    redis_url: str | None = None
+    etag_cache: bool = True
 
     def repo_allowed(self, repo: str) -> bool:
         return repo_matches(repo, self.allowed_repos)
@@ -98,6 +101,9 @@ class Settings:
             http_port=int(merged.get("CI_TRIAGE_HTTP_PORT", 8000)),
             public_url=merged.get("CI_TRIAGE_PUBLIC_URL") or None,
             issuer_url=merged.get("CI_TRIAGE_ISSUER_URL") or None,
+            store_kind=merged.get("CI_TRIAGE_STORE", "file"),
+            redis_url=merged.get("CI_TRIAGE_REDIS_URL") or None,
+            etag_cache=merged.get("CI_TRIAGE_ETAG_CACHE", "1").lower() not in ("0", "false", "no"),
         )
 
     @property
