@@ -1,14 +1,15 @@
 from __future__ import annotations
 
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 from mcp.server.auth.settings import AuthSettings
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
 from pydantic import Field
 
+from .audit import audited, configure_audit_log
 from .auth import StaticTokenVerifier, current_client, current_scopes
 from .config import Settings
 from .github import GitHubClient
@@ -63,8 +64,17 @@ def build_server(
             await store.aclose()
 
     mcp = MCPServer("ci-triage", instructions=INSTRUCTIONS, version="0.2.0", lifespan=lifespan, **auth_kwargs)
+    configure_audit_log(settings.audit_log)
 
-    @mcp.tool(annotations=READ_ONLY)
+    def tool(annotations: ToolAnnotations) -> Callable[[Callable[..., Any]], Callable[..., Any]]:
+        def register(fn: Callable[..., Any]) -> Callable[..., Any]:
+            wrapped = audited(fn.__name__, fn, current_client, scopes)
+            mcp.tool(annotations=annotations)(wrapped)
+            return wrapped
+
+        return register
+
+    @tool(READ_ONLY)
     async def list_recent_runs(
         repo: Repo,
         branch: Annotated[str | None, Field(description="Only runs for this branch")] = None,
@@ -77,7 +87,7 @@ def build_server(
         """List recent GitHub Actions workflow runs, newest first. Defaults to failed runs."""
         return await service.recent_runs(repo, branch, status, limit)
 
-    @mcp.tool(annotations=READ_ONLY)
+    @tool(READ_ONLY)
     async def get_run_failure(
         repo: Repo,
         run_id: RunId,
@@ -86,7 +96,7 @@ def build_server(
         """Show a run's failed jobs and steps, with each failing job's log trimmed to the error and the lines before it."""
         return await service.run_failure(repo, run_id, include_logs)
 
-    @mcp.tool(annotations=READ_ONLY)
+    @tool(READ_ONLY)
     async def search_issues(
         repo: Repo,
         query: Annotated[str, Field(description="Keywords, for example from an error message")],
@@ -96,12 +106,12 @@ def build_server(
         """Search the repo's issues and pull requests, for example for a known flaky test or an error message."""
         return await service.search_issues(repo, query, state, limit)
 
-    @mcp.tool(annotations=READ_ONLY)
+    @tool(READ_ONLY)
     async def find_suspect_changes(repo: Repo, run_id: RunId) -> SuspectChanges:
         """List the commits (and their PRs) between the last successful run of the same workflow and branch and this run."""
         return await service.suspect_changes(repo, run_id)
 
-    @mcp.tool(annotations=READ_ONLY)
+    @tool(READ_ONLY)
     def search_runbooks(
         query: Annotated[str, Field(description="Error text, step name or symptom")],
         limit: Annotated[int, Field(ge=1, le=10)] = 3,
@@ -109,18 +119,18 @@ def build_server(
         """Search the team's markdown runbooks and quote the best-matching sections."""
         return service.search_runbooks(query, limit)
 
-    @mcp.tool(annotations=READ_ONLY)
+    @tool(READ_ONLY)
     async def triage_run(repo: Repo, run_id: RunId) -> TriageReport:
         """One-call triage of a failed run: failing jobs and trimmed logs, related issues, suspect commits and runbooks."""
         return await service.triage(repo, run_id)
 
-    @mcp.tool(annotations=WRITE)
+    @tool(WRITE)
     async def rerun_failed_jobs(repo: Repo, run_id: RunId) -> WriteResult:
         """Re-run only the failed jobs of a completed, failed run. Needs the ci:rerun scope. Calling it again for the
         same run attempt does nothing and reports the earlier request."""
         return await writes.rerun_failed_jobs(repo, run_id)
 
-    @mcp.tool(annotations=WRITE)
+    @tool(WRITE)
     async def open_or_comment_issue(
         repo: Repo,
         error_signature: Annotated[str, Field(description="The error_signature from triage_run, used to find the existing issue")],

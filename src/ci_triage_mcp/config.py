@@ -69,6 +69,7 @@ class Settings:
     store_kind: str = "file"
     redis_url: str | None = None
     etag_cache: bool = True
+    audit_log: Path | None = None
 
     def repo_allowed(self, repo: str) -> bool:
         return repo_matches(repo, self.allowed_repos)
@@ -104,6 +105,7 @@ class Settings:
             store_kind=merged.get("CI_TRIAGE_STORE", "file"),
             redis_url=merged.get("CI_TRIAGE_REDIS_URL") or None,
             etag_cache=merged.get("CI_TRIAGE_ETAG_CACHE", "1").lower() not in ("0", "false", "no"),
+            audit_log=Path(merged["CI_TRIAGE_AUDIT_LOG"]).expanduser() if merged.get("CI_TRIAGE_AUDIT_LOG") else None,
         )
 
     @property
