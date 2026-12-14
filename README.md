@@ -83,7 +83,7 @@ How each failure is handled:
   `triage_run` falls back to searching with the failed step names.
 - **Timeouts**: each source call has its own time limit, so a slow log download doesn't hold up the
   issue search.
-- **Repo scope**: with `CI_TRIAGE_REPOS` set, any other repo is refused before a request is made.
+- **Repo scope**: a repo outside `CI_TRIAGE_REPOS` (or the caller's own list) is refused before any request is made.
 - **Secrets in logs**: GitHub masks only secrets it was told about. Before an excerpt reaches the
   model, GitHub tokens, AWS keys, JWTs, private-key blocks, common API keys, credentials in URLs and
   `password=`-style values become `[REDACTED:<kind>]`. One recorded pandas log had a
