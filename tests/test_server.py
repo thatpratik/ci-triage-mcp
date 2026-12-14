@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -162,3 +163,23 @@ async def test_log_403_without_token_explains_that_logs_need_one(github_api: res
     out = await call(Settings(allowed_repos=frozenset({REPO})), "get_run_failure", {"repo": REPO, "run_id": RUN_ID})
     assert reasons(out) == {("github_actions", "forbidden")}
     assert "needs a GITHUB_TOKEN" in out["unavailable"][0]["detail"]
+
+
+def test_allow_list_denies_by_default_and_supports_owner_patterns() -> None:
+    assert not Settings().repo_allowed(REPO)
+    assert Settings(allowed_repos=frozenset({"pandas-dev/*"})).repo_allowed("Pandas-Dev/pandas")
+    assert Settings(allowed_repos=frozenset({"pandas-dev/*"})).repo_allowed("pandas-dev/pandas-stubs")
+    assert not Settings(allowed_repos=frozenset({"pandas-dev/*"})).repo_allowed("pandas/pandas-dev")
+    assert not Settings(allowed_repos=frozenset({"pandas-dev/pandas"})).repo_allowed("pandas-dev/pandas-stubs")
+    assert Settings.from_env({"CI_TRIAGE_REPOS": "a/b, c/*"}, dotenv=Path("/nonexistent")).allowed_repos == frozenset({"a/b", "c/*"})
+
+
+async def test_empty_allow_list_refuses_reads(settings: Settings) -> None:
+    import dataclasses
+
+    with respx.mock(assert_all_called=False) as router:
+        any_call = router.route().respond(200, json={})
+        out = await call(dataclasses.replace(settings, allowed_repos=frozenset()), "list_recent_runs", {"repo": REPO})
+    assert reasons(out) == {("github_actions", "repo_not_allowed")}
+    assert "CI_TRIAGE_REPOS is empty" in out["unavailable"][0]["detail"]
+    assert not any_call.called

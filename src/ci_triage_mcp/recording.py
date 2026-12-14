@@ -8,6 +8,8 @@ from urllib.parse import urlencode
 
 import httpx
 
+from .redact import redact
+
 KEPT_HEADERS = ("content-type", "retry-after", "x-ratelimit-remaining", "x-ratelimit-reset")
 DROPPED_KEYS = frozenset({"email", "node_id", "gravatar_id", "avatar_url"})
 MAX_LOG_LINES = 3000
@@ -16,7 +18,7 @@ SECRET = re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr|github_pat|ctm)_[A-Za-z0-9_]{10,}
 
 
 def scrub_text(text: str) -> str:
-    return SECRET.sub("<redacted-token>", EMAIL.sub("<email>", text))
+    return redact(SECRET.sub("<redacted-token>", EMAIL.sub("<email>", text)))[0]
 
 
 def request_key(request: httpx.Request) -> str:

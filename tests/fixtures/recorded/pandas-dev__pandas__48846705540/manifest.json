@@ -10,7 +10,7 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "4921",
+      "x-ratelimit-remaining": "4905",
       "x-ratelimit-reset": "1797291176"
     },
     "file": "01.json"
@@ -19,7 +19,7 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "4923",
+      "x-ratelimit-remaining": "4907",
       "x-ratelimit-reset": "1797291176"
     },
     "file": "02.json"
@@ -28,7 +28,7 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "4920",
+      "x-ratelimit-remaining": "4904",
       "x-ratelimit-reset": "1797291176"
     },
     "file": "03.json"
@@ -37,7 +37,7 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "4960",
+      "x-ratelimit-remaining": "4952",
       "x-ratelimit-reset": "1797291450"
     },
     "file": "04.json"
@@ -46,7 +46,7 @@
     "status": 200,
     "headers": {
       "content-type": "application/json; charset=utf-8",
-      "x-ratelimit-remaining": "4961",
+      "x-ratelimit-remaining": "4953",
       "x-ratelimit-reset": "1797291450"
     },
     "file": "05.json"
@@ -56,7 +56,7 @@
     "headers": {
       "content-type": "application/json; charset=utf-8",
       "x-ratelimit-remaining": "23",
-      "x-ratelimit-reset": "1797288135"
+      "x-ratelimit-reset": "1797288433"
     },
     "file": "06.json"
   },
@@ -65,7 +65,7 @@
     "headers": {
       "content-type": "application/json; charset=utf-8",
       "x-ratelimit-remaining": "22",
-      "x-ratelimit-reset": "1797288135"
+      "x-ratelimit-reset": "1797288433"
     },
     "file": "07.json"
   }

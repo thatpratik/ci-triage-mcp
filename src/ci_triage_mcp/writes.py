@@ -65,7 +65,7 @@ class WriteService:
         if not REPO.match(repo):
             reason = f"repo must look like owner/name, got {repo!r}"
         elif not self.settings.allowed_repos:
-            kind, reason = "repo_not_allowed", "write tools only work on repos listed in CI_TRIAGE_REPOS"
+            kind, reason = "repo_not_allowed", "CI_TRIAGE_REPOS is empty, so no repo is allowed; list repos or owner/* patterns"
         elif not self.settings.repo_allowed(repo):
             kind, reason = "repo_not_allowed", f"{repo} is not in CI_TRIAGE_REPOS"
         elif source in self.settings.disabled_sources:

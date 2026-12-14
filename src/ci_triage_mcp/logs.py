@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 
 from .models import LogExcerpt
+from .redact import redact
 
 TIMESTAMP = re.compile(r"^﻿?\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z ")
 ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
@@ -72,9 +73,12 @@ def trim_log(
     if len(excerpt) > max_chars:
         excerpt = "...\n" + excerpt[-max_chars:]
         truncated = True
+    excerpt, kinds = redact(excerpt)
+    errors = [redact(line)[0] for line in (_error_lines(lines, marked, start, end) if anchors else [])]
     return LogExcerpt(
-        error_lines=_error_lines(lines, marked, start, end) if anchors else [],
+        error_lines=errors,
         excerpt=excerpt,
+        redactions=len(kinds),
         total_lines=total_lines if total_lines is not None else len(raw_lines),
         truncated=truncated,
     )

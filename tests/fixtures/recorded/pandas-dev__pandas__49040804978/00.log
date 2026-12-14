@@ -171,7 +171,7 @@
 2026-12-12T23:34:04.6612983Z Digest: sha256:64c8b0d31e4ab6ea665e8426ea406a94bf52de3c05b3a4a8bf713704eefa9328
 2026-12-12T23:34:04.6625989Z Status: Downloaded newer image for postgres:18
 2026-12-12T23:34:04.6635019Z docker.io/library/postgres:18
-2026-12-12T23:34:04.6654651Z ##[command]/usr/bin/docker create --name 4abb65f689ab429c828bf18c5857359c_postgres18_cbb940 --label 4b54ac --network github_network_b6028dcf1d4a4b27b66028e7773c87ec --network-alias postgres -p 5432:5432 --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5 -e "PGUSER=postgres" -e "POSTGRES_USER=postgres" -e "POSTGRES_PASSWORD=postgres" -e "POSTGRES_DB=pandas" -e GITHUB_ACTIONS=true -e CI=true postgres:18
+2026-12-12T23:34:04.6654651Z ##[command]/usr/bin/docker create --name 4abb65f689ab429c828bf18c5857359c_postgres18_cbb940 --label 4b54ac --network github_network_b6028dcf1d4a4b27b66028e7773c87ec --network-alias postgres -p 5432:5432 --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5 -e "PGUSER=postgres" -e "POSTGRES_USER=postgres" -e "POSTGRES_PASSWORD=[REDACTED:secret_value]" -e "POSTGRES_DB=pandas" -e GITHUB_ACTIONS=true -e CI=true postgres:18
 2026-12-12T23:34:04.6915456Z 23b71a8ea03ecb5052949e3f7baa1d8bf430935b4f1cbf4190e142223d3b82f9
 2026-12-12T23:34:04.6933146Z ##[command]/usr/bin/docker start 23b71a8ea03ecb5052949e3f7baa1d8bf430935b4f1cbf4190e142223d3b82f9
 2026-12-12T23:34:04.8387263Z 23b71a8ea03ecb5052949e3f7baa1d8bf430935b4f1cbf4190e142223d3b82f9

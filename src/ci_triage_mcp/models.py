@@ -55,6 +55,7 @@ class LogExcerpt(BaseModel):
     excerpt: str
     total_lines: int
     truncated: bool
+    redactions: int = 0
 
 
 class FailedJob(BaseModel):

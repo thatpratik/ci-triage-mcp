@@ -33,7 +33,11 @@ async def test_recorded_run_replays_to_the_same_report(case_dir: Path) -> None:
             return httpx.Response(599, json={"message": f"not recorded: {key}"})
         return responses[key]
 
-    settings = Settings(github_token="replay" if case.get("authenticated") else None, runbook_dirs=(RUNBOOKS,))
+    settings = Settings(
+        github_token="replay" if case.get("authenticated") else None,
+        runbook_dirs=(RUNBOOKS,),
+        allowed_repos=frozenset({case["repo"].lower()}),
+    )
     with respx.mock() as router:
         router.route(host="api.github.com").mock(side_effect=handler)
         async with Client(build_server(settings)) as client:

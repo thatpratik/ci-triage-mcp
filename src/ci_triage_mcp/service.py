@@ -106,7 +106,9 @@ class TriageService:
             return Unavailable(
                 source=source,
                 reason="repo_not_allowed",
-                detail=f"{repo} is not in CI_TRIAGE_REPOS",
+                detail=f"{repo} is not in CI_TRIAGE_REPOS"
+                if self.settings.allowed_repos
+                else "CI_TRIAGE_REPOS is empty, so no repo is allowed; list repos or owner/* patterns",
             )
         return self.source_gate(source, scope)
 

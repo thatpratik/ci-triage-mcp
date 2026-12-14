@@ -18,6 +18,15 @@ def _load_dotenv(path: Path) -> dict[str, str]:
     return values
 
 
+def repo_matches(repo: str, patterns: frozenset[str]) -> bool:
+    owner, _, name = repo.lower().partition("/")
+    for pattern in patterns:
+        p_owner, _, p_name = pattern.lower().partition("/")
+        if p_owner == owner and p_name in ("*", name):
+            return True
+    return False
+
+
 def _csv(value: str) -> frozenset[str]:
     return frozenset(v.strip() for v in value.replace(" ", ",").split(",") if v.strip())
 
@@ -42,7 +51,7 @@ class Settings:
     issuer_url: str | None = None
 
     def repo_allowed(self, repo: str) -> bool:
-        return not self.allowed_repos or repo.lower() in self.allowed_repos
+        return repo_matches(repo, self.allowed_repos)
 
     @classmethod
     def from_env(cls, env: dict[str, str] | None = None, dotenv: Path | None = None) -> Settings:

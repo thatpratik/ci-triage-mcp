@@ -16,7 +16,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 async def record(repo: str, run_id: int, out: Path) -> None:
     settings = Settings.from_env(dotenv=ROOT / ".env")
-    settings = Settings(**{**settings.__dict__, "runbook_dirs": (ROOT / "runbooks",)})
+    settings = Settings(
+        **{**settings.__dict__, "runbook_dirs": (ROOT / "runbooks",), "allowed_repos": frozenset({repo.lower()})}
+    )
     host = settings.github_api_url.split("://", 1)[-1].split("/", 1)[0]
     transport = RecordingTransport(host)
     client = GitHubClient(settings, transport=transport)
