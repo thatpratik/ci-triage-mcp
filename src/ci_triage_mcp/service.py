@@ -1,0 +1,367 @@
+from __future__ import annotations
+
+import re
+from collections.abc import Awaitable, Callable
+from typing import Any, Literal, TypeVar
+
+import anyio
+
+from .config import Settings
+from .github import GitHubClient, GitHubError
+from .logs import error_signature, trim_log
+from .models import (
+    CommitInfo,
+    FailedJob,
+    FailedStep,
+    IssueHit,
+    IssueSearch,
+    LogExcerpt,
+    RecentRuns,
+    RunbookHit,
+    RunbookSearch,
+    RunFailure,
+    RunSummary,
+    Source,
+    SuspectChanges,
+    TriageReport,
+    Unavailable,
+)
+from .runbooks import RunbookIndex, tokenize
+
+REPO = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]*/[A-Za-z0-9_.\-]+$")
+FAILED_CONCLUSIONS = frozenset({"failure", "timed_out", "cancelled", "startup_failure", "action_required"})
+MAX_LOG_JOBS = 3
+MAX_PR_LOOKUPS = 10
+
+T = TypeVar("T")
+
+
+def run_summary(run: dict[str, Any]) -> RunSummary:
+    head_commit = run.get("head_commit") or {}
+    message = head_commit.get("message") or ""
+    return RunSummary(
+        id=int(run["id"]),
+        name=run.get("name"),
+        workflow_id=run.get("workflow_id"),
+        branch=run.get("head_branch"),
+        event=run.get("event"),
+        status=run.get("status"),
+        conclusion=run.get("conclusion"),
+        head_sha=run.get("head_sha", ""),
+        commit_title=message.splitlines()[0] if message else None,
+        run_attempt=run.get("run_attempt"),
+        created_at=run.get("created_at"),
+        url=run.get("html_url"),
+    )
+
+
+def failed_job(job: dict[str, Any]) -> FailedJob:
+    steps = [
+        FailedStep(number=int(s.get("number", 0)), name=s.get("name", ""), conclusion=s.get("conclusion"))
+        for s in job.get("steps") or []
+        if s.get("conclusion") in FAILED_CONCLUSIONS
+    ]
+    return FailedJob(
+        id=int(job["id"]),
+        name=job.get("name", ""),
+        conclusion=job.get("conclusion"),
+        failed_steps=steps,
+        url=job.get("html_url"),
+    )
+
+
+def search_terms(text: str, max_terms: int = 4) -> str:
+    seen: list[str] = []
+    for token in tokenize(text):
+        if len(token) < 3 or token.isdigit() or token in seen:
+            continue
+        seen.append(token)
+        if len(seen) == max_terms:
+            break
+    return " ".join(seen)
+
+
+class TriageService:
+    def __init__(self, settings: Settings, github: GitHubClient) -> None:
+        self.settings = settings
+        self.github = github
+
+    def _gate(self, repo: str, source: Source) -> Unavailable | None:
+        if not REPO.match(repo):
+            return Unavailable(source=source, reason="invalid_input", detail=f"repo must look like owner/name, got {repo!r}")
+        if not self.settings.repo_allowed(repo):
+            return Unavailable(
+                source=source,
+                reason="repo_not_allowed",
+                detail=f"{repo} is not in CI_TRIAGE_REPOS",
+            )
+        return None
+
+    @staticmethod
+    def _unavailable(source: Source, error: GitHubError) -> Unavailable:
+        return Unavailable(source=source, reason=error.reason, detail=error.detail, retry_after_s=error.retry_after_s)
+
+    async def _guard(
+        self, source: Source, timeout_s: float, call: Callable[[], Awaitable[T]], unavailable: list[Unavailable]
+    ) -> T | None:
+        try:
+            with anyio.fail_after(timeout_s):
+                return await call()
+        except GitHubError as error:
+            unavailable.append(self._unavailable(source, error))
+        except TimeoutError:
+            unavailable.append(
+                Unavailable(source=source, reason="timeout", detail=f"{source} gave no answer within {timeout_s:.0f}s")
+            )
+        return None
+
+    async def recent_runs(
+        self, repo: str, branch: str | None, status: str | None, limit: int
+    ) -> RecentRuns:
+        unavailable: list[Unavailable] = []
+        if gate := self._gate(repo, "github_actions"):
+            return RecentRuns(repo=repo, runs=[], unavailable=[gate])
+        runs = await self._guard(
+            "github_actions",
+            self.settings.github_timeout_s * 2,
+            lambda: self.github.list_runs(repo, branch=branch, status=status, per_page=max(1, min(limit, 50))),
+            unavailable,
+        )
+        return RecentRuns(repo=repo, runs=[run_summary(r) for r in (runs or [])][:limit], unavailable=unavailable)
+
+    async def _job_log(self, repo: str, job: FailedJob) -> LogExcerpt:
+        try:
+            lines, total, truncated = await self.github.job_log_tail(repo, job.id)
+        except GitHubError as error:
+            detail = f"log for job {job.id} ({job.name}): {error.detail}"
+            if error.reason in ("logs_expired", "not_found"):
+                detail += "; job logs are only kept for the repo's retention period"
+            raise GitHubError(error.reason, detail, error.retry_after_s) from error
+        return trim_log(lines, total_lines=total, already_truncated=truncated)
+
+    async def run_failure(self, repo: str, run_id: int, include_logs: bool = True) -> RunFailure:
+        unavailable: list[Unavailable] = []
+        if gate := self._gate(repo, "github_actions"):
+            return RunFailure(repo=repo, run=None, failed_jobs=[], unavailable=[gate])
+        timeout = self.settings.github_timeout_s * 2
+        run_data = await self._guard("github_actions", timeout, lambda: self.github.get_run(repo, run_id), unavailable)
+        jobs_data = await self._guard("github_actions", timeout, lambda: self.github.list_jobs(repo, run_id), unavailable)
+        run = run_summary(run_data) if run_data else None
+        jobs = [failed_job(j) for j in (jobs_data or []) if j.get("conclusion") in FAILED_CONCLUSIONS]
+        if include_logs and jobs:
+            log_jobs = jobs[:MAX_LOG_JOBS]
+            results: dict[int, LogExcerpt | None] = {}
+
+            async def fetch(job: FailedJob) -> None:
+                results[job.id] = await self._guard(
+                    "github_actions", self.settings.log_timeout_s + 5, lambda: self._job_log(repo, job), unavailable
+                )
+
+            async with anyio.create_task_group() as tg:
+                for job in log_jobs:
+                    tg.start_soon(fetch, job)
+            for job in log_jobs:
+                job.log = results.get(job.id)
+            if len(jobs) > MAX_LOG_JOBS:
+                unavailable.append(
+                    Unavailable(
+                        source="github_actions",
+                        reason="partial",
+                        detail=f"logs fetched for the first {MAX_LOG_JOBS} of {len(jobs)} failed jobs",
+                    )
+                )
+        return RunFailure(repo=repo, run=run, failed_jobs=jobs, unavailable=unavailable)
+
+    async def search_issues(
+        self, repo: str, query: str, state: Literal["open", "closed", "all"], limit: int
+    ) -> IssueSearch:
+        unavailable: list[Unavailable] = []
+        if gate := self._gate(repo, "github_issues"):
+            return IssueSearch(repo=repo, query=query, total_count=0, results=[], unavailable=[gate])
+        cleaned = re.sub(r"\s+", " ", re.sub(r"[\"\\:<>]", " ", query)).strip()
+        if not cleaned:
+            return IssueSearch(
+                repo=repo,
+                query=query,
+                total_count=0,
+                results=[],
+                unavailable=[Unavailable(source="github_issues", reason="invalid_input", detail="query is empty")],
+            )
+        q = f"repo:{repo} {cleaned[:200]}"
+        if state != "all":
+            q += f" state:{state}"
+        data = await self._guard(
+            "github_issues",
+            self.settings.github_timeout_s * 2,
+            lambda: self.github.search_issues(q, max(1, min(limit, 50))),
+            unavailable,
+        )
+        hits = [
+            IssueHit(
+                number=int(item["number"]),
+                title=item.get("title", ""),
+                state=item.get("state", ""),
+                is_pull_request="pull_request" in item,
+                labels=[label.get("name", "") for label in item.get("labels") or []],
+                updated_at=item.get("updated_at"),
+                url=item.get("html_url", ""),
+            )
+            for item in (data or {}).get("items", [])
+        ][:limit]
+        if data and data.get("incomplete_results"):
+            unavailable.append(
+                Unavailable(source="github_issues", reason="partial", detail="GitHub search returned incomplete results")
+            )
+        return IssueSearch(
+            repo=repo,
+            query=q,
+            total_count=int((data or {}).get("total_count", 0)),
+            results=hits,
+            unavailable=unavailable,
+        )
+
+    async def suspect_changes(self, repo: str, run_id: int, run_data: dict[str, Any] | None = None) -> SuspectChanges:
+        unavailable: list[Unavailable] = []
+        empty = dict(repo=repo, failing_sha=None, last_good_sha=None, last_good_run_id=None, commits=[], truncated=False)
+        if gate := self._gate(repo, "github_actions"):
+            return SuspectChanges(**empty, unavailable=[gate])
+        timeout = self.settings.github_timeout_s * 2
+        if run_data is None:
+            run_data = await self._guard("github_actions", timeout, lambda: self.github.get_run(repo, run_id), unavailable)
+        if not run_data:
+            return SuspectChanges(**empty, unavailable=unavailable)
+        failing_sha = run_data.get("head_sha")
+        workflow_id = run_data.get("workflow_id")
+        branch = run_data.get("head_branch")
+        created = run_data.get("created_at") or ""
+        good_runs = await self._guard(
+            "github_actions",
+            timeout,
+            lambda: self.github.get_json(
+                f"/repos/{repo}/actions/workflows/{workflow_id}/runs",
+                {"branch": branch, "status": "success", "per_page": 20},
+            ),
+            unavailable,
+        )
+        previous = [
+            r for r in (good_runs or {}).get("workflow_runs", []) if (r.get("created_at") or "") < created and r.get("head_sha") != failing_sha
+        ]
+        if not previous:
+            if good_runs is not None:
+                unavailable.append(
+                    Unavailable(
+                        source="github_actions",
+                        reason="not_found",
+                        detail=f"no earlier successful run of this workflow on {branch} in the last 20 successes",
+                    )
+                )
+            return SuspectChanges(**{**empty, "failing_sha": failing_sha}, unavailable=unavailable)
+        last_good = previous[0]
+        last_good_sha = last_good.get("head_sha")
+        comparison = await self._guard(
+            "github_issues", timeout, lambda: self.github.compare(repo, last_good_sha, failing_sha), unavailable
+        )
+        raw_commits = (comparison or {}).get("commits", [])
+        commits = [
+            CommitInfo(
+                sha=c["sha"],
+                title=((c.get("commit") or {}).get("message") or "").splitlines()[0] if (c.get("commit") or {}).get("message") else "",
+                author=((c.get("author") or {}).get("login")) or ((c.get("commit") or {}).get("author") or {}).get("name"),
+                url=c.get("html_url"),
+            )
+            for c in reversed(raw_commits)
+        ]
+        pr_errors: list[Unavailable] = []
+
+        async def attach_prs(commit: CommitInfo) -> None:
+            pulls = await self._guard(
+                "github_issues", timeout, lambda: self.github.pulls_for_commit(repo, commit.sha), pr_errors
+            )
+            commit.pull_requests = [int(p["number"]) for p in pulls or []]
+
+        async with anyio.create_task_group() as tg:
+            for commit in commits[:MAX_PR_LOOKUPS]:
+                tg.start_soon(attach_prs, commit)
+        if pr_errors:
+            unavailable.append(pr_errors[0])
+        total = int((comparison or {}).get("total_commits", len(raw_commits)))
+        return SuspectChanges(
+            repo=repo,
+            failing_sha=failing_sha,
+            last_good_sha=last_good_sha,
+            last_good_run_id=last_good.get("id"),
+            commits=commits,
+            truncated=total > len(raw_commits),
+            unavailable=unavailable,
+        )
+
+    def search_runbooks(self, query: str, limit: int) -> RunbookSearch:
+        if not self.settings.runbook_dirs:
+            return RunbookSearch(
+                query=query,
+                results=[],
+                unavailable=[
+                    Unavailable(source="runbooks", reason="not_configured", detail="set CI_TRIAGE_RUNBOOK_DIRS")
+                ],
+            )
+        index, problems = RunbookIndex.from_dirs(self.settings.runbook_dirs)
+        unavailable = [Unavailable(source="runbooks", reason="not_found", detail=p) for p in problems]
+        hits: list[RunbookHit] = index.search(query, limit=max(1, min(limit, 10)))
+        return RunbookSearch(query=query, results=hits, unavailable=unavailable)
+
+    async def triage(self, repo: str, run_id: int) -> TriageReport:
+        failure = await self.run_failure(repo, run_id)
+        unavailable = list(failure.unavailable)
+        error_lines = [line for job in failure.failed_jobs if job.log for line in job.log.error_lines]
+        signature = error_signature(error_lines)
+        step_names = " ".join(s.name for job in failure.failed_jobs for s in job.failed_steps)
+        query_text = " ".join(filter(None, [signature, step_names])) or " ".join(j.name for j in failure.failed_jobs)
+
+        issues: IssueSearch | None = None
+        suspects: SuspectChanges | None = None
+
+        async def run_issues() -> None:
+            nonlocal issues
+            terms = search_terms(signature or query_text)
+            if terms:
+                issues = await self.search_issues(repo, terms, "all", 5)
+
+        async def run_suspects() -> None:
+            nonlocal suspects
+            if failure.run is not None:
+                suspects = await self.suspect_changes(repo, run_id)
+
+        async with anyio.create_task_group() as tg:
+            tg.start_soon(run_issues)
+            tg.start_soon(run_suspects)
+
+        runbooks = self.search_runbooks(query_text, 3) if query_text.strip() else None
+        for part in (issues, suspects, runbooks):
+            if part is not None:
+                unavailable.extend(part.unavailable)
+        if issues is None and failure.run is not None:
+            unavailable.append(
+                Unavailable(source="github_issues", reason="partial", detail="no error text to search issues with")
+            )
+        return TriageReport(
+            repo=repo,
+            run=failure.run,
+            failed_jobs=failure.failed_jobs,
+            error_signature=signature,
+            related_issues=issues.results if issues else [],
+            suspect_commits=suspects.commits if suspects else [],
+            last_good_sha=suspects.last_good_sha if suspects else None,
+            runbooks=runbooks.results if runbooks else [],
+            unavailable=_dedupe(unavailable),
+        )
+
+
+def _dedupe(items: list[Unavailable]) -> list[Unavailable]:
+    seen: set[tuple[str, str, str]] = set()
+    out: list[Unavailable] = []
+    for item in items:
+        key = (item.source, item.reason, item.detail)
+        if key not in seen:
+            seen.add(key)
+            out.append(item)
+    return out

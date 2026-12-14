@@ -1,0 +1,138 @@
+from __future__ import annotations
+
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+Source = Literal["github_actions", "github_issues", "runbooks"]
+Reason = Literal[
+    "not_configured",
+    "repo_not_allowed",
+    "unauthorized",
+    "forbidden",
+    "not_found",
+    "logs_expired",
+    "rate_limited",
+    "timeout",
+    "upstream_error",
+    "invalid_input",
+    "partial",
+]
+
+
+class Unavailable(BaseModel):
+    source: Source
+    reason: Reason
+    detail: str
+    retry_after_s: int | None = None
+
+
+class RunSummary(BaseModel):
+    id: int
+    name: str | None
+    workflow_id: int | None
+    branch: str | None
+    event: str | None
+    status: str | None
+    conclusion: str | None
+    head_sha: str
+    commit_title: str | None
+    run_attempt: int | None
+    created_at: str | None
+    url: str | None
+
+
+class FailedStep(BaseModel):
+    number: int
+    name: str
+    conclusion: str | None
+
+
+class LogExcerpt(BaseModel):
+    error_lines: list[str]
+    excerpt: str
+    total_lines: int
+    truncated: bool
+
+
+class FailedJob(BaseModel):
+    id: int
+    name: str
+    conclusion: str | None
+    failed_steps: list[FailedStep]
+    url: str | None
+    log: LogExcerpt | None = None
+
+
+class IssueHit(BaseModel):
+    number: int
+    title: str
+    state: str
+    is_pull_request: bool
+    labels: list[str]
+    updated_at: str | None
+    url: str
+
+
+class CommitInfo(BaseModel):
+    sha: str
+    title: str
+    author: str | None
+    url: str | None
+    pull_requests: list[int] = Field(default_factory=list)
+
+
+class RunbookHit(BaseModel):
+    path: str
+    heading: str
+    score: float
+    quote: str
+
+
+class RecentRuns(BaseModel):
+    repo: str
+    runs: list[RunSummary]
+    unavailable: list[Unavailable]
+
+
+class RunFailure(BaseModel):
+    repo: str
+    run: RunSummary | None
+    failed_jobs: list[FailedJob]
+    unavailable: list[Unavailable]
+
+
+class IssueSearch(BaseModel):
+    repo: str
+    query: str
+    total_count: int
+    results: list[IssueHit]
+    unavailable: list[Unavailable]
+
+
+class SuspectChanges(BaseModel):
+    repo: str
+    failing_sha: str | None
+    last_good_sha: str | None
+    last_good_run_id: int | None
+    commits: list[CommitInfo]
+    truncated: bool
+    unavailable: list[Unavailable]
+
+
+class RunbookSearch(BaseModel):
+    query: str
+    results: list[RunbookHit]
+    unavailable: list[Unavailable]
+
+
+class TriageReport(BaseModel):
+    repo: str
+    run: RunSummary | None
+    failed_jobs: list[FailedJob]
+    error_signature: str | None
+    related_issues: list[IssueHit]
+    suspect_commits: list[CommitInfo]
+    last_good_sha: str | None
+    runbooks: list[RunbookHit]
+    unavailable: list[Unavailable]

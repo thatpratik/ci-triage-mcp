@@ -1,0 +1,55 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 501,
+      "run_id": 9001,
+      "name": "test (3.12)",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/acme/widgets/actions/runs/9001/job/501",
+      "steps": [
+        {
+          "name": "Set up job",
+          "number": 1,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Install dependencies",
+          "number": 3,
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run tests",
+          "number": 4,
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "number": 7,
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "id": 502,
+      "run_id": 9001,
+      "name": "lint",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/acme/widgets/actions/runs/9001/job/502",
+      "steps": [
+        {
+          "name": "Run ruff",
+          "number": 3,
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ]
+}

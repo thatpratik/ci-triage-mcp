@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "ci-triage": {
+      "command": "uv",
+      "args": ["run", "--quiet", "ci-triage-mcp"],
+      "env": {
+        "CI_TRIAGE_RUNBOOK_DIRS": "runbooks"
+      }
+    }
+  }
+}

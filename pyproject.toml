@@ -1,0 +1,28 @@
+[project]
+name = "ci-triage-mcp"
+version = "0.1.0"
+description = "MCP server that helps an agent triage failing CI builds: GitHub Actions, Issues and PRs, and runbooks."
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "mcp>=2.3,<3",
+]
+
+readme = "README.md"
+
+[project.scripts]
+ci-triage-mcp = "ci_triage_mcp.__main__:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "anyio>=4.16.0",
+    "pytest>=9.2.0",
+    "respx>=0.23.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,55 @@
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+
+
+def _load_dotenv(path: Path) -> dict[str, str]:
+    values: dict[str, str] = {}
+    if not path.is_file():
+        return values
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        values[key.strip()] = value.strip().strip('"').strip("'")
+    return values
+
+
+@dataclass(frozen=True)
+class Settings:
+    github_token: str | None = None
+    github_api_url: str = "https://api.github.com"
+    allowed_repos: frozenset[str] = field(default_factory=frozenset)
+    runbook_dirs: tuple[Path, ...] = ()
+    github_timeout_s: float = 15.0
+    log_timeout_s: float = 30.0
+    max_log_bytes: int = 5_000_000
+    max_rate_limit_wait_s: float = 10.0
+
+    def repo_allowed(self, repo: str) -> bool:
+        return not self.allowed_repos or repo.lower() in self.allowed_repos
+
+    @classmethod
+    def from_env(cls, env: dict[str, str] | None = None, dotenv: Path | None = None) -> Settings:
+        merged: dict[str, str] = {}
+        merged.update(_load_dotenv(dotenv or Path.cwd() / ".env"))
+        merged.update(env if env is not None else dict(os.environ))
+        repos = frozenset(
+            r.strip().lower() for r in merged.get("CI_TRIAGE_REPOS", "").split(",") if r.strip()
+        )
+        dirs = tuple(
+            Path(d).expanduser() for d in merged.get("CI_TRIAGE_RUNBOOK_DIRS", "").split(os.pathsep) if d.strip()
+        )
+        return cls(
+            github_token=merged.get("GITHUB_TOKEN") or None,
+            github_api_url=merged.get("GITHUB_API_URL", "https://api.github.com").rstrip("/"),
+            allowed_repos=repos,
+            runbook_dirs=dirs,
+            github_timeout_s=float(merged.get("CI_TRIAGE_GITHUB_TIMEOUT_S", 15.0)),
+            log_timeout_s=float(merged.get("CI_TRIAGE_LOG_TIMEOUT_S", 30.0)),
+            max_log_bytes=int(merged.get("CI_TRIAGE_MAX_LOG_BYTES", 5_000_000)),
+            max_rate_limit_wait_s=float(merged.get("CI_TRIAGE_MAX_RATE_LIMIT_WAIT_S", 10.0)),
+        )
