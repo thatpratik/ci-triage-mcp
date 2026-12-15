@@ -30,6 +30,10 @@ dev = [
     "pytest>=9.2.0",
     "respx>=0.23.1",
 ]
+eval = [
+    "anthropic>=2.21",
+    "groq>=1.7",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
