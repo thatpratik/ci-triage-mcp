@@ -100,7 +100,8 @@ async def main_async(args: argparse.Namespace) -> None:
     out_dir = RESULTS / f"{stamp}_{args.model.replace(':', '_').replace('/', '-')}_{args.label}"
     out_dir.mkdir(parents=True, exist_ok=True)
     configure_audit_log(out_dir / "audit.jsonl")
-    agent = make_agent(args.model)
+    agent = make_agent(args.model, patient=args.patient)
+    partial = out_dir / "results.partial.jsonl"
     rows: list[dict[str, Any]] = []
     semaphore = asyncio.Semaphore(args.concurrency)
 
@@ -110,6 +111,8 @@ async def main_async(args: argparse.Namespace) -> None:
                 row = await run_task(agent, task, out_dir / "state" / str(attempt), args.label)
                 row["attempt"] = attempt
                 rows.append(row)
+                with partial.open("a") as handle:
+                    handle.write(json.dumps(row, ensure_ascii=False) + "\n")
                 mark = "PASS" if row["pass"] else "FAIL"
                 failed = [k for k, v in row["checks"].items() if not v["pass"]]
                 print(f"{mark} {task['id']} {failed if failed else ''}", flush=True)
@@ -133,6 +136,7 @@ def main() -> None:
     parser.add_argument("--only", nargs="*", help="task ids to run")
     parser.add_argument("--repeats", type=int, default=1)
     parser.add_argument("--concurrency", type=int, default=1)
+    parser.add_argument("--patient", action="store_true", help="wait out long provider rate limits instead of failing the task")
     asyncio.run(main_async(parser.parse_args()))
 
 

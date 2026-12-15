@@ -101,23 +101,26 @@ class AnthropicAgent:
 
 
 class GroqAgent:
-    def __init__(self, model: str = "openai/gpt-oss-120b", max_steps: int = 12) -> None:
+    def __init__(self, model: str = "openai/gpt-oss-120b", max_steps: int = 12, patient: bool = False) -> None:
         import groq
 
         self.groq = groq
+        self.patient = patient
         self.client = groq.AsyncGroq(max_retries=0)
         self.model = model
         self.max_steps = max_steps
         self.label = f"groq:{model}"
 
     async def _complete(self, **kwargs: Any) -> Any:
-        for attempt in range(8):
+        attempts = 200 if self.patient else 8
+        cap = 1800 if self.patient else 90
+        for attempt in range(attempts):
             try:
                 return await self.client.chat.completions.create(**kwargs)
             except self.groq.RateLimitError as exc:
                 retry_after = exc.response.headers.get("retry-after")
                 wait = float(retry_after) if retry_after else 10.0 * (attempt + 1)
-                await asyncio.sleep(min(wait, 90))
+                await asyncio.sleep(min(wait + 1, cap))
         raise RuntimeError("Groq rate limit persisted after retries")
 
     async def run(
@@ -163,13 +166,13 @@ class GroqAgent:
                 transcript.error = "max_steps"
 
 
-def make_agent(spec: str) -> Agent:
+def make_agent(spec: str, patient: bool = False) -> Agent:
     provider, _, rest = spec.partition(":")
     if provider == "anthropic":
         model, _, effort = rest.partition(":")
         return AnthropicAgent(model or "claude-opus-5-5", effort or "medium")
     if provider == "groq":
-        return GroqAgent(rest or "openai/gpt-oss-120b")
+        return GroqAgent(rest or "openai/gpt-oss-120b", patient=patient)
     raise ValueError(f"unknown model spec {spec!r}; use anthropic:<model>[:effort] or groq:<model>")
 
 
