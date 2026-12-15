@@ -95,7 +95,12 @@ def build_server(
         run_id: RunId,
         include_logs: Annotated[bool, Field(description="Fetch and trim the failing jobs' logs")] = True,
         excerpt_chars: Annotated[
-            int, Field(ge=500, le=12000, description="Longest log excerpt per job, in characters")
+            int,
+            Field(
+                ge=500,
+                le=12000,
+                description="Longest log excerpt per job, in characters; all excerpts together are kept under 9,000",
+            ),
         ] = 3000,
     ) -> RunFailure:
         """Show a run's failed jobs and steps, with each failing job's log trimmed to the error and the lines before it."""

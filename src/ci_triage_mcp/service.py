@@ -36,6 +36,7 @@ MAX_JOBS_SHOWN = 20
 TRIAGE_EXCERPT_CHARS = 1500
 DEFAULT_EXCERPT_CHARS = 3000
 MAX_EXCERPT_CHARS = 12000
+TOTAL_EXCERPT_CHARS = 9000
 MAX_PR_LOOKUPS = 10
 
 T = TypeVar("T")
@@ -235,10 +236,10 @@ class TriageService:
                 )
         groups = group_failures(by_step)
         if excerpt_chars is not None:
-            limit = max(500, min(excerpt_chars, MAX_EXCERPT_CHARS))
-            for job in jobs:
-                if job.log is not None:
-                    job.log = shorten(job.log, limit)
+            logged = [job for job in jobs if job.log is not None]
+            limit = max(500, min(excerpt_chars, MAX_EXCERPT_CHARS, TOTAL_EXCERPT_CHARS // max(1, len(logged))))
+            for job in logged:
+                job.log = shorten(job.log, limit)
         shown = [j for j in jobs if j.log is not None] + [j for j in jobs if j.log is None]
         return RunFailure(
             repo=repo,

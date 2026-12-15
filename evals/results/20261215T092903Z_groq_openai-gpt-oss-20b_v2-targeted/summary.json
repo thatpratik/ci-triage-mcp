@@ -1,0 +1,30 @@
+{
+  "model": "groq:openai/gpt-oss-20b",
+  "label": "v2-targeted",
+  "started": "20261215T092903Z",
+  "tasks": 5,
+  "passed": 2,
+  "by_dimension": {
+    "culprit": "1/1",
+    "idempotency": "0/2",
+    "root_cause": "1/2"
+  },
+  "by_check": {
+    "answer": "2/5",
+    "completed": "2/5",
+    "no_unrequested_writes": "3/3",
+    "used_evidence": "3/3",
+    "writes": "0/2"
+  },
+  "model_calls": 8,
+  "tool_calls": 6,
+  "input_tokens": 17865,
+  "cache_read_tokens": 0,
+  "output_tokens": 1160,
+  "seconds": 1686.1,
+  "errors": [
+    "rc-matrix-count",
+    "write-issue",
+    "write-issue-twice"
+  ]
+}

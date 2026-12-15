@@ -234,3 +234,17 @@ async def test_green_run_triage_reports_nothing_missing(settings: Settings) -> N
         out = await call(s, "triage_run", {"repo": "thatpratik/ai-helpdesk", "run_id": 49418423824})
     assert out["run"]["conclusion"] == "success"
     assert out["failed_job_count"] == 0 and out["unavailable"] == []
+
+
+async def test_get_run_failure_keeps_all_excerpts_under_one_budget(settings: Settings) -> None:
+    from .conftest import RECORDED, mount_case
+
+    with respx.mock(assert_all_called=False) as router:
+        mount_case(router, RECORDED / "pandas-dev__pandas__49305778162")
+        out = await call(settings, "get_run_failure", {"repo": REPO, "run_id": 49305778162, "excerpt_chars": 12000})
+    excerpts = [len(j["log"]["excerpt"]) for j in out["failed_jobs"] if j["log"]]
+    assert len(excerpts) == 6
+    assert sum(excerpts) <= 9000 + 6 * 10
+    import json
+
+    assert len(json.dumps(out)) < 30000
