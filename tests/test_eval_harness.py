@@ -95,8 +95,7 @@ async def test_repeated_rerun_posts_once_and_viewer_cannot_write(tmp_path: Path)
 async def test_issue_write_and_unrequested_write_detection(tmp_path: Path) -> None:
     task = BY_ID["write-issue"]
     repo, run = run_ids(task)
-    sig = "parseCategory accepts a known category with whitespace and case noise"
-    args = {"repo": repo, "error_signature": sig, "title": "CI: parseCategory", "body": "evidence", "run_id": run}
+    args = {"repo": repo, "title": "CI: parseCategory", "body": "evidence", "run_id": run}
     agent = ScriptedAgent([("open_or_comment_issue", args)], "Opened #9001.")
     row = await run_task(agent, task, tmp_path, "test")
     assert agent.results[0]["outcome"] == "issue_opened" and row["pass"], row["checks"]

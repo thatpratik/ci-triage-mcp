@@ -1,0 +1,23 @@
+{
+  "model": "groq:openai/gpt-oss-120b",
+  "label": "smoke",
+  "started": "20261215T090639Z",
+  "tasks": 1,
+  "passed": 1,
+  "by_dimension": {
+    "root_cause": "1/1"
+  },
+  "by_check": {
+    "answer": "1/1",
+    "completed": "1/1",
+    "no_unrequested_writes": "1/1",
+    "used_evidence": "1/1"
+  },
+  "model_calls": 2,
+  "tool_calls": 1,
+  "input_tokens": 4539,
+  "cache_read_tokens": 0,
+  "output_tokens": 578,
+  "seconds": 2.8,
+  "errors": []
+}

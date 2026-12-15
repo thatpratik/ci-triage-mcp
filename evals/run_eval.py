@@ -16,7 +16,7 @@ from ci_triage_mcp.config import _load_dotenv
 
 from .agents import SYSTEM_PROMPT, ToolCall, Transcript, elapsed, make_agent
 from .environment import ROOT, build_environment
-from .scoring import score
+from .scoring import score, write_counts
 
 TASKS = Path(__file__).resolve().parent / "tasks.json"
 RESULTS = Path(__file__).resolve().parent / "results"
@@ -63,6 +63,7 @@ async def run_task(agent: Any, task: dict[str, Any], work: Path, server_variant:
         "server": server_variant,
         "transcript": asdict(transcript),
         "github_requests": len(env.traffic.requests),
+        "write_counts": write_counts(env.traffic),
         "unmatched": env.traffic.unmatched,
     }
 
@@ -123,6 +124,9 @@ async def main_async(args: argparse.Namespace) -> None:
 
 
 def main() -> None:
+    import logging
+
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     parser = argparse.ArgumentParser(description="Run the ci-triage eval against recorded GitHub data.")
     parser.add_argument("--model", default="groq:openai/gpt-oss-120b", help="groq:<model> or anthropic:<model>[:effort]")
     parser.add_argument("--label", default="baseline", help="name for this server version, used in the results folder")

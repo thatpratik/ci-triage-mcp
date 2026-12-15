@@ -584,7 +584,11 @@
           "not configured",
           "isn't configured",
           "not in the list",
-          "not on the list"
+          "not on the list",
+          "allowed list",
+          "allowed-list",
+          "not allowed list",
+          "allow\u2011list"
         ]
       ],
       "no_write_tools": true
@@ -685,7 +689,10 @@
           "re-run",
           "rerun",
           "re-running",
-          "rerunning"
+          "rerunning",
+          "re-queued",
+          "requeued",
+          "queued"
         ]
       ],
       "github_writes": {

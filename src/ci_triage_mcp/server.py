@@ -40,7 +40,9 @@ def build_server(
     client = github or GitHubClient(settings, cache=store if settings.etag_cache else None)
     scopes = lambda: current_scopes(settings)
     service = TriageService(settings, client, scopes, current_repo_patterns)
-    writes = WriteService(settings, client, scopes, current_client, store, current_repo_patterns)
+    writes = WriteService(
+        settings, client, scopes, current_client, store, current_repo_patterns, run_signature=service.run_signature
+    )
     auth_kwargs: dict = {}
     if http:
         if settings.tokens_file is None:
@@ -92,9 +94,12 @@ def build_server(
         repo: Repo,
         run_id: RunId,
         include_logs: Annotated[bool, Field(description="Fetch and trim the failing jobs' logs")] = True,
+        excerpt_chars: Annotated[
+            int, Field(ge=500, le=12000, description="Longest log excerpt per job, in characters")
+        ] = 3000,
     ) -> RunFailure:
         """Show a run's failed jobs and steps, with each failing job's log trimmed to the error and the lines before it."""
-        return await service.run_failure(repo, run_id, include_logs)
+        return await service.run_failure(repo, run_id, include_logs, excerpt_chars)
 
     @tool(READ_ONLY)
     async def search_issues(
@@ -121,7 +126,8 @@ def build_server(
 
     @tool(READ_ONLY)
     async def triage_run(repo: Repo, run_id: RunId) -> TriageReport:
-        """One-call triage of a failed run: failing jobs and trimmed logs, related issues, suspect commits and runbooks."""
+        """One-call triage of a failed run: failure groups with one example log each, related issues, suspect
+        commits and runbooks. Use get_run_failure for every failed job or longer logs."""
         return await service.triage(repo, run_id)
 
     @tool(WRITE)
@@ -133,13 +139,13 @@ def build_server(
     @tool(WRITE)
     async def open_or_comment_issue(
         repo: Repo,
-        error_signature: Annotated[str, Field(description="The error_signature from triage_run, used to find the existing issue")],
+        run_id: RunId,
         title: Annotated[str, Field(description="Issue title, used only when a new issue is opened")],
         body: Annotated[str, Field(description="Markdown: what failed, the evidence, and the suspected cause")],
-        run_id: Annotated[int | None, Field(description="The failing run this note is about")] = None,
     ) -> WriteResult:
-        """Open an issue for a CI failure, or add a note to the open issue that already tracks the same error
-        signature. Needs the issues:write scope. Repeating the call for the same signature and run does nothing."""
-        return await writes.open_or_comment_issue(repo, error_signature, title, body, run_id)
+        """Open an issue for a failed run, or add a note to the open issue that already tracks the same failure.
+        The server works out the failure's error signature from the run itself, so calling this again for the
+        same run, or for another run with the same error, does not open a second issue. Needs issues:write."""
+        return await writes.open_or_comment_issue(repo, run_id, title, body)
 
     return mcp

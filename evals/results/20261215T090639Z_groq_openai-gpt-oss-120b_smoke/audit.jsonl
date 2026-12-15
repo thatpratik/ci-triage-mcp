@@ -1,0 +1,1 @@
+{"args": {"repo": "pandas-dev/pandas", "run_id": 49040804978}, "caller": "stdio", "event": "tool_call", "latency_ms": 26.6, "outcome": "ok", "scopes": ["ci:read", "issues:read"], "tool": "triage_run", "ts": "2026-12-15T09:06:40.406+00:00", "unavailable": []}

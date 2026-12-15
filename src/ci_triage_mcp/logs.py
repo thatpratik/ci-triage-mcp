@@ -117,3 +117,13 @@ def error_signature(error_lines: list[str]) -> str | None:
         if len(text) >= 8:
             return text[:120].rstrip()
     return None
+
+
+def shorten(excerpt: LogExcerpt, max_chars: int, max_error_lines: int = 10) -> LogExcerpt:
+    text = excerpt.excerpt
+    cut = len(text) > max_chars
+    if cut:
+        text = "...\n" + text[-max_chars:].split("\n", 1)[-1]
+    return excerpt.model_copy(
+        update={"excerpt": text, "truncated": excerpt.truncated or cut, "error_lines": excerpt.error_lines[:max_error_lines]}
+    )

@@ -144,6 +144,7 @@ class RunbookSearch(BaseModel):
 
 class TriageReport(BaseModel):
     repo: str
+    note: str | None = None
     run: RunSummary | None
     failed_job_count: int = 0
     failure_groups: list[FailureGroup] = Field(default_factory=list)

@@ -117,10 +117,17 @@ async def test_rerun_failure_is_reported(settings: Settings, github_api: respx.M
     assert not store.exists() or "write:" not in store.read_text()
 
 
+MARKER = signature_key(SIG)
+
+
 def issue_routes(router: respx.MockRouter, existing: list[dict[str, Any]] | None = None) -> dict[str, respx.Route]:
-    router.get(f"{API}/search/issues", name="search").respond(
-        json={"total_count": len(existing or []), "incomplete_results": False, "items": existing or []}
-    )
+    router.get(
+        f"{API}/search/issues", params__contains={"q": f"repo:{REPO} {MARKER} in:body is:issue is:open"}, name="marker_search"
+    ).respond(json={"total_count": len(existing or []), "incomplete_results": False, "items": existing or []})
+    jobs = recorded(CASE, f"/actions/runs/{RUN_ID}/jobs?filter=latest&page=1&per_page=100")
+    for other in (RUN_ID + 1, RUN_ID + 2):
+        router.get(f"{RUN_URL[: -len(str(RUN_ID))]}{other}").respond(json=run_json(id=other))
+        router.get(f"{RUN_URL[: -len(str(RUN_ID))]}{other}/jobs").respond(json=jobs)
     return {
         "create": router.post(f"{API}/repos/{REPO}/issues").respond(
             201, json={"number": 55, "html_url": f"https://github.com/{REPO}/issues/55"}
@@ -130,39 +137,48 @@ def issue_routes(router: respx.MockRouter, existing: list[dict[str, Any]] | None
     }
 
 
-def issue_args(run_id: int) -> dict[str, Any]:
-    return {"repo": REPO, "error_signature": SIG, "title": "CI: yaml missing", "body": "Evidence...", "run_id": run_id}
+def issue_args(run_id: int, title: str = "CI: pixi cannot solve pyarrow-nightly") -> dict[str, Any]:
+    return {"repo": REPO, "title": title, "body": "Evidence...", "run_id": run_id}
 
 
-async def test_issue_opened_once_then_commented_once_per_run(settings: Settings) -> None:
-    with respx.mock(assert_all_called=False) as router:
-        routes = issue_routes(router)
-        outs = await call_many(
-            with_scopes(settings, "issues:write"),
-            "open_or_comment_issue",
-            [issue_args(RUN_ID), issue_args(RUN_ID), issue_args(RUN_ID + 1), issue_args(RUN_ID + 1)],
-        )
+async def test_issue_opened_once_then_commented_once_per_run(settings: Settings, github_api: respx.MockRouter) -> None:
+    routes = issue_routes(github_api)
+    outs = await call_many(
+        with_scopes(settings, "ci:read", "issues:write"),
+        "open_or_comment_issue",
+        [issue_args(RUN_ID), issue_args(RUN_ID, "Reworded title"), issue_args(RUN_ID + 1), issue_args(RUN_ID + 1)],
+    )
     assert [o["outcome"] for o in outs] == ["issue_opened", "already_commented", "commented", "already_commented"]
     assert routes["create"].call_count == 1 and routes["comment"].call_count == 1
     created = json.loads(routes["create"].calls.last.request.content)
-    assert signature_key(SIG) in created["body"] and created["labels"] == ["ci-triage"]
+    assert MARKER in created["body"] and SIG in created["body"] and created["labels"] == ["ci-triage"]
     assert all(o["issue_number"] == 55 for o in outs)
 
 
-async def test_existing_issue_found_by_search_after_state_is_lost(settings: Settings) -> None:
-    marker = signature_key(SIG)
-    existing = [{"number": 17, "html_url": f"https://github.com/{REPO}/issues/17", "body": f"old\n\nci-triage signature `{marker}`"}]
-    with respx.mock(assert_all_called=False) as router:
-        routes = issue_routes(router, existing)
-        routes["comments"].respond(json=[{"body": f"earlier\n\nci-triage `{marker}-run-{RUN_ID}`"}])
-        outs = await call_many(
-            with_scopes(settings, "issues:write"), "open_or_comment_issue", [issue_args(RUN_ID), issue_args(RUN_ID + 2)]
-        )
-        query = router["search"].calls.last.request.url.params["q"]
+async def test_existing_issue_found_by_search_after_state_is_lost(settings: Settings, github_api: respx.MockRouter) -> None:
+    existing = [{"number": 17, "html_url": f"https://github.com/{REPO}/issues/17", "body": f"old\n\nci-triage signature `{MARKER}`"}]
+    routes = issue_routes(github_api, existing)
+    routes["comments"].respond(json=[{"body": f"earlier\n\nci-triage `{MARKER}-run-{RUN_ID}`"}])
+    outs = await call_many(
+        with_scopes(settings, "ci:read", "issues:write"), "open_or_comment_issue", [issue_args(RUN_ID), issue_args(RUN_ID + 2)]
+    )
     assert [o["outcome"] for o in outs] == ["already_commented", "commented"]
     assert not routes["create"].called
     assert routes["comment"].call_count == 1
-    assert query == f"repo:{REPO} {marker} in:body is:issue is:open"
+
+
+async def test_issue_for_a_green_or_unknown_run_is_refused(settings: Settings, github_api: respx.MockRouter) -> None:
+    routes = issue_routes(github_api)
+    github_api.get(RUN_URL + "/jobs").respond(json={"total_count": 0, "jobs": []})
+    (no_read,) = await call_many(with_scopes(settings, "issues:write"), "open_or_comment_issue", [issue_args(RUN_ID)])
+    s = with_scopes(settings, "ci:read", "issues:write")
+    (green,) = await call_many(s, "open_or_comment_issue", [issue_args(RUN_ID)])
+    github_api.get(RUN_URL).respond(404, json={"message": "Not Found"})
+    (missing,) = await call_many(s, "open_or_comment_issue", [issue_args(RUN_ID)])
+    assert no_read["outcome"] == "refused" and no_read["unavailable"][0]["reason"] == "missing_scope"
+    assert green["outcome"] == "refused" and "no failed jobs" in green["detail"]
+    assert missing["outcome"] == "failed" and missing["unavailable"][0]["reason"] == "not_found"
+    assert not routes["create"].called
 
 
 async def test_issue_write_needs_scope(settings: Settings) -> None:

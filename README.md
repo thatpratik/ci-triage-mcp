@@ -30,7 +30,7 @@ Every result has the same shape at the edge: the data it could get, plus an `una
 | `ci:read` | Runs, jobs, logs, suspect commits |
 | `issues:read` | Issue and PR search, PRs for suspect commits |
 | `ci:rerun` | `rerun_failed_jobs` |
-| `issues:write` | `open_or_comment_issue` |
+| `issues:write` | `open_or_comment_issue` (together with `ci:read`, since it reads the run first) |
 
 There is no admin scope. Each tool checks its own scope; a read tool without its scope returns
 `missing_scope` in `unavailable`, a write tool returns `outcome: "refused"` and makes no GitHub call.
@@ -51,8 +51,9 @@ Writes are idempotent, so an agent that retries doesn't act twice:
 - `rerun_failed_jobs` is keyed by repo, run id and run attempt. It only acts on a completed, failed
   attempt, and a second call for the same attempt returns `already_requested`. Once the re-run creates
   attempt 2, that attempt can be re-run in turn.
-- `open_or_comment_issue` hashes the error signature into a marker (`citriage` plus 12 hex characters)
-  that goes into the issue body. It looks for an open issue with that marker before opening one, and
+- `open_or_comment_issue` reads the run itself, works out its error signature, and hashes that into a
+  marker (`citriage` plus 12 hex characters) that goes into the issue body. The model never supplies
+  the signature, so rewording it can't create a second issue. It looks for an open issue with that marker before opening one, and
   puts a per-run marker in each note so the same run is noted once.
 - Keys and locks live in a store: a file in `.ci-triage-state/` by default, or Redis when several
   replicas run. If the store is lost, the markers on GitHub are the fallback. See [docs/decisions/0001-scoped-idempotent-writes.md](docs/decisions/0001-scoped-idempotent-writes.md).

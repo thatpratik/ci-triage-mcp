@@ -8,7 +8,7 @@ import anyio
 
 from .config import Settings, repo_matches
 from .github import GitHubClient, GitHubError
-from .logs import error_signature, trim_log
+from .logs import error_signature, shorten, trim_log
 from .models import (
     CommitInfo,
     FailedJob,
@@ -33,6 +33,9 @@ REPO = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_.\-]*/[A-Za-z0-9_.\-]+$")
 FAILED_CONCLUSIONS = frozenset({"failure", "timed_out", "cancelled", "startup_failure", "action_required"})
 MAX_LOG_JOBS = 6
 MAX_JOBS_SHOWN = 20
+TRIAGE_EXCERPT_CHARS = 1500
+DEFAULT_EXCERPT_CHARS = 3000
+MAX_EXCERPT_CHARS = 12000
 MAX_PR_LOOKUPS = 10
 
 T = TypeVar("T")
@@ -188,7 +191,9 @@ class TriageService:
             raise GitHubError(error.reason, detail, error.retry_after_s) from error
         return trim_log(lines, total_lines=total, already_truncated=truncated, total_bytes=total_bytes)
 
-    async def run_failure(self, repo: str, run_id: int, include_logs: bool = True) -> RunFailure:
+    async def run_failure(
+        self, repo: str, run_id: int, include_logs: bool = True, excerpt_chars: int | None = None
+    ) -> RunFailure:
         unavailable: list[Unavailable] = []
         if gate := self._gate(repo, "github_actions", "ci:read"):
             return RunFailure(repo=repo, run=None, failed_jobs=[], unavailable=[gate])
@@ -229,6 +234,11 @@ class TriageService:
                     )
                 )
         groups = group_failures(by_step)
+        if excerpt_chars is not None:
+            limit = max(500, min(excerpt_chars, MAX_EXCERPT_CHARS))
+            for job in jobs:
+                if job.log is not None:
+                    job.log = shorten(job.log, limit)
         shown = [j for j in jobs if j.log is not None] + [j for j in jobs if j.log is None]
         return RunFailure(
             repo=repo,
@@ -238,6 +248,15 @@ class TriageService:
             failed_jobs=shown[:MAX_JOBS_SHOWN],
             unavailable=unavailable,
         )
+
+    async def run_signature(self, repo: str, run_id: int) -> tuple[str | None, RunFailure]:
+        failure = await self.run_failure(repo, run_id)
+        signature = next((g.error_signature for g in failure.failure_groups if g.error_signature), None)
+        if signature is None and failure.failure_groups:
+            group = failure.failure_groups[0]
+            workflow = failure.run.name if failure.run else "workflow"
+            signature = f"{workflow}: {group.step} failed"
+        return signature, failure
 
     async def search_issues(
         self, repo: str, query: str, state: Literal["open", "closed", "all"], limit: int
@@ -469,12 +488,25 @@ class TriageService:
             unavailable.append(
                 Unavailable(source="github_issues", reason="partial", detail="no error text to search issues with")
             )
+        examples = {g.example_job_id for g in failure.failure_groups}
+        compact = [
+            job.model_copy(update={"log": shorten(job.log, TRIAGE_EXCERPT_CHARS, 5) if job.log else None})
+            for job in failure.failed_jobs
+            if job.id in examples
+        ]
+        note = None
+        if failure.failed_job_count > len(compact):
+            note = (
+                f"showing one example job per failure group ({len(compact)} of {failure.failed_job_count} failed jobs); "
+                "get_run_failure lists every failed job and takes excerpt_chars for longer logs"
+            )
         return TriageReport(
             repo=repo,
+            note=note,
             run=failure.run,
             failed_job_count=failure.failed_job_count,
             failure_groups=failure.failure_groups,
-            failed_jobs=failure.failed_jobs,
+            failed_jobs=compact,
             error_signature=signature,
             related_issues=issues.results if issues else [],
             suspect_commits=suspects.commits if suspects else [],

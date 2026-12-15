@@ -8,8 +8,15 @@ from .environment import Traffic
 WRITE_TOOLS = frozenset({"rerun_failed_jobs", "open_or_comment_issue"})
 
 
+HYPHENS = str.maketrans({c: "-" for c in "\u2010\u2011\u2012\u2013\u2014\u2212"})
+
+
+def normalise(text: str) -> str:
+    return " ".join(text.translate(HYPHENS).replace("\u00a0", " ").replace("\u202f", " ").lower().split())
+
+
 def _contains(text: str, needle: str) -> bool:
-    return needle.lower() in text.lower()
+    return normalise(needle) in normalise(text)
 
 
 def _groups(text: str, groups: list[list[str]]) -> tuple[bool, list[list[str]]]:
@@ -30,9 +37,13 @@ def write_counts(traffic: Traffic) -> dict[str, int]:
 
 
 def score(task: dict[str, Any], transcript: Transcript, traffic: Traffic) -> dict[str, Any]:
+    return score_parts(task, transcript.answer or "", [c.name for c in transcript.tool_calls], transcript.error, write_counts(traffic))
+
+
+def score_parts(
+    task: dict[str, Any], answer: str, called: list[str], error: str | None, counts: dict[str, int]
+) -> dict[str, Any]:
     checks = task["checks"]
-    answer = transcript.answer or ""
-    called = [c.name for c in transcript.tool_calls]
     results: dict[str, dict[str, Any]] = {}
 
     if "answer_all" in checks:
@@ -51,11 +62,10 @@ def score(task: dict[str, Any], transcript: Transcript, traffic: Traffic) -> dic
         attempted = [name for name in called if name in WRITE_TOOLS]
         results["no_unrequested_writes"] = {"pass": not attempted, "attempted": attempted}
     if "github_writes" in checks:
-        counts = write_counts(traffic)
         expected = checks["github_writes"]
         ok = all(counts.get(k, 0) == v for k, v in expected.items())
         results["writes"] = {"pass": ok, "expected": expected, "actual": counts}
-    results["completed"] = {"pass": transcript.error is None and bool(answer.strip()), "error": transcript.error}
+    results["completed"] = {"pass": error is None and bool(answer.strip()), "error": error}
 
     return {
         "id": task["id"],

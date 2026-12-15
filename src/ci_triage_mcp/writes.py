@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib
 import re
 import time
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from typing import Any
 
 from .config import Settings, repo_matches
@@ -31,8 +31,10 @@ class WriteService:
         client_id: Callable[[], str],
         store: Store,
         caller_repos: Callable[[], frozenset[str] | None] = lambda: None,
+        run_signature: Callable[[str, int], Awaitable[tuple[str | None, Any]]] | None = None,
     ) -> None:
         self.caller_repos = caller_repos
+        self.run_signature = run_signature
         self.settings = settings
         self.github = github
         self.scopes = scopes
@@ -120,26 +122,42 @@ class WriteService:
                 return item
         return None
 
-    async def open_or_comment_issue(
-        self, repo: str, error_signature: str, title: str, body: str, run_id: int | None
-    ) -> WriteResult:
+    async def open_or_comment_issue(self, repo: str, run_id: int, title: str, body: str) -> WriteResult:
         action = "open_or_comment_issue"
         if refusal := self._refuse(action, repo, "github_issues", "issues:write"):
             return refusal
-        if not error_signature.strip() or not title.strip():
+
+        def refused(reason: str, detail: str, source: Source = "github_issues") -> WriteResult:
             return WriteResult(
                 action=action,
                 outcome="refused",
                 repo=repo,
                 idempotency_key=None,
-                detail="error_signature and title are required",
-                unavailable=[Unavailable(source="github_issues", reason="invalid_input", detail="error_signature and title are required")],
+                run_id=run_id,
+                detail=detail,
+                unavailable=[Unavailable(source=source, reason=reason, detail=detail)],
             )
-        marker = signature_key(error_signature)
-        run_marker = f"{marker}-run-{run_id}" if run_id is not None else f"{marker}-note-{hashlib.sha256(body.encode()).hexdigest()[:8]}"
+
+        if "ci:read" not in self.scopes():
+            return refused("missing_scope", "filing an issue reads the run first, so it also needs the ci:read scope", "github_actions")
+        if not title.strip():
+            return refused("invalid_input", "title is required")
+        if self.run_signature is None:
+            return refused("not_configured", "issue writes need the run's error signature, which this server can't compute")
+        signature, failure = await self.run_signature(repo, run_id)
+        if failure.run is None:
+            detail = failure.unavailable[0].detail if failure.unavailable else f"run {run_id} could not be read"
+            return WriteResult(
+                action=action, outcome="failed", repo=repo, idempotency_key=None, run_id=run_id,
+                detail=detail, unavailable=failure.unavailable,
+            )
+        if not signature:
+            return refused("invalid_input", f"run {run_id} has no failed jobs, so there is nothing to file", "github_actions")
+        marker = signature_key(signature)
+        run_marker = f"{marker}-run-{run_id}"
         issue_key = f"issue:{repo.lower()}:{marker}"
         comment_key = f"comment:{repo.lower()}:{run_marker}"
-        footer = f"\n\n---\nci-triage signature `{marker}`" + (f", run {run_id}" if run_id is not None else "")
+        footer = f"\n\n---\nci-triage signature `{marker}` ({signature}), run {run_id}"
         async with self.store.lock(issue_key):
             try:
                 known = await self._recall(issue_key)
