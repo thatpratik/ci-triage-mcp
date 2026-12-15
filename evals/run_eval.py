@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import re
 import time
 from dataclasses import asdict
 from datetime import UTC, datetime
@@ -19,6 +20,11 @@ from .environment import ROOT, build_environment
 from .scoring import score, write_counts
 
 TASKS = Path(__file__).resolve().parent / "tasks.json"
+ORG_ID = re.compile(r"\borg_[A-Za-z0-9]{8,}")
+
+
+def sanitise(text: str) -> str:
+    return ORG_ID.sub("org_<redacted>", text)
 RESULTS = Path(__file__).resolve().parent / "results"
 
 
@@ -112,7 +118,7 @@ async def main_async(args: argparse.Namespace) -> None:
                 row["attempt"] = attempt
                 rows.append(row)
                 with partial.open("a") as handle:
-                    handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+                    handle.write(sanitise(json.dumps(row, ensure_ascii=False)) + "\n")
                 mark = "PASS" if row["pass"] else "FAIL"
                 failed = [k for k, v in row["checks"].items() if not v["pass"]]
                 print(f"{mark} {task['id']} {failed if failed else ''}", flush=True)
@@ -120,8 +126,8 @@ async def main_async(args: argparse.Namespace) -> None:
     await asyncio.gather(*(one(t) for t in tasks))
     rows.sort(key=lambda r: (r["id"], r["attempt"]))
     summary = {"model": agent.label, "label": args.label, "started": stamp, **summarise(rows)}
-    (out_dir / "results.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
-    (out_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    (out_dir / "results.jsonl").write_text(sanitise("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)))
+    (out_dir / "summary.json").write_text(sanitise(json.dumps(summary, indent=2) + "\n"))
     print(json.dumps(summary, indent=2))
     print(f"results in {out_dir}")
 
