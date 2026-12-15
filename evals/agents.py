@@ -55,7 +55,7 @@ class AnthropicAgent:
     def __init__(self, model: str = "claude-opus-5-5", effort: str = "medium", max_steps: int = 12) -> None:
         import anthropic
 
-        self.client = anthropic.AsyncAnthropic()
+        self.client = anthropic.AsyncAnthropic(base_url="https://api.anthropic.com")
         self.model = model
         self.effort = effort
         self.max_steps = max_steps
