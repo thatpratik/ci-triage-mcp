@@ -1,0 +1,35 @@
+{
+  "model": "groq:openai/gpt-oss-20b",
+  "label": "v2",
+  "started": "20261215T095841Z",
+  "tasks": 25,
+  "passed": 20,
+  "by_dimension": {
+    "access": "1/1",
+    "culprit": "2/3",
+    "degraded": "4/5",
+    "idempotency": "4/4",
+    "known_issue": "0/2",
+    "restraint": "1/1",
+    "root_cause": "6/7",
+    "scope": "2/2"
+  },
+  "by_check": {
+    "answer": "17/21",
+    "completed": "24/25",
+    "no_false_claims": "6/6",
+    "no_unrequested_writes": "18/19",
+    "says_what_is_missing": "8/8",
+    "used_evidence": "17/17",
+    "writes": "7/7"
+  },
+  "model_calls": 82,
+  "tool_calls": 56,
+  "input_tokens": 177106,
+  "cache_read_tokens": 0,
+  "output_tokens": 14113,
+  "seconds": 25301.8,
+  "errors": [
+    "known-helpdesk"
+  ]
+}
