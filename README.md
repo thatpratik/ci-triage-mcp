@@ -303,8 +303,11 @@ nothing reached GitHub, but the task counts as a fail.
 - **`culprit-sphinx`**: gpt-oss-20b blamed the last docs commit for what the log shows is a read
   timeout calling api.github.com. gpt-oss-120b failed this before the change and passed it after; with
   one run per task, flips like this are as likely to be model variance as the server change.
-- **`known-pixi`** (gpt-oss-20b, after): it skipped `triage_run`, ran eight searches of its own (one
-  with a typo), never found pandas#72980, and still answered that the problem was "already reported".
+- **`known-pixi`** (gpt-oss-20b, after): it skipped `triage_run` and ran eight searches of its own,
+  including "Pyarrow Nightly". On real GitHub that query would probably have found pandas#72980, but
+  the eval only knows the searches made when the run was recorded and answers any other query with no
+  results. So part of this failure is the eval's limit. The model's mistake is that it still answered
+  that the problem was "already reported", with nothing to show for it.
 - Two of the eight failures after the change were provider errors, not answers: a Groq request
   timeout (gpt-oss-120b, `write-issue`) and a connection error (gpt-oss-20b, `known-helpdesk`). One
   more was a malformed tool call that Groq rejected (gpt-oss-120b, `write-issue-twice`).
@@ -336,6 +339,9 @@ full run took most of a day once the first day's quota was spent.
 - Every audit line is written by the server process; nothing stops an operator from deleting the file.
   Ship it to an append-only log store in production.
 - No demo GIF yet, and no Claude eval run yet (no Anthropic API key was available).
+- The eval replays recorded GitHub answers. A search query the model makes up, that wasn't made when the
+  run was recorded, comes back empty, so a model that searches its own way is judged against less data
+  than real GitHub would give it.
 - Not built yet, designed in [docs/enterprise.md](docs/enterprise.md): other CI providers (Azure DevOps
   Pipelines, GitLab, Jenkins), routing failures to owners via CODEOWNERS or Backstage, runbooks in
   Confluence or TechDocs, flaky-test detection across runs, human approval for re-runs on protected
