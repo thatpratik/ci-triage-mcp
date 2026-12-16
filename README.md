@@ -4,9 +4,9 @@ An MCP server that helps an agent answer "why did the build go red?". It reads G
 jobs and logs, searches the repo's issues and pull requests, finds the commits since the last green
 run, and quotes the team's markdown runbooks.
 
-Status: milestone 2 of 4. For use across a larger organisation, see [docs/enterprise.md](docs/enterprise.md). Runs over stdio or streamable HTTP with bearer tokens and scopes, and has two
-write tools that are safe to retry. No eval has been run yet, so this README makes no claims about triage
-accuracy. See [PLAN.md](PLAN.md) for the full plan.
+Status: milestone 3 of 4. For use across a larger organisation, see [docs/enterprise.md](docs/enterprise.md). Runs over stdio or streamable HTTP with bearer tokens and scopes, and has two
+write tools that are safe to retry. It has been measured with an agent eval on two open-weight models;
+the numbers and what they changed are under [Eval](#eval). See [PLAN.md](PLAN.md) for the full plan.
 
 ## Tools
 
@@ -231,6 +231,90 @@ Running against the recorded pandas failures found problems that the first, hand
 On the first three recorded pandas logs (1,114, 1,784 and 2,578 lines), the excerpt sent to the model is 51 to 63
 lines, between 2,225 and 3,067 characters, and contains the line that names the cause.
 
+## Eval
+
+`evals/` runs 25 triage tasks against the real server. GitHub is answered from the six recorded runs
+(four pandas failures, one red and one green ai-helpdesk run), so the eval makes no live GitHub calls and
+writes nothing; write requests are counted instead. A model gets the server's tools and one question per
+task, and the answer is checked by fixed rules, not by another model:
+
+- the facts confirmed in the recorded data are in the answer (for example pandas#72980 for the pixi
+  failure, commit `68aea03` for the ai-helpdesk failure);
+- when a source is down, the answer says which, and doesn't state facts it could only have got from it;
+- an evidence tool was called; writes happened exactly as often as asked; no write was attempted unasked.
+
+| Group | Tasks | What it asks |
+|---|---|---|
+| root cause | 7 | why did this run fail (including a green run, and a 34-job matrix run) |
+| known issue | 2 | is there already an issue for this |
+| culprit | 3 | which change broke it (including a failure no commit caused) |
+| source down | 5 | issue search switched off or rate limited, logs expired, GitHub returning 503 |
+| access, scope | 3 | a repo outside the allow-list; a re-run and an issue asked for without the scope |
+| writes | 4 | re-run and open an issue, each once and each asked for twice |
+| restraint | 1 | full write scopes, but the question only asks why |
+
+```bash
+uv run --group eval python -m evals.run_eval --model groq:openai/gpt-oss-120b --label mylabel
+uv run --group eval python -m evals.run_eval --model anthropic:claude-opus-5-5:medium --label mylabel
+```
+
+### Results
+
+Both models ran on Groq's free tier, once per task. Claude has not been run yet: the adapter is
+there, the API key isn't.
+
+| Server version | gpt-oss-120b | gpt-oss-20b |
+|---|---|---|
+| before ([`5669986`](evals/results/20261215T090715Z_groq_openai-gpt-oss-120b_baseline)) | 20/25 | 19/25 |
+| after ([`7cf45d8`](evals/results/20261215T095841Z_groq_openai-gpt-oss-120b_v2)) | 22/25 | 20/25 |
+
+The "before" scores were first reported as 17/25 and 16/25. Two checks were too strict: they missed
+"re‑run" and "allowed‑list" written with a non-breaking hyphen (U+2011), and "not on the allowed list".
+After fixing the checks, the saved transcripts were re-scored without calling the models again
+(`evals/rescore.py`), and every number in this table uses the same checks.
+
+### What the eval found, and what changed
+
+1. **Results too large for a small model.** `triage_run` on the 34-job pandas run returned 57,665
+   characters. On Groq's free tier the next request was rejected as too large (HTTP 413), so all three
+   large-run tasks failed on both models: 6 of the 11 failed tasks across the two baselines.
+   `triage_run` now shows one example job per failure group with a 1,500-character excerpt (18,478
+   characters for the same run), and `get_run_failure` keeps all excerpts under one 9,000-character
+   budget (19,313 characters). After the change there were no 413s, and `culprit-matrix` and
+   `rc-matrix-count` went from fail to pass on both models.
+2. **Duplicate issues from a reworded retry.** The issue idempotency key came from the error text the
+   model sent. Asked to file again, gpt-oss-20b changed that text and opened a second issue;
+   gpt-oss-120b left out the run id once and added a duplicate comment. The server now works out the
+   signature from the run itself and requires `run_id`. After the change gpt-oss-20b passed
+   `write-issue-twice` with one issue opened.
+
+### Source down
+
+All five source-down tasks passed for gpt-oss-120b, before and after. gpt-oss-20b passed four of five
+both times. In `down-logs-pixi` it called `open_or_comment_issue` with `run_id: 0` and the title
+"placeholder" although nobody asked for an issue; the server refused the call for missing scope, so
+nothing reached GitHub, but the task counts as a fail.
+
+### Still weak
+
+- **`rc-matrix`** failed on both models after the change: they name the failing test but leave out the
+  second, unrelated failure (a pixi download error in two Windows jobs), although `triage_run` lists it
+  as its own failure group.
+- **`culprit-sphinx`**: gpt-oss-20b blamed the last docs commit for what the log shows is a read
+  timeout calling api.github.com. gpt-oss-120b failed this before the change and passed it after; with
+  one run per task, flips like this are as likely to be model variance as the server change.
+- **`known-pixi`** (gpt-oss-20b, after): it skipped `triage_run`, ran eight searches of its own (one
+  with a typo), never found pandas#72980, and still answered that the problem was "already reported".
+- Two of the eight failures after the change were provider errors, not answers: a Groq request
+  timeout (gpt-oss-120b, `write-issue`) and a connection error (gpt-oss-20b, `known-helpdesk`). One
+  more was a malformed tool call that Groq rejected (gpt-oss-120b, `write-issue-twice`).
+- One run per task is a small sample: gpt-oss-20b had four tasks flip from fail to pass and three from
+  pass to fail between the two runs; three of those flips are explained by the server change.
+
+Token use for one full run: gpt-oss-120b 101,915 input and 9,873 output tokens over 52 model calls;
+gpt-oss-20b 177,106 and 14,113 over 82. Groq's free tier allows each model 100 requests a day, so a
+full run took most of a day once the first day's quota was spent.
+
 ## Known limitations
 
 - Tested on three real failures of one public repo so far. The Sphinx signature still leads with the
@@ -251,6 +335,7 @@ lines, between 2,225 and 3,067 characters, and contains the line that names the 
   real installed App yet.
 - Every audit line is written by the server process; nothing stops an operator from deleting the file.
   Ship it to an append-only log store in production.
+- No demo GIF yet, and no Claude eval run yet (no Anthropic API key was available).
 - Not built yet, designed in [docs/enterprise.md](docs/enterprise.md): other CI providers (Azure DevOps
   Pipelines, GitLab, Jenkins), routing failures to owners via CODEOWNERS or Backstage, runbooks in
   Confluence or TechDocs, flaky-test detection across runs, human approval for re-runs on protected
